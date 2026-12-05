@@ -17,6 +17,9 @@ from urllib.parse import quote, quote_plus
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://fuelhaulers.live"
 UTAH = {"Salt Lake City", "Cedar City / St. George", "Cisco / Grand Junction"}
+STATE_NAMES = {"TX": "Texas", "LA": "Louisiana", "OK": "Oklahoma", "NM": "New Mexico", "UT": "Utah",
+               "AR": "Arkansas", "MS": "Mississippi", "AL": "Alabama", "GA": "Georgia", "FL": "Florida",
+               "TN": "Tennessee", "SC": "South Carolina", "NC": "North Carolina", "KY": "Kentucky", "CO": "Colorado"}
 TODAY = datetime.date.today().isoformat()
 e = html.escape
 
@@ -24,6 +27,18 @@ e = html.escape
 def slug(s):
     s = s.lower().replace("&", " and ").replace("/", " ")
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def states_phrase(terms, short=False):
+    """'Texas, Louisiana, Oklahoma, New Mexico, and Utah' (Texas first, then by number of racks)."""
+    count = {}
+    for t in terms:
+        count[t["state"]] = count.get(t["state"], 0) + 1
+    order = sorted(count, key=lambda st: (st != "TX", -count[st]))
+    names = order if short else [STATE_NAMES.get(st, st) for st in order]
+    if short:
+        return ", ".join(names)
+    return names[0] if len(names) == 1 else (" and ".join(names) if len(names) == 2 else ", ".join(names[:-1]) + ", and " + names[-1])
 
 
 def load():
@@ -37,7 +52,8 @@ def load():
     for tid, name, addr, region in rows:
         street, _, city = addr.rpartition(",")
         city = city.strip() or region
-        state = "UT" if region in UTAH else "TX"
+        m = re.match(r"T-\d+-([A-Z]{2})-", tid)   # the state is part of the IRS terminal number
+        state = m.group(1) if m else ("UT" if region in UTAH else "TX")
         base = slug(f"{name} {city}")
         s, n = base, 2
         while s in seen:
@@ -183,23 +199,34 @@ def build():
     # ---- CSS
     write("assets/catalog.css", CSS)
 
-    # ---- /terminals/
-    cards = "".join(f'<a class="card" href="/terminals/{rslug[r]}/"><b>{e(r)}, {"UT" if r in UTAH else "TX"}</b><span>{len(by[r])} fuel terminal{"s" if len(by[r]) != 1 else ""}</span></a>' for r in regions)
-    body = f"""<h1>Fuel Terminals in Texas and Utah</h1>
-<p class="lead">{len(terms)} fuel racks and truck loading terminals across {len(regions)} areas of Texas and Utah, with addresses, IRS terminal control numbers, and live wait times from drivers.</p>
+    # ---- /terminals/  (areas grouped by state)
+    SP, SPS = states_phrase(terms), states_phrase(terms, short=True)
+    rstate = {r: by[r][0]["state"] for r in regions}
+    state_order = []
+    for t in sorted(terms, key=lambda t: (t["state"] != "TX", -sum(1 for x in terms if x["state"] == t["state"]))):
+        if t["state"] not in state_order:
+            state_order.append(t["state"])
+    groups = ""
+    for st in state_order:
+        rs = [r for r in regions if rstate[r] == st]
+        n_st = sum(len(by[r]) for r in rs)
+        cards = "".join(f'<a class="card" href="/terminals/{rslug[r]}/"><b>{e(r)}, {st}</b><span>{len(by[r])} fuel terminal{"s" if len(by[r]) != 1 else ""}</span></a>' for r in rs)
+        groups += f'<h2>{e(STATE_NAMES.get(st, st))} fuel terminals ({n_st})</h2><div class="cards">{cards}</div>'
+    body = f"""<h1>Fuel Terminals in {e(SP)}</h1>
+<p class="lead">{len(terms)} fuel racks and truck loading terminals across {len(regions)} areas of {e(SP)}, with addresses, IRS terminal control numbers, and live wait times from drivers.</p>
 <div class="cta"><a class="btn" href="/">See live rack wait times</a><a class="btn alt" href="/recap">HOS Recap calculator</a></div>
-<h2>Choose an area</h2><div class="cards">{cards}</div>"""
-    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Fuel Terminals in Texas and Utah", "url": SITE + "/terminals/"}]
-    write("terminals/index.html", page("/terminals/", "Fuel Terminals in Texas and Utah: Racks, Addresses, Wait Times | FuelHaulers",
-          f"All {len(terms)} fuel racks and terminals we cover in Texas and Utah, by city, with addresses, terminal numbers, and live wait times from drivers.",
+{groups}"""
+    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": f"Fuel Terminals in {SP}", "url": SITE + "/terminals/"}]
+    write("terminals/index.html", page("/terminals/", f"Fuel Terminals & Rack Wait Times: {SPS} | FuelHaulers",
+          f"All {len(terms)} fuel racks and terminals we cover in {SP}, by city, with addresses, terminal numbers, and live wait times from drivers.",
           body, ld, [("Home", "/"), ("Fuel terminals", None)]))
     urls.append(("/terminals/", "weekly", "0.8"))
 
     # ---- city pages
     for r in regions:
-        ts = by[r]; st = "UT" if r in UTAH else "TX"; n = len(ts)
+        ts = by[r]; st = rstate[r]; n = len(ts)
         rows = "".join(f'<tr><td><a href="/racks/{t["slug"]}/">{e(t["name"])}</a></td><td>{e(t["addr"])}</td><td>{e(t["tcn"] or "")}</td></tr>' for t in ts)
-        others = "".join(f'<a class="card" href="/terminals/{rslug[o]}/"><b>{e(o)}</b><span>{len(by[o])} terminals</span></a>' for o in regions if o != r)
+        others = "".join(f'<a class="card" href="/terminals/{rslug[o]}/"><b>{e(o)}, {rstate[o]}</b><span>{len(by[o])} terminals</span></a>' for o in regions if o != r)
         faqs = [{"q": f"How many fuel terminals are in the {r} area?", "a": f"fuelhaulers.live covers {n} fuel rack{'s' if n != 1 else ''} and terminal{'s' if n != 1 else ''} in the {r}, {st} area: " + ", ".join(t["name"] for t in ts) + "."},
                 {"q": f"How can I check fuel rack wait times in {r}?", "a": f"Open fuelhaulers.live and pick {r}. Drivers at the rack post how busy each terminal is right now, lanes down, product outages, and the wait time. Each terminal also shows its usual busy hours."}]
         fh, fld = faq_block(faqs)
@@ -302,7 +329,7 @@ def build():
     # ---- terminals.json (open data)
     write("terminals.json", json.dumps({
         "name": "fuelhaulers.live fuel terminal list", "url": SITE + "/terminals/", "updated": TODAY,
-        "note": "Fuel racks and truck loading terminals covered by fuelhaulers.live. Texas and Utah terminal numbers (TCN) follow the IRS approved terminal list. Live wait times are at https://fuelhaulers.live/.",
+        "note": f"Fuel racks and truck loading terminals covered by fuelhaulers.live in {SP}. Terminal numbers (TCN) follow the IRS approved terminal list. Live wait times are at https://fuelhaulers.live/.",
         "count": len(terms),
         "terminals": [{"name": t["name"], "address": f"{t['addr']}, {t['state']}", "city": t["city"], "state": t["state"],
                        "area": t["region"], "tcn": t["tcn"], "page": f"{SITE}/racks/{t['slug']}/", "live": f"{SITE}/?rack={quote(t['id'])}"} for t in terms]

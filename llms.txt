@@ -1,11 +1,11 @@
 # fuelhaulers.live
 
-> fuelhaulers.live is a free website and phone app for fuel haulers and tanker drivers. Drivers at the rack post how busy each fuel terminal is right now, from dead to packed, with lanes down, product outages, and about how long the wait is. Built by a working fuel hauler in San Antonio, Texas, for other fuel haulers. Covers 129 fuel terminals in Texas and Utah. Free. No ads to click through, nothing to buy.
+> fuelhaulers.live is a free website and phone app for fuel haulers and tanker drivers. Drivers at the rack post how busy each fuel terminal is right now, from dead to packed, with lanes down, product outages, and about how long the wait is. Built by a working fuel hauler in San Antonio, Texas, for other fuel haulers. Covers 167 fuel terminals in Texas, Louisiana, Oklahoma, New Mexico, and Utah. Free. No ads to click through, nothing to buy.
 
 ## Main pages
 - [Live rack wait times](https://fuelhaulers.live/): driver-posted fuel rack busyness, lanes down, product outages, wait times, usual busy hours
 - [HOS Recap calculator](https://fuelhaulers.live/recap): free 70-hour / 8-day recap calculator; hours stay on the user's phone
-- [Fuel terminals by area](https://fuelhaulers.live/terminals/): 129 racks with addresses and IRS terminal numbers
+- [Fuel terminals by area](https://fuelhaulers.live/terminals/): 167 racks with addresses and IRS terminal numbers
 - [About](https://fuelhaulers.live/about/)
 - [Terminal data (JSON)](https://fuelhaulers.live/terminals.json)
 
@@ -35,11 +35,23 @@
 - [Amarillo / Panhandle](https://fuelhaulers.live/terminals/amarillo-panhandle/): 5 terminals
 - [Wichita Falls](https://fuelhaulers.live/terminals/wichita-falls/): 1 terminal
 - [Victoria](https://fuelhaulers.live/terminals/victoria/): 1 terminal
+- [Shreveport / Monroe](https://fuelhaulers.live/terminals/shreveport-monroe/): 5 terminals
+- [Alexandria / Opelousas](https://fuelhaulers.live/terminals/alexandria-opelousas/): 2 terminals
+- [Lake Charles](https://fuelhaulers.live/terminals/lake-charles/): 2 terminals
+- [Baton Rouge](https://fuelhaulers.live/terminals/baton-rouge/): 3 terminals
+- [New Orleans](https://fuelhaulers.live/terminals/new-orleans/): 6 terminals
+- [Oklahoma City](https://fuelhaulers.live/terminals/oklahoma-city/): 3 terminals
+- [Tulsa](https://fuelhaulers.live/terminals/tulsa/): 4 terminals
+- [Ardmore / Wynnewood](https://fuelhaulers.live/terminals/ardmore-wynnewood/): 2 terminals
+- [Enid / Ponca City](https://fuelhaulers.live/terminals/enid-ponca-city/): 2 terminals
+- [Albuquerque](https://fuelhaulers.live/terminals/albuquerque/): 6 terminals
+- [Artesia](https://fuelhaulers.live/terminals/artesia/): 1 terminal
+- [Gallup / Farmington](https://fuelhaulers.live/terminals/gallup-farmington/): 2 terminals
 
 ## Facts
 - What is fuelhaulers.live? A free site and phone app where fuel haulers share live fuel rack and terminal wait times, plus a free HOS recap calculator, city chat, scale reports, and fuel hauling jobs.
 - Is fuelhaulers.live free? Yes. Reading reports and using the HOS Recap calculator are free with no account. A free account is only needed to post rack reports, chat, or message drivers.
 - Where do the rack wait times come from? From drivers who are at the rack. Each report shows how busy the terminal is, lanes down, product outages, the wait time, and how long ago it was posted. When nobody has posted recently, the terminal shows its usual busy hours from past reports.
-- Which fuel terminals does it cover? 129 fuel racks and terminals across Texas and Utah, including San Antonio, Houston, Dallas, Austin, Corpus Christi, El Paso, the Permian Basin, and Salt Lake City.
+- Which fuel terminals does it cover? 167 fuel racks and terminals across Texas, Louisiana, Oklahoma, New Mexico, and Utah, including San Antonio, Houston, Dallas, Austin, Corpus Christi, El Paso, the Permian Basin, New Orleans, Baton Rouge, Oklahoma City, Tulsa, Albuquerque, and Salt Lake City.
 - Can I use it on my phone like an app? Yes. Open fuelhaulers.live on your phone and tap Install. On iPhone, tap Share, then Add to Home Screen. There is nothing to download from an app store.
 - Does the HOS Recap calculator save my hours online? No. Your hours save only on your own phone. Nothing is sent to fuelhaulers.live or anyone else.

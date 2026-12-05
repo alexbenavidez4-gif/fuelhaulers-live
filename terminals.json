@@ -1,9 +1,9 @@
 {
  "name": "fuelhaulers.live fuel terminal list",
  "url": "https://fuelhaulers.live/terminals/",
- "updated": "2026-11-23",
- "note": "Fuel racks and truck loading terminals covered by fuelhaulers.live. Texas and Utah terminal numbers (TCN) follow the IRS approved terminal list. Live wait times are at https://fuelhaulers.live/.",
- "count": 129,
+ "updated": "2026-12-05",
+ "note": "Fuel racks and truck loading terminals covered by fuelhaulers.live in Texas, Louisiana, Oklahoma, New Mexico, and Utah. Terminal numbers (TCN) follow the IRS approved terminal list. Live wait times are at https://fuelhaulers.live/.",
+ "count": 167,
  "terminals": [
   {
    "name": "Flint Hills Resources",
@@ -1294,6 +1294,386 @@
    "tcn": "T-76-TX-2861",
    "page": "https://fuelhaulers.live/racks/port-harlingen-terminal-harlingen/",
    "live": "https://fuelhaulers.live/?rack=T-76-TX-2861"
+  },
+  {
+   "name": "Chevron Arcadia",
+   "address": "Highway 80 East, Arcadia, LA",
+   "city": "Arcadia",
+   "state": "LA",
+   "area": "Shreveport / Monroe",
+   "tcn": "T-72-LA-2351",
+   "page": "https://fuelhaulers.live/racks/chevron-arcadia-arcadia/",
+   "live": "https://fuelhaulers.live/?rack=T-72-LA-2351"
+  },
+  {
+   "name": "Energy Transfer Arcadia",
+   "address": "Highway 80 East, Arcadia, LA",
+   "city": "Arcadia",
+   "state": "LA",
+   "area": "Shreveport / Monroe",
+   "tcn": "T-72-LA-2353",
+   "page": "https://fuelhaulers.live/racks/energy-transfer-arcadia-arcadia/",
+   "live": "https://fuelhaulers.live/?rack=T-72-LA-2353"
+  },
+  {
+   "name": "Calumet Shreveport Refining",
+   "address": "3333 Midway St, Shreveport, LA",
+   "city": "Shreveport",
+   "state": "LA",
+   "area": "Shreveport / Monroe",
+   "tcn": "T-72-LA-2378",
+   "page": "https://fuelhaulers.live/racks/calumet-shreveport-refining-shreveport/",
+   "live": "https://fuelhaulers.live/?rack=T-72-LA-2378"
+  },
+  {
+   "name": "ERPC Shreveport Truck Rack",
+   "address": "4731 Viking Dr, Bossier City, LA",
+   "city": "Bossier City",
+   "state": "LA",
+   "area": "Shreveport / Monroe",
+   "tcn": "T-72-LA-2394",
+   "page": "https://fuelhaulers.live/racks/erpc-shreveport-truck-rack-bossier-city/",
+   "live": "https://fuelhaulers.live/?rack=T-72-LA-2394"
+  },
+  {
+   "name": "Monroe Terminal",
+   "address": "486 Highway 165 S, Monroe, LA",
+   "city": "Monroe",
+   "state": "LA",
+   "area": "Shreveport / Monroe",
+   "tcn": "T-72-LA-2393",
+   "page": "https://fuelhaulers.live/racks/monroe-terminal-monroe/",
+   "live": "https://fuelhaulers.live/?rack=T-72-LA-2393"
+  },
+  {
+   "name": "Alexandria Terminal",
+   "address": "501 River Port Rd, Alexandria, LA",
+   "city": "Alexandria",
+   "state": "LA",
+   "area": "Alexandria / Opelousas",
+   "tcn": "T-72-LA-2421",
+   "page": "https://fuelhaulers.live/racks/alexandria-terminal-alexandria/",
+   "live": "https://fuelhaulers.live/?rack=T-72-LA-2421"
+  },
+  {
+   "name": "Buckeye Opelousas",
+   "address": "Highway 182 South, Opelousas, LA",
+   "city": "Opelousas",
+   "state": "LA",
+   "area": "Alexandria / Opelousas",
+   "tcn": "T-72-LA-2375",
+   "page": "https://fuelhaulers.live/racks/buckeye-opelousas-opelousas/",
+   "live": "https://fuelhaulers.live/?rack=T-72-LA-2375"
+  },
+  {
+   "name": "CITGO Lake Charles",
+   "address": "Cities Service Hwy & LA Hwy 108, Lake Charles, LA",
+   "city": "Lake Charles",
+   "state": "LA",
+   "area": "Lake Charles",
+   "tcn": "T-72-LA-2368",
+   "page": "https://fuelhaulers.live/racks/citgo-lake-charles-lake-charles/",
+   "live": "https://fuelhaulers.live/?rack=T-72-LA-2368"
+  },
+  {
+   "name": "Phillips 66 Westlake",
+   "address": "1980 Old Spanish Trail, Westlake, LA",
+   "city": "Westlake",
+   "state": "LA",
+   "area": "Lake Charles",
+   "tcn": "T-72-LA-2381",
+   "page": "https://fuelhaulers.live/racks/phillips-66-westlake-westlake/",
+   "live": "https://fuelhaulers.live/?rack=T-72-LA-2381"
+  },
+  {
+   "name": "ExxonMobil Baton Rouge",
+   "address": "3329 Scenic Hwy, Baton Rouge, LA",
+   "city": "Baton Rouge",
+   "state": "LA",
+   "area": "Baton Rouge",
+   "tcn": "T-72-LA-2358",
+   "page": "https://fuelhaulers.live/racks/exxonmobil-baton-rouge-baton-rouge/",
+   "live": "https://fuelhaulers.live/?rack=T-72-LA-2358"
+  },
+  {
+   "name": "Placid Refining Port Allen",
+   "address": "1940 LA Hwy 1 N, Port Allen, LA",
+   "city": "Port Allen",
+   "state": "LA",
+   "area": "Baton Rouge",
+   "tcn": "T-72-LA-2376",
+   "page": "https://fuelhaulers.live/racks/placid-refining-port-allen-port-allen/",
+   "live": "https://fuelhaulers.live/?rack=T-72-LA-2376"
+  },
+  {
+   "name": "Shell (Equilon) Convent",
+   "address": "Louisiana Street, Convent, LA",
+   "city": "Convent",
+   "state": "LA",
+   "area": "Baton Rouge",
+   "tcn": "T-72-LA-2361",
+   "page": "https://fuelhaulers.live/racks/shell-equilon-convent-convent/",
+   "live": "https://fuelhaulers.live/?rack=T-72-LA-2361"
+  },
+  {
+   "name": "Chalmette Logistics",
+   "address": "1700 Paris Rd Gate 50, Chalmette, LA",
+   "city": "Chalmette",
+   "state": "LA",
+   "area": "New Orleans",
+   "tcn": "T-72-LA-2360",
+   "page": "https://fuelhaulers.live/racks/chalmette-logistics-chalmette/",
+   "live": "https://fuelhaulers.live/?rack=T-72-LA-2360"
+  },
+  {
+   "name": "Shell (Equilon) Kenner",
+   "address": "143 Firehouse Dr, Kenner, LA",
+   "city": "Kenner",
+   "state": "LA",
+   "area": "New Orleans",
+   "tcn": "T-72-LA-2365",
+   "page": "https://fuelhaulers.live/racks/shell-equilon-kenner-kenner/",
+   "live": "https://fuelhaulers.live/?rack=T-72-LA-2365"
+  },
+  {
+   "name": "Valero Meraux",
+   "address": "2501 E St Bernard Hwy, Meraux, LA",
+   "city": "Meraux",
+   "state": "LA",
+   "area": "New Orleans",
+   "tcn": "T-72-LA-2371",
+   "page": "https://fuelhaulers.live/racks/valero-meraux-meraux/",
+   "live": "https://fuelhaulers.live/?rack=T-72-LA-2371"
+  },
+  {
+   "name": "Valero New Orleans (Norco)",
+   "address": "14902 River Rd, Norco, LA",
+   "city": "Norco",
+   "state": "LA",
+   "area": "New Orleans",
+   "tcn": "T-72-LA-2408",
+   "page": "https://fuelhaulers.live/racks/valero-new-orleans-norco-norco/",
+   "live": "https://fuelhaulers.live/?rack=T-72-LA-2408"
+  },
+  {
+   "name": "MPLX Garyville",
+   "address": "Highway 61, Garyville, LA",
+   "city": "Garyville",
+   "state": "LA",
+   "area": "New Orleans",
+   "tcn": "T-72-LA-2363",
+   "page": "https://fuelhaulers.live/racks/mplx-garyville-garyville/",
+   "live": "https://fuelhaulers.live/?rack=T-72-LA-2363"
+  },
+  {
+   "name": "Garyville Refining Logistics",
+   "address": "155 Sugarcane Rd, Garyville, LA",
+   "city": "Garyville",
+   "state": "LA",
+   "area": "New Orleans",
+   "tcn": "T-72-LA-2418",
+   "page": "https://fuelhaulers.live/racks/garyville-refining-logistics-garyville/",
+   "live": "https://fuelhaulers.live/?rack=T-72-LA-2418"
+  },
+  {
+   "name": "Phillips 66 Oklahoma City",
+   "address": "4700 NE 10th St, Oklahoma City, OK",
+   "city": "Oklahoma City",
+   "state": "OK",
+   "area": "Oklahoma City",
+   "tcn": "T-73-OK-2612",
+   "page": "https://fuelhaulers.live/racks/phillips-66-oklahoma-city-oklahoma-city/",
+   "live": "https://fuelhaulers.live/?rack=T-73-OK-2612"
+  },
+  {
+   "name": "Magellan Oklahoma City",
+   "address": "251 N Sunny Ln, Oklahoma City, OK",
+   "city": "Oklahoma City",
+   "state": "OK",
+   "area": "Oklahoma City",
+   "tcn": "T-73-OK-2613",
+   "page": "https://fuelhaulers.live/racks/magellan-oklahoma-city-oklahoma-city/",
+   "live": "https://fuelhaulers.live/?rack=T-73-OK-2613"
+  },
+  {
+   "name": "TransMontaigne Oklahoma City",
+   "address": "951 N Vickie Dr, Oklahoma City, OK",
+   "city": "Oklahoma City",
+   "state": "OK",
+   "area": "Oklahoma City",
+   "tcn": "T-73-OK-2614",
+   "page": "https://fuelhaulers.live/racks/transmontaigne-oklahoma-city-oklahoma-city/",
+   "live": "https://fuelhaulers.live/?rack=T-73-OK-2614"
+  },
+  {
+   "name": "Phillips 66 Glenpool",
+   "address": "10600 S Elwood Ave, Jenks, OK",
+   "city": "Jenks",
+   "state": "OK",
+   "area": "Tulsa",
+   "tcn": "T-73-OK-2608",
+   "page": "https://fuelhaulers.live/racks/phillips-66-glenpool-jenks/",
+   "live": "https://fuelhaulers.live/?rack=T-73-OK-2608"
+  },
+  {
+   "name": "Holly Energy Tulsa",
+   "address": "1307 W 35th St, Tulsa, OK",
+   "city": "Tulsa",
+   "state": "OK",
+   "area": "Tulsa",
+   "tcn": "T-73-OK-2620",
+   "page": "https://fuelhaulers.live/racks/holly-energy-tulsa-tulsa/",
+   "live": "https://fuelhaulers.live/?rack=T-73-OK-2620"
+  },
+  {
+   "name": "HF Sinclair Tulsa Refinery",
+   "address": "1700 S Union Ave, Tulsa, OK",
+   "city": "Tulsa",
+   "state": "OK",
+   "area": "Tulsa",
+   "tcn": "T-73-OK-2621",
+   "page": "https://fuelhaulers.live/racks/hf-sinclair-tulsa-refinery-tulsa/",
+   "live": "https://fuelhaulers.live/?rack=T-73-OK-2621"
+  },
+  {
+   "name": "Magellan Tulsa",
+   "address": "2120 S 33rd W Ave, Tulsa, OK",
+   "city": "Tulsa",
+   "state": "OK",
+   "area": "Tulsa",
+   "tcn": "T-73-OK-2622",
+   "page": "https://fuelhaulers.live/racks/magellan-tulsa-tulsa/",
+   "live": "https://fuelhaulers.live/?rack=T-73-OK-2622"
+  },
+  {
+   "name": "Valero Ardmore",
+   "address": "One Valero Way, Ardmore, OK",
+   "city": "Ardmore",
+   "state": "OK",
+   "area": "Ardmore / Wynnewood",
+   "tcn": "T-73-OK-2600",
+   "page": "https://fuelhaulers.live/racks/valero-ardmore-ardmore/",
+   "live": "https://fuelhaulers.live/?rack=T-73-OK-2600"
+  },
+  {
+   "name": "CVR Wynnewood Refinery",
+   "address": "906 S Powell St, Wynnewood, OK",
+   "city": "Wynnewood",
+   "state": "OK",
+   "area": "Ardmore / Wynnewood",
+   "tcn": "T-73-OK-2624",
+   "page": "https://fuelhaulers.live/racks/cvr-wynnewood-refinery-wynnewood/",
+   "live": "https://fuelhaulers.live/?rack=T-73-OK-2624"
+  },
+  {
+   "name": "Magellan Enid",
+   "address": "1401 N 30th St, Enid, OK",
+   "city": "Enid",
+   "state": "OK",
+   "area": "Enid / Ponca City",
+   "tcn": "T-73-OK-2606",
+   "page": "https://fuelhaulers.live/racks/magellan-enid-enid/",
+   "live": "https://fuelhaulers.live/?rack=T-73-OK-2606"
+  },
+  {
+   "name": "Phillips 66 Ponca City",
+   "address": "S Hwy 60 & Waverly, Ponca City, OK",
+   "city": "Ponca City",
+   "state": "OK",
+   "area": "Enid / Ponca City",
+   "tcn": "T-73-OK-2617",
+   "page": "https://fuelhaulers.live/racks/phillips-66-ponca-city-ponca-city/",
+   "live": "https://fuelhaulers.live/?rack=T-73-OK-2617"
+  },
+  {
+   "name": "ABQ Terminal",
+   "address": "3200 Broadway SE, Albuquerque, NM",
+   "city": "Albuquerque",
+   "state": "NM",
+   "area": "Albuquerque",
+   "tcn": "T-85-NM-4251",
+   "page": "https://fuelhaulers.live/racks/abq-terminal-albuquerque/",
+   "live": "https://fuelhaulers.live/?rack=T-85-NM-4251"
+  },
+  {
+   "name": "NuStar Albuquerque",
+   "address": "6348 State Road 303, Albuquerque, NM",
+   "city": "Albuquerque",
+   "state": "NM",
+   "area": "Albuquerque",
+   "tcn": "T-85-NM-4253",
+   "page": "https://fuelhaulers.live/racks/nustar-albuquerque-albuquerque/",
+   "live": "https://fuelhaulers.live/?rack=T-85-NM-4253"
+  },
+  {
+   "name": "Phillips 66 Albuquerque",
+   "address": "6356 Desert Rd SE, Albuquerque, NM",
+   "city": "Albuquerque",
+   "state": "NM",
+   "area": "Albuquerque",
+   "tcn": "T-85-NM-4254",
+   "page": "https://fuelhaulers.live/racks/phillips-66-albuquerque-albuquerque/",
+   "live": "https://fuelhaulers.live/?rack=T-85-NM-4254"
+  },
+  {
+   "name": "Western Refining Albuquerque",
+   "address": "3209 Broadway SE, Albuquerque, NM",
+   "city": "Albuquerque",
+   "state": "NM",
+   "area": "Albuquerque",
+   "tcn": "T-85-NM-4255",
+   "page": "https://fuelhaulers.live/racks/western-refining-albuquerque-albuquerque/",
+   "live": "https://fuelhaulers.live/?rack=T-85-NM-4255"
+  },
+  {
+   "name": "Holly Energy Moriarty",
+   "address": "1001 E Martinez Rd, Moriarty, NM",
+   "city": "Moriarty",
+   "state": "NM",
+   "area": "Albuquerque",
+   "tcn": "T-86-NM-4262",
+   "page": "https://fuelhaulers.live/racks/holly-energy-moriarty-moriarty/",
+   "live": "https://fuelhaulers.live/?rack=T-86-NM-4262"
+  },
+  {
+   "name": "Moriarty Terminal",
+   "address": "2960 State Hwy 41, Moriarty, NM",
+   "city": "Moriarty",
+   "state": "NM",
+   "area": "Albuquerque",
+   "tcn": "T-86-NM-4265",
+   "page": "https://fuelhaulers.live/racks/moriarty-terminal-moriarty/",
+   "live": "https://fuelhaulers.live/?rack=T-86-NM-4265"
+  },
+  {
+   "name": "HF Sinclair Artesia",
+   "address": "501 E Main St, Artesia, NM",
+   "city": "Artesia",
+   "state": "NM",
+   "area": "Artesia",
+   "tcn": "T-85-NM-4256",
+   "page": "https://fuelhaulers.live/racks/hf-sinclair-artesia-artesia/",
+   "live": "https://fuelhaulers.live/?rack=T-85-NM-4256"
+  },
+  {
+   "name": "Western Refining Bloomfield",
+   "address": "50 County Road 4990, Bloomfield, NM",
+   "city": "Bloomfield",
+   "state": "NM",
+   "area": "Gallup / Farmington",
+   "tcn": "T-85-NM-4257",
+   "page": "https://fuelhaulers.live/racks/western-refining-bloomfield-bloomfield/",
+   "live": "https://fuelhaulers.live/?rack=T-85-NM-4257"
+  },
+  {
+   "name": "Western Refining Gallup",
+   "address": "I-40 Exit 39, Jamestown, NM",
+   "city": "Jamestown",
+   "state": "NM",
+   "area": "Gallup / Farmington",
+   "tcn": "T-85-NM-4258",
+   "page": "https://fuelhaulers.live/racks/western-refining-gallup-jamestown/",
+   "live": "https://fuelhaulers.live/?rack=T-85-NM-4258"
   }
  ]
 }
