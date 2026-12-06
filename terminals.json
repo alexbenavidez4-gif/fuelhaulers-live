@@ -1,7 +1,7 @@
 {
  "name": "fuelhaulers.live fuel terminal list",
  "url": "https://fuelhaulers.live/terminals/",
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "note": "Fuel racks and truck loading terminals covered by fuelhaulers.live in Texas, Louisiana, Oklahoma, New Mexico, and Utah. Terminal numbers (TCN) follow the IRS approved terminal list. Live wait times are at https://fuelhaulers.live/.",
  "count": 167,
  "terminals": [

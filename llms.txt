@@ -1,6 +1,6 @@
 # fuelhaulers.live
 
-> fuelhaulers.live is a free website and phone app for fuel haulers and tanker drivers. Drivers at the rack post how busy each fuel terminal is right now, from dead to packed, with lanes down, product outages, and about how long the wait is. Built by a working fuel hauler in San Antonio, Texas, for other fuel haulers. Covers 167 fuel terminals in Texas, Louisiana, Oklahoma, New Mexico, and Utah. Free. No ads to click through, nothing to buy.
+> fuelhaulers.live is a free website and phone app for fuel haulers and tanker drivers. Drivers at the rack post how busy each fuel terminal is right now, from dead to packed, with lanes down, product outages, and about how long the wait is. Built by a working fuel hauler in San Antonio, Texas, for other fuel haulers. Covers 167 fuel terminals in Texas, Louisiana, Oklahoma, New Mexico, and Utah. Free for drivers, supported by ads. Nothing to buy.
 
 ## Main pages
 - [Live rack wait times](https://fuelhaulers.live/): driver-posted fuel rack busyness, lanes down, product outages, wait times, usual busy hours
