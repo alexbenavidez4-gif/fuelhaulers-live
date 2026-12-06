@@ -17,12 +17,12 @@
    },
    {
     "name": "Usual busy hours",
-    "text": "Every terminal has a chart of its usual busy and quiet hours for each day of the week, built from past driver reports, so you can plan when to load.",
+    "text": "Each terminal shows a chart of its usual busy and quiet hours for each day of the week, built from past driver reports, so you can plan when to load. The more drivers report, the better it gets.",
     "link": "/"
    },
    {
     "name": "HOS Recap calculator",
-    "text": "A free 70-hour / 8-day recap calculator. It shows hours available, hours dropping off at midnight, and handles 34-hour restarts. Your hours stay on your phone.",
+    "text": "A free hours of service recap calculator for federal 70 hours / 8 days, federal 60 hours / 7 days, or Texas intrastate 70 hours / 7 days. It shows hours available, hours dropping off at midnight, and handles 34-hour restarts. Your hours stay on your phone.",
     "link": "/recap"
    },
    {
@@ -42,13 +42,18 @@
    },
    {
     "name": "Private messages",
-    "text": "Message other drivers directly, with a block button if you need it.",
+    "text": "Message other drivers directly. Only you and the other driver see the conversation, and you can block anyone. They are not told they were blocked.",
     "link": "/"
    },
    {
     "name": "Install like an app",
     "text": "Add fuelhaulers.live to your home screen on Android or iPhone. No app store needed.",
     "link": "/?install"
+   },
+   {
+    "name": "Hours of service guides",
+    "text": "Plain-English guides to the hours of service rules in Texas, Louisiana, Oklahoma, New Mexico, and Utah, the 70-hour recap, and the 34-hour restart.",
+    "link": "/guides/"
    }
   ],
   "safety": "Never post while driving. Report from the rack, parked."
@@ -64,7 +69,7 @@
   },
   {
    "q": "Where do the rack wait times come from?",
-   "a": "From drivers who are at the rack. Each report shows how busy the terminal is, lanes down, product outages, the wait time, and how long ago it was posted. When nobody has posted recently, the terminal shows its usual busy hours from past reports."
+   "a": "From drivers who are at the rack. Each report shows how busy the terminal is, lanes down, product outages, the wait time, and how long ago it was posted. When nobody has posted recently, the terminal shows its usual busy hours from past reports, once it has some."
   },
   {
    "q": "Which fuel terminals does it cover?",
@@ -77,6 +82,10 @@
   {
    "q": "Does the HOS Recap calculator save my hours online?",
    "a": "No. Your hours save only on your own phone. Nothing is sent to fuelhaulers.live or anyone else."
+  },
+  {
+   "q": "Which hours of service rules does it cover?",
+   "a": "The HOS Recap calculator handles federal 70 hours in 8 days, federal 60 hours in 7 days, and Texas intrastate 70 hours in 7 days. The guides explain the intrastate rules in Texas, Louisiana, Oklahoma, New Mexico, and Utah. Louisiana, New Mexico, and Utah follow the federal rules; Oklahoma allows 12 hours of driving only for loads that are not hazardous materials."
   }
  ],
  "guides": [
@@ -84,7 +93,7 @@
    "slug": "texas-vs-federal-hours-of-service",
    "title": "Texas vs. Federal Hours of Service Rules for Fuel Haulers",
    "description": "Texas intrastate vs. federal hours of service rules side by side: 12 vs. 11 hours driving, 15 vs. 14 hours, 70 hours in 7 days vs. 60/70, breaks, restarts, and short-haul.",
-   "updated": "2026-11-23",
+   "updated": "2026-12-05",
    "intro": "Fuel haulers in Texas run under one of two sets of hours of service rules. Which one you follow depends on whether your work is intrastate (staying in Texas) or interstate. Here is how they compare.",
    "sections": [
     {
@@ -129,7 +138,7 @@
        ],
        [
         "Short-haul (no logbook)",
-        "Within 150 air miles, released within 12 hours",
+        "Within 150 air miles, back and released within 14 hours, with 8 hours off between shifts",
         "Within 150 air miles, back within 14 hours"
        ]
       ]
@@ -148,9 +157,15 @@
      ]
     },
     {
-     "h": "Utah drivers",
+     "h": "Hauling fuel on Texas time",
      "p": [
-      "Utah generally follows the federal hours of service rules, including for drivers who stay inside Utah. Check with your carrier for any exceptions that apply to your operation."
+      "Gasoline and diesel in a cargo tank are placarded hazardous materials. The Texas intrastate hours rules in 37 TAC 4.12 do not carve out hazmat loads, so a fuel hauler who stays in Texas still gets the 12-hour driving limit and the 70 hours in 7 days. Some other states are different: Oklahoma's 12-hour rule does not apply to hazmat loads."
+     ]
+    },
+    {
+     "h": "Other states",
+     "p": [
+      "Louisiana, New Mexico, and Utah use the federal hours of service rules for drivers who stay in the state. Oklahoma uses the federal rules with two changes. The state-by-state guide has the details for every state fuelhaulers.live covers."
      ]
     }
    ],
@@ -170,16 +185,195 @@
    ],
    "sources": [
     [
-     "FMCSA: Summary of Hours of Service Regulations",
-     "https://www.fmcsa.dot.gov/regulations/hours-service/summary-hours-service-regulations"
+     "37 Texas Administrative Code § 4.12 (Texas intrastate exceptions)",
+     "https://law.cornell.edu/regulations/texas/37-Tex-Admin-Code-SS-4-12"
+    ],
+    [
+     "Texas DPS: A Texas Motor Carrier's Guide to Highway Safety",
+     "https://www.dps.texas.gov/internetforms/forms/mcs-9.pdf"
     ],
     [
      "Texas DPS: Commercial vehicle quick reference",
      "https://www.dps.texas.gov/sites/default/files/documents/cve/publications/quickrefinfo.pdf"
     ],
     [
-     "37 Texas Administrative Code § 4.12",
+     "FMCSA: Summary of Hours of Service Regulations",
+     "https://www.fmcsa.dot.gov/regulations/hours-service/summary-hours-service-regulations"
+    ]
+   ]
+  },
+  {
+   "slug": "hours-of-service-by-state",
+   "title": "Hours of Service by State for Fuel Haulers: Texas, Louisiana, Oklahoma, New Mexico, Utah",
+   "description": "Intrastate hours of service rules for fuel haulers in Texas, Louisiana, Oklahoma, New Mexico, and Utah, compared with the federal rules, including what changes when you haul placarded fuel.",
+   "updated": "2026-12-05",
+   "intro": "If you cross state lines, the federal rules apply wherever you are. If your loads and routes stay inside one state, that state's intrastate rules apply. Here is how the states fuelhaulers.live covers compare, and what changes when your load is placarded fuel.",
+   "sections": [
+    {
+     "h": "Which rules apply to you?",
+     "p": [
+      "Federal hours of service apply to interstate drivers: you cross state lines, or your load is part of a move that does. Intrastate rules apply only when the driver, the load, and the trip all stay in one state. Your carrier decides which rules you are dispatched under, so ask them if you are not sure."
+     ]
+    },
+    {
+     "h": "Side by side",
+     "p": [
+      "Intrastate rules for drivers who stay in one state, compared with the federal rules:"
+     ],
+     "table": {
+      "head": [
+       "Rules",
+       "Driving limit",
+       "Workday limit",
+       "30-minute break",
+       "Weekly limit"
+      ],
+      "rows": [
+       [
+        "Federal (interstate)",
+        "11 hours after 10 hours off in a row",
+        "No driving after the 14th hour after coming on duty",
+        "Required after 8 hours of driving",
+        "60 hours in 7 days, or 70 hours in 8 days"
+       ],
+       [
+        "Texas intrastate",
+        "12 hours after 8 hours off in a row",
+        "No driving after 15 hours on duty",
+        "Not required",
+        "70 hours in 7 days"
+       ],
+       [
+        "Louisiana intrastate",
+        "Same as federal",
+        "Same as federal",
+        "Same as federal",
+        "Same as federal"
+       ],
+       [
+        "Oklahoma intrastate",
+        "Same as federal for fuel and other hazmat loads (12 hours only for non-hazmat loads)",
+        "Same as federal",
+        "Not enforced for drivers who stay in Oklahoma",
+        "Same as federal"
+       ],
+       [
+        "New Mexico intrastate",
+        "Same as federal",
+        "Same as federal",
+        "Same as federal",
+        "Same as federal"
+       ],
+       [
+        "Utah intrastate",
+        "Same as federal",
+        "Same as federal",
+        "Same as federal",
+        "Same as federal"
+       ]
+      ]
+     },
+     "p2": [
+      "Every state on this list allows a 34-hour restart, and all count waiting at the rack as on-duty time."
+     ]
+    },
+    {
+     "h": "Fuel is hazmat, and that matters",
+     "p": [
+      "Gasoline and diesel hauled in a cargo tank are placarded hazardous materials. Federal law lets states loosen hours rules for drivers who stay in the state, but some states do not give hazmat loads the extra room. Oklahoma is one: its 12-hour driving limit applies only to loads that are not hazardous materials, so an Oklahoma fuel hauler is held to 11 hours. Texas does not carve out hazmat loads from its intrastate hours rules."
+     ]
+    },
+    {
+     "h": "Texas",
+     "p": [
+      "Texas sets its own intrastate rules in 37 Texas Administrative Code 4.12: 12 hours of driving after 8 hours off in a row, no driving after 15 hours on duty, no more than 70 hours on duty in 7 days, and a 34-hour restart. The federal 30-minute break does not apply. Drivers within 150 air miles who are back and released within 14 hours, with 8 hours off between shifts, do not need a logbook."
+     ]
+    },
+    {
+     "h": "Louisiana",
+     "p": [
+      "Louisiana adopts the federal motor carrier safety and hazmat rules for trucks over 26,000 pounds that stay in the state, and it does not use the hours of service changes federal law would allow. A Louisiana driver who stays in the state follows the same hours as an interstate driver: 11 hours driving, the 14-hour window, the 30-minute break, and 60 in 7 or 70 in 8."
+     ]
+    },
+    {
+     "h": "Oklahoma",
+     "p": [
+      "Oklahoma adopts the federal hours of service rules for drivers who stay in the state, with two changes in state law (47 O.S. 230.15). First, the driving limit is 12 hours, but only if the truck is not hauling hazardous materials, so fuel loads stay at 11 hours. Second, Oklahoma does not enforce the federal 30-minute break against drivers and carriers who work only inside Oklahoma."
+     ]
+    },
+    {
+     "h": "New Mexico",
+     "p": [
+      "New Mexico applies the federal hours of service rules to drivers who stay in the state. Its one change is the no-logbook short-haul radius: 150 air miles for intrastate trips, which now matches the federal 150-mile radius."
+     ]
+    },
+    {
+     "h": "Utah",
+     "p": [
+      "Utah adopts the federal motor carrier safety rules, including hours of service, for drivers who stay in the state. Its intrastate exceptions are about driver age and medical waivers, not hours, so Utah fuel haulers follow the federal hours rules."
+     ]
+    },
+    {
+     "h": "Keep your recap",
+     "p": [
+      "The fuelhaulers.live HOS Recap calculator lets you pick federal 70 in 8, federal 60 in 7, or Texas 70 in 7, so you can track your hours under the rules you run."
+     ]
+    }
+   ],
+   "faqs": [
+    {
+     "q": "Can Oklahoma fuel haulers drive 12 hours?",
+     "a": "No. Oklahoma's 12-hour intrastate driving limit only applies to trucks that are not hauling hazardous materials. Placarded fuel loads follow the federal 11-hour limit."
+    },
+    {
+     "q": "Does Louisiana have its own intrastate hours of service?",
+     "a": "No. Louisiana uses the federal hours of service rules for trucks over 26,000 pounds that stay in the state."
+    },
+    {
+     "q": "Do New Mexico and Utah follow the federal hours of service?",
+     "a": "Yes. Both apply the federal hours of service rules to drivers who stay in the state. New Mexico's intrastate short-haul radius is 150 air miles, the same as the federal rule."
+    },
+    {
+     "q": "Do Texas fuel haulers get 12 hours on Texas time?",
+     "a": "Yes, if they stay in Texas. The Texas intrastate rules allow 12 hours of driving after 8 hours off, with no driving after 15 hours on duty and a 70-hour, 7-day limit, and they do not exclude hazmat loads."
+    }
+   ],
+   "sources": [
+    [
+     "37 Texas Administrative Code § 4.12 (Texas intrastate exceptions)",
      "https://law.cornell.edu/regulations/texas/37-Tex-Admin-Code-SS-4-12"
+    ],
+    [
+     "Haul Handbook: Louisiana intrastate rules (LAC 33:V.10305)",
+     "https://www.haulhandbook.com/louisiana/trucking-permits/"
+    ],
+    [
+     "Oklahoma 47 O.S. 230.15 text (as amended by HB 2325)",
+     "https://www.oklegislature.gov/cf_pdf/2015-16%20ENGR/hB/HB2325%20ENGR.PDF"
+    ],
+    [
+     "Haul Handbook: Oklahoma intrastate hours of service",
+     "https://www.haulhandbook.com/oklahoma/trucking-permits/"
+    ],
+    [
+     "New Mexico Administrative Code 18.2.3.14: Hours of service",
+     "https://regulations.justia.com/states/new-mexico/title-18/chapter-2/part-3/18-2-3-14/"
+    ],
+    [
+     "Haul Handbook: Utah Rule R909-1",
+     "https://www.haulhandbook.com/utah/trucking-permits/"
+    ],
+    [
+     "49 CFR 350.305: allowed state hours of service variances",
+     "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-350/subpart-C/section-350.305"
+    ],
+    [
+     "J. J. Keller: Intrastate hours of service state comparison",
+     "https://jjkellercompliancenetwork.com/regsense/hours-of-service-property-carrying-commercial-motor-vehicles-intrastate-state-comparison-2656891740"
+    ],
+    [
+     "FMCSA: Summary of Hours of Service Regulations",
+     "https://www.fmcsa.dot.gov/regulations/hours-service/summary-hours-service-regulations"
     ]
    ]
   },
@@ -187,7 +381,7 @@
    "slug": "70-hour-8-day-recap-explained",
    "title": "How the 70-Hour / 8-Day Recap Works (With Examples)",
    "description": "How to figure your 70-hour / 8-day recap: what counts as on duty, how hours drop off at midnight, a worked example, and how Texas 70-in-7 differs.",
-   "updated": "2026-11-23",
+   "updated": "2026-12-05",
    "intro": "Your recap is how many on-duty hours you have used in the last 8 days, and how many you have left before you hit 70. Here is how to figure it, and how to know what you get back each night.",
    "sections": [
     {
@@ -254,13 +448,13 @@
     {
      "h": "Texas intrastate: 70 hours in 7 days",
      "p": [
-      "Drivers on Texas intrastate rules use 70 hours in 7 days instead of 8. The math is the same, but only the last 7 days count, so hours come back a day sooner."
+      "Drivers on Texas intrastate rules use 70 hours in 7 days instead of 8. The math is the same, but only the last 7 days count, so hours come back a day sooner. Louisiana, Oklahoma, New Mexico, and Utah use the federal weekly limits."
      ]
     },
     {
      "h": "Skip the math",
      "p": [
-      "The free fuelhaulers.live HOS Recap calculator does this for you. Enter each day's on-duty hours and it shows your total, hours available, and what drops off tonight. Your hours stay on your phone."
+      "The free fuelhaulers.live HOS Recap calculator does this for you. Pick the rules you run under (federal 70 in 8, federal 60 in 7, or Texas 70 in 7), enter each day's on-duty hours, and it shows your total, hours available, and what drops off tonight. Your hours stay on your phone."
      ]
     }
    ],
@@ -289,7 +483,7 @@
    "slug": "34-hour-restart",
    "title": "The 34-Hour Restart: How It Works for Fuel Haulers",
    "description": "How the 34-hour restart resets your 60/70-hour clock, when it makes sense to take one, and how it works on Texas intrastate time.",
-   "updated": "2026-11-23",
+   "updated": "2026-12-05",
    "intro": "A 34-hour restart wipes your weekly hours back to zero. Here is how it works and when it is worth taking.",
    "sections": [
     {
@@ -311,9 +505,9 @@
      ]
     },
     {
-     "h": "Texas intrastate",
+     "h": "Texas and other states",
      "p": [
-      "Texas intrastate rules also allow a 34-hour restart. Taking 34 or more hours off duty in a row restarts your 7-day period."
+      "Texas intrastate rules also allow a 34-hour restart: taking 34 or more hours off duty in a row restarts your 7-day period. Louisiana, Oklahoma, New Mexico, and Utah use the federal 34-hour restart for drivers who stay in the state."
      ]
     },
     {

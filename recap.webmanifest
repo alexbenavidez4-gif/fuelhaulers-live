@@ -1,7 +1,7 @@
 {
   "name": "HOS Recap · fuelhaulers.live",
   "short_name": "HOS Recap",
-  "description": "70-hour / 8-day hours of service recap calculator. Your hours stay on your phone.",
+  "description": "Hours of service recap calculator: federal 70/8 and 60/7, Texas 70/7. Your hours stay on your phone.",
   "id": "/recap",
   "start_url": "/recap?source=app",
   "scope": "/recap",

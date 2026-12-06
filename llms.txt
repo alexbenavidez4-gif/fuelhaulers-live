@@ -11,6 +11,7 @@
 
 ## Guides
 - [Texas vs. Federal Hours of Service Rules for Fuel Haulers](https://fuelhaulers.live/guides/texas-vs-federal-hours-of-service/): Texas intrastate vs. federal hours of service rules side by side: 12 vs. 11 hours driving, 15 vs. 14 hours, 70 hours in 7 days vs. 60/70, breaks, restarts, and short-haul.
+- [Hours of Service by State for Fuel Haulers: Texas, Louisiana, Oklahoma, New Mexico, Utah](https://fuelhaulers.live/guides/hours-of-service-by-state/): Intrastate hours of service rules for fuel haulers in Texas, Louisiana, Oklahoma, New Mexico, and Utah, compared with the federal rules, including what changes when you haul placarded fuel.
 - [How the 70-Hour / 8-Day Recap Works (With Examples)](https://fuelhaulers.live/guides/70-hour-8-day-recap-explained/): How to figure your 70-hour / 8-day recap: what counts as on duty, how hours drop off at midnight, a worked example, and how Texas 70-in-7 differs.
 - [The 34-Hour Restart: How It Works for Fuel Haulers](https://fuelhaulers.live/guides/34-hour-restart/): How the 34-hour restart resets your 60/70-hour clock, when it makes sense to take one, and how it works on Texas intrastate time.
 
@@ -51,7 +52,8 @@
 ## Facts
 - What is fuelhaulers.live? A free site and phone app where fuel haulers share live fuel rack and terminal wait times, plus a free HOS recap calculator, city chat, scale reports, and fuel hauling jobs.
 - Is fuelhaulers.live free? Yes. Reading reports and using the HOS Recap calculator are free with no account. A free account is only needed to post rack reports, chat, or message drivers.
-- Where do the rack wait times come from? From drivers who are at the rack. Each report shows how busy the terminal is, lanes down, product outages, the wait time, and how long ago it was posted. When nobody has posted recently, the terminal shows its usual busy hours from past reports.
+- Where do the rack wait times come from? From drivers who are at the rack. Each report shows how busy the terminal is, lanes down, product outages, the wait time, and how long ago it was posted. When nobody has posted recently, the terminal shows its usual busy hours from past reports, once it has some.
 - Which fuel terminals does it cover? 167 fuel racks and terminals across Texas, Louisiana, Oklahoma, New Mexico, and Utah, including San Antonio, Houston, Dallas, Austin, Corpus Christi, El Paso, the Permian Basin, New Orleans, Baton Rouge, Oklahoma City, Tulsa, Albuquerque, and Salt Lake City.
 - Can I use it on my phone like an app? Yes. Open fuelhaulers.live on your phone and tap Install. On iPhone, tap Share, then Add to Home Screen. There is nothing to download from an app store.
 - Does the HOS Recap calculator save my hours online? No. Your hours save only on your own phone. Nothing is sent to fuelhaulers.live or anyone else.
+- Which hours of service rules does it cover? The HOS Recap calculator handles federal 70 hours in 8 days, federal 60 hours in 7 days, and Texas intrastate 70 hours in 7 days. The guides explain the intrastate rules in Texas, Louisiana, Oklahoma, New Mexico, and Utah. Louisiana, New Mexico, and Utah follow the federal rules; Oklahoma allows 12 hours of driving only for loads that are not hazardous materials.

@@ -273,7 +273,7 @@ def build():
     # ---- guides
     gcards = "".join(f'<a class="card" href="/guides/{g["slug"]}/"><b>{e(g["title"])}</b><span>{e(g["description"])}</span></a>' for g in cat["guides"])
     write("guides/index.html", page("/guides/", "Hours of Service Guides for Fuel Haulers | FuelHaulers",
-          "Plain-English guides for fuel haulers: Texas vs. federal hours of service, how the 70-hour recap works, and the 34-hour restart.",
+          "Plain-English guides for fuel haulers: hours of service by state, Texas vs. federal rules, how the 70-hour recap works, and the 34-hour restart.",
           f'<h1>Guides for Fuel Haulers</h1><p class="lead">Plain-English answers on hours of service, recaps, and restarts, written for tanker drivers.</p><div class="cards">{gcards}</div><div class="cta"><a class="btn" href="/recap">Open the HOS Recap calculator</a></div>',
           [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Guides for Fuel Haulers", "url": SITE + "/guides/"}],
           [("Home", "/"), ("Guides", None)]))
