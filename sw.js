@@ -1,7 +1,7 @@
 /* fuelhaulers.live app helper.
    Always loads the newest page from the internet. If the phone has no signal,
    it shows the last copy it saved so the app (and the HOS Recap app) still opens. */
-const CACHE = 'fhl-v3';
+const CACHE = 'fhl-v4';
 const PAGES = ['/', '/recap'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(PAGES.map(p => c.add(p).catch(() => {})))));
@@ -17,6 +17,7 @@ function pageKey(url) {
 }
 self.addEventListener('fetch', e => {
   if (e.request.mode !== 'navigate') return; /* only pages; data always comes live */
+  if (new URL(e.request.url).pathname.startsWith('/ads/')) return; /* never save ad frames as app pages */
   const key = pageKey(e.request.url);
   e.respondWith(
     fetch(e.request).then(res => {

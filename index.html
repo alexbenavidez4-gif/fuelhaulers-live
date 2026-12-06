@@ -241,6 +241,9 @@ textarea{min-height:80px;resize:vertical}
 .navwrap{min-height:57px}
 @media (max-width:1050px){.navwrap{min-height:95px}}
 main#app{min-height:100vh}
+.ads{max-width:860px;margin:24px auto 0;padding:0 12px;text-align:center}
+.ads small{display:block;opacity:.6;font-size:12px;margin-bottom:4px}
+.ads iframe{display:block;margin:0 auto 14px;border:0;max-width:100%}
 .seoAbout{max-width:860px;margin:30px auto 0;padding:22px 18px 6px;border-top:1px solid rgba(127,179,199,.25);color:var(--chalk,#e9e4d8);font-size:15px;line-height:1.6}
 .seoAbout h2{font-size:24px;margin:0 0 10px;color:#F7B267}
 .seoAbout h3{font-size:19px;margin:18px 0 6px}
@@ -558,6 +561,25 @@ a{color:#B5401C}
 {"symbols":[{"proName":"TVC:USOIL","title":"WTI Crude"},{"proName":"TVC:UKOIL","title":"Brent Crude"},{"proName":"AMEX:XLE","title":"Energy Stocks"},{"proName":"NYSE:VLO","title":"Valero"},{"proName":"NYSE:PSX","title":"Phillips 66"},{"proName":"NYSE:XOM","title":"ExxonMobil"},{"proName":"NYSE:CVX","title":"Chevron"},{"proName":"NYSE:MPC","title":"Marathon Petroleum"}],"showSymbolLogo":false,"isTransparent":false,"displayMode":"adaptive","colorTheme":"dark","locale":"en"}
 </script></div></div>
 <main id="app"><noscript><p style="padding:20px">fuelhaulers.live shows live rack reports from fuel terminals in Texas, Louisiana, Oklahoma, New Mexico, and Utah, city chat, carrier reviews, and jobs for fuel haulers. Please turn on JavaScript to use it.</p></noscript></main>
+<!-- ===== ADS (Adsterra). Each ad runs in a walled-off frame so it can't reach logins or messages ===== -->
+<aside class="ads" id="ads" aria-label="Advertisement"><small>Advertisement</small></aside>
+<script>
+(function(){
+  var slot=document.getElementById('ads');
+  function frame(src,w,h){
+    var f=document.createElement('iframe');
+    f.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox'); /* never add allow-same-origin */
+    f.title='Advertisement';f.loading='lazy';f.scrolling='no';f.width=w;f.height=h;f.src=src;
+    slot.appendChild(f);return f;
+  }
+  if(window.innerWidth>=760)frame('/ads/wide.html',728,90);else frame('/ads/box.html',300,250);
+  var native=frame('/ads/native.html','100%',300);
+  window.addEventListener('message',function(e){
+    var h=e.data&&e.data.fhlAdHeight;
+    if(e.source===native.contentWindow&&h>0)native.height=Math.min(Math.ceil(h),900);
+  });
+})();
+</script>
 <section class="seoAbout" aria-labelledby="aboutH">
   <h2 id="aboutH">Live fuel rack wait times, from the drivers in line</h2>
   <p>fuelhaulers.live is a free site and app for fuel haulers and tanker drivers. Drivers at the rack post how busy each fuel terminal is right now, from dead to packed, with lanes down, product outages, and about how long the wait is. Check the rack before you roll, see the usual busy hours for each terminal, and pick the fastest load.</p>
