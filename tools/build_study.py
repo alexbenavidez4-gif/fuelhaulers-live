@@ -1,0 +1,267 @@
+#!/usr/bin/env python3
+"""Builds study.html (Hazmat & Tanker study guide + 4 practice quizzes) from data/study.json.
+Run: python3 tools/build_study.py   (the site's GitHub Action also runs it)."""
+import html
+import json
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+data = json.load(open(os.path.join(ROOT, "data", "study.json"), encoding="utf-8"))
+e = html.escape
+SRC = data["source"]
+TOTAL = sum(len(q["questions"]) for q in data["quizzes"])
+TITLE = "Free CDL Hazmat & Tanker Practice Test (H, N, X) | FuelHaulers"
+DESC = (f"Free hazmat and tanker practice tests for your CDL H, N, and X endorsements: {TOTAL} questions in 4 quizzes, "
+        "with study notes from the Texas CDL handbook. Scores save on your phone.")
+URL = "https://fuelhaulers.live/study"
+
+notes_html = ""
+cards_html = ""
+for qz in data["quizzes"]:
+    n = len(qz["questions"])
+    cards_html += f'''<button type="button" class="qcard" data-quiz="{qz["id"]}">
+  <span class="qt">{e(qz["title"])}</span><span class="qb">{e(qz["blurb"])}</span>
+  <span class="qm"><span>{n} questions</span><span class="best" data-best="{qz["id"]}">Not taken yet</span></span>
+</button>
+'''
+    lis = "".join(f"<li>{e(t)}</li>" for t in qz["notes"])
+    notes_html += f'<details class="notes"><summary>{e(qz["title"])}</summary><ul>{lis}</ul><button type="button" class="btn small" data-quiz="{qz["id"]}">Take this quiz</button></details>\n'
+
+faq_html = "".join(f"<h3>{e(f['q'])}</h3><p>{e(f['a'])}</p>" for f in data["faqs"])
+ld_app = {"@context": "https://schema.org", "@type": "WebApplication", "name": "Hazmat & Tanker CDL Practice Test",
+          "url": URL, "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser, Android, iPhone)",
+          "description": DESC, "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+          "publisher": {"@type": "Organization", "name": "fuelhaulers.live", "url": "https://fuelhaulers.live/"}}
+ld_faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+    {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in data["faqs"]]}
+quiz_js = json.dumps([{"id": q["id"], "title": q["title"], "questions": q["questions"]} for q in data["quizzes"]], ensure_ascii=False)
+
+page = f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e(TITLE)}</title>
+<meta name="description" content="{e(DESC)}">
+<meta name="theme-color" content="#1b2a44">
+<link rel="canonical" href="{URL}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="fuelhaulers.live">
+<meta property="og:url" content="{URL}">
+<meta property="og:title" content="{e(TITLE)}">
+<meta property="og:description" content="{e(DESC)}">
+<meta property="og:image" content="https://fuelhaulers.live/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{json.dumps(ld_app)}</script>
+<script type="application/ld+json">{json.dumps(ld_faq)}</script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FN67N6TDTN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-FN67N6TDTN');</script>
+<style>
+:root {{
+  --navy: #1b2a44; --orange: #e8792b; --bg: #f6f0e4; --surface: #fffdf8; --surface-2: #f1eadb; --line: #e0d6c2;
+  --fg: #1b2a44; --muted: #5f6472; --accent: #c55a14; --ok: #1d7a4e; --ok-soft: rgba(31,138,87,.12); --bad: #c62a38; --bad-soft: rgba(209,47,62,.09);
+  --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif; --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}}
+@media (prefers-color-scheme: dark) {{
+  :root {{ --bg: #111b2d; --surface: #1b2a44; --surface-2: #24375a; --line: #304670; --fg: #f3ede1; --muted: #a3adc0; --accent: #f08c42;
+    --ok: #45d095; --ok-soft: rgba(69,208,149,.14); --bad: #ff6b78; --bad-soft: rgba(255,90,104,.13); color-scheme: dark; }}
+}}
+* {{ box-sizing: border-box; }}
+body {{ margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 17px; line-height: 1.45; -webkit-text-size-adjust: 100%; }}
+a {{ color: var(--accent); }}
+.top {{ background: var(--navy); color: #f6f0e4; border-bottom: 3px solid var(--orange); padding: calc(14px + env(safe-area-inset-top, 0px)) 18px 16px; }}
+.top-inner, .wrap {{ max-width: 720px; margin: 0 auto; }}
+.site {{ display: flex; align-items: center; justify-content: space-between; gap: 10px; }}
+.site a {{ color: #f6f0e4; text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: .02em; }}
+.site a span {{ color: var(--orange); }}
+.tag {{ color: #c9d1de; font-size: .75rem; font-weight: 600; border: 1px solid #3a5079; border-radius: 6px; padding: 3px 7px; white-space: nowrap; }}
+h1 {{ margin: 10px 0 4px; font-family: var(--font-display); font-weight: 700; font-size: 2.1rem; line-height: 1.05; text-transform: uppercase; letter-spacing: .01em; }}
+h1 span {{ color: var(--orange); }}
+.sub {{ margin: 0; color: #d7dde8; font-size: .98rem; }}
+.wrap {{ padding: 16px 16px 40px; }}
+.privacy {{ display: flex; gap: 8px; align-items: flex-start; color: var(--muted); font-size: .9rem; margin: 2px 0 14px; }}
+h2 {{ font-family: var(--font-display); font-weight: 700; font-size: 1.45rem; text-transform: uppercase; margin: 22px 0 10px; }}
+.qgrid {{ display: grid; gap: 12px; }}
+.qcard {{ display: flex; flex-direction: column; gap: 4px; text-align: left; width: 100%; padding: 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; cursor: pointer; }}
+.qcard:active {{ transform: scale(.99); }}
+.qcard:focus-visible, .opt:focus-visible, .btn:focus-visible {{ outline: 3px solid var(--orange); outline-offset: 2px; }}
+.qt {{ font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; text-transform: uppercase; }}
+.qb {{ color: var(--muted); font-size: .95rem; }}
+.qm {{ display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; font-size: .88rem; font-weight: 600; color: var(--muted); }}
+.best.pass {{ color: var(--ok); }} .best.fail {{ color: var(--bad); }}
+.notes {{ border: 1px solid var(--line); background: var(--surface); border-radius: 12px; margin: 0 0 10px; }}
+.notes summary {{ cursor: pointer; padding: 14px 16px; font-weight: 700; list-style: none; }}
+.notes summary::-webkit-details-marker {{ display: none; }}
+.notes summary::after {{ content: " ▾"; float: right; color: var(--muted); }}
+.notes[open] summary::after {{ content: " ▴"; }}
+.notes ul {{ margin: 0; padding: 0 18px 4px 34px; }}
+.notes li {{ margin: 0 0 8px; }}
+.notes .btn {{ margin: 6px 16px 16px; }}
+.btn {{ display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 0 18px; border-radius: 12px; border: 0; background: var(--orange); color: #fff; font: 700 1rem var(--font-body); cursor: pointer; text-decoration: none; }}
+.btn.alt {{ background: transparent; color: var(--fg); border: 1.5px solid var(--line); }}
+.btn.small {{ min-height: 40px; font-size: .92rem; }}
+.runner {{ background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }}
+.rhead {{ display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: .9rem; font-weight: 600; color: var(--muted); }}
+.bar {{ height: 6px; background: var(--surface-2); border-radius: 6px; margin: 10px 0 14px; overflow: hidden; }}
+.bar i {{ display: block; height: 100%; background: var(--orange); width: 0; transition: width .2s; }}
+.qtext {{ font-size: 1.2rem; font-weight: 700; margin: 0 0 14px; line-height: 1.3; }}
+.opts {{ display: grid; gap: 10px; }}
+.opt {{ text-align: left; width: 100%; min-height: 52px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); color: var(--fg); font: 600 1rem var(--font-body); cursor: pointer; }}
+.opt.right {{ border-color: var(--ok); background: var(--ok-soft); }}
+.opt.wrong {{ border-color: var(--bad); background: var(--bad-soft); }}
+.opt[disabled] {{ cursor: default; }}
+.why {{ margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); font-size: .97rem; }}
+.why b.ok {{ color: var(--ok); }} .why b.no {{ color: var(--bad); }}
+.why small {{ display: block; margin-top: 6px; color: var(--muted); }}
+.rfoot {{ display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; flex-wrap: wrap; }}
+.score {{ text-align: center; padding: 8px 0 4px; }}
+.score .big {{ font-family: var(--font-display); font-weight: 700; font-size: 3.4rem; line-height: 1; }}
+.badge {{ display: inline-block; margin-top: 8px; padding: 6px 12px; border-radius: 999px; font-weight: 800; font-size: .95rem; }}
+.badge.pass {{ background: var(--ok-soft); color: var(--ok); }} .badge.fail {{ background: var(--bad-soft); color: var(--bad); }}
+.missed {{ margin: 16px 0 0; padding: 0; list-style: none; }}
+.missed li {{ padding: 10px 0; border-top: 1px solid var(--line); font-size: .95rem; }}
+.missed li b {{ display: block; }}
+.missed .ans {{ color: var(--ok); font-weight: 600; }}
+.faq h3 {{ font-size: 1.05rem; margin: 16px 0 4px; }}
+.faq p {{ margin: 0; color: var(--fg); }}
+.fine {{ color: var(--muted); font-size: .88rem; margin-top: 22px; }}
+.sr {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }}
+/* Inside the fuelhaulers.live app (Study tab) */
+html.embed .top .site a, html.embed .faq, html.embed .embedHide {{ display: none !important; }}
+html.embed body {{ background: transparent; }}
+@media (prefers-reduced-motion: reduce) {{ .bar i {{ transition: none; }} }}
+</style>
+</head>
+<body>
+<script>if(/[?&]embed=1\\b/.test(location.search))document.documentElement.className+=" embed";</script>
+<header class="top">
+  <div class="top-inner">
+    <div class="site"><a href="/">fuelhaulers<span>.live</span></a><span class="tag">H · N · X ENDORSEMENTS</span></div>
+    <h1>Hazmat &amp; <span>Tanker</span> Study Guide</h1>
+    <p class="sub">{TOTAL} free practice questions in 4 quizzes, from the Texas CDL handbook.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="privacy"><span aria-hidden="true">🔒</span><span>Your scores save only on this phone. Nothing is sent to fuelhaulers.live or anyone else.</span></div>
+  <div id="home">
+    <h2>Practice quizzes</h2>
+    <div class="qgrid">
+{cards_html}    </div>
+    <h2>Study notes</h2>
+{notes_html}
+    <section class="faq" aria-labelledby="faqH">
+      <h2 id="faqH">Questions drivers ask</h2>
+      {faq_html}
+    </section>
+    <p class="fine">Practice questions written by fuelhaulers.live from the <a href="{SRC["url"]}" rel="noopener" target="_blank">{e(SRC["name"])}</a> (revised {e(SRC["revised"])}). They are not the actual DPS test questions, and rules change, so study the handbook too.<span class="embedHide"> More tools: <a href="/recap">HOS Recap calculator</a> · <a href="/guides/hours-of-service-by-state/">Hours of service by state</a> · <a href="/">Live rack wait times</a></span></p>
+  </div>
+  <div id="quiz" hidden></div>
+</main>
+<script>
+(function () {{
+  var QUIZZES = {quiz_js};
+  var KEY = "fhl-study-v1", PASS = 0.8;
+  var saved = {{}};
+  try {{ saved = JSON.parse(localStorage.getItem(KEY) || "{{}}") || {{}}; }} catch (e) {{ saved = {{}}; }}
+  function store() {{ try {{ localStorage.setItem(KEY, JSON.stringify(saved)); }} catch (e) {{}} }}
+  function track(n, p) {{ try {{ if (window.gtag) gtag("event", n, p || {{}}); }} catch (e) {{}} }}
+  function esc(s) {{ return String(s).replace(/[&<>"]/g, function (c) {{ return {{"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}}[c]; }}); }}
+  function shuffle(a) {{ a = a.slice(); for (var i = a.length - 1; i > 0; i--) {{ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }} return a; }}
+  var home = document.getElementById("home"), box = document.getElementById("quiz");
+  var run = null;
+
+  function paintBest() {{
+    document.querySelectorAll("[data-best]").forEach(function (el) {{
+      var s = saved[el.getAttribute("data-best")];
+      if (!s) {{ el.textContent = "Not taken yet"; el.className = "best"; return; }}
+      el.textContent = "Best: " + s.best + "%" + (s.best >= PASS * 100 ? " · passing" : "");
+      el.className = "best " + (s.best >= PASS * 100 ? "pass" : "fail");
+    }});
+  }}
+
+  function start(id, onlyMissed) {{
+    var qz = QUIZZES.filter(function (q) {{ return q.id === id; }})[0];
+    if (!qz) return;
+    var list = qz.questions;
+    if (onlyMissed && run && run.missed.length) list = run.missed.map(function (m) {{ return m.src; }});
+    run = {{ quiz: qz, items: shuffle(list).map(function (q) {{ return {{ src: q, opts: shuffle(q.a.map(function (t, i) {{ return {{ t: t, ok: i === 0 }}; }})) }}; }}), i: 0, right: 0, missed: [], answered: false, partial: !!onlyMissed }};
+    home.hidden = true; box.hidden = false;
+    track("quiz_start", {{ quiz: id, missed_only: !!onlyMissed }});
+    draw(); top();
+  }}
+  function top() {{ try {{ box.scrollIntoView({{ block: "start" }}); }} catch (e) {{ window.scrollTo(0, 0); }} }}
+
+  function draw() {{
+    var it = run.items[run.i], n = run.items.length;
+    var h = '<div class="runner"><div class="rhead"><span>' + esc(run.quiz.title) + '</span><span>' + (run.i + 1) + " of " + n + '</span></div>'
+      + '<div class="bar" aria-hidden="true"><i style="width:' + Math.round(run.i / n * 100) + '%"></i></div>'
+      + '<p class="qtext" id="qtext">' + esc(it.src.q) + '</p><div class="opts" role="group" aria-labelledby="qtext">';
+    it.opts.forEach(function (o, k) {{ h += '<button type="button" class="opt" data-k="' + k + '">' + esc(o.t) + "</button>"; }});
+    h += '</div><div id="why" aria-live="polite"></div><div class="rfoot"><button type="button" class="btn alt small" id="quit">All quizzes</button>'
+      + '<button type="button" class="btn" id="next" hidden>' + (run.i + 1 < n ? "Next question" : "See my score") + "</button></div></div>";
+    box.innerHTML = h;
+  }}
+
+  function answer(k) {{
+    if (run.answered) return;
+    run.answered = true;
+    var it = run.items[run.i], pick = it.opts[k];
+    var btns = box.querySelectorAll(".opt");
+    btns.forEach(function (b, j) {{ b.disabled = true; if (it.opts[j].ok) b.classList.add("right"); }});
+    if (pick.ok) run.right++;
+    else {{ btns[k].classList.add("wrong"); run.missed.push(it); }}
+    document.getElementById("why").innerHTML = '<p class="why"><b class="' + (pick.ok ? "ok" : "no") + '">' + (pick.ok ? "Correct." : "Not quite.") + "</b> "
+      + esc(it.src.why) + "<small>Texas CDL handbook, " + esc(/^[0-9]/.test(it.src.ref) ? "section " + it.src.ref : it.src.ref) + "</small></p>";
+    var nx = document.getElementById("next"); nx.hidden = false; nx.focus({{ preventScroll: true }});
+  }}
+
+  function finish() {{
+    var n = run.items.length, pct = Math.round(run.right / n * 100), pass = pct >= PASS * 100, id = run.quiz.id;
+    if (!run.partial) {{
+      var s = saved[id] || {{ best: 0 }};
+      saved[id] = {{ best: Math.max(s.best || 0, pct), last: pct, at: Date.now() }}; store(); paintBest();
+    }}
+    track("quiz_finish", {{ quiz: id, score: pct, missed_only: run.partial }});
+    var h = '<div class="runner"><div class="rhead"><span>' + esc(run.quiz.title) + "</span><span>" + (run.partial ? "Missed questions" : "Done") + '</span></div>'
+      + '<div class="score"><div class="big">' + pct + '%</div><div>' + run.right + " of " + n + ' right</div>'
+      + '<span class="badge ' + (pass ? "pass" : "fail") + '">' + (pass ? "Passing score (80% or better)" : "Keep studying: you need 80% to pass") + "</span></div>";
+    if (run.missed.length) {{
+      h += '<h2 style="font-size:1.15rem;margin:18px 0 4px">Review what you missed</h2><ul class="missed">';
+      run.missed.forEach(function (m) {{ h += "<li><b>" + esc(m.src.q) + '</b><span class="ans">' + esc(m.src.a[0]) + "</span></li>"; }});
+      h += "</ul>";
+    }}
+    h += '<div class="rfoot"><button type="button" class="btn alt small" id="quit">All quizzes</button><span style="display:flex;gap:8px;flex-wrap:wrap">'
+      + (run.missed.length ? '<button type="button" class="btn alt" id="missedBtn">Retry missed</button>' : "")
+      + '<button type="button" class="btn" id="again">Take it again</button></span></div></div>';
+    box.innerHTML = h; top();
+  }}
+
+  function back() {{ run = null; box.hidden = true; box.innerHTML = ""; home.hidden = false; paintBest(); }}
+
+  document.addEventListener("click", function (ev) {{
+    var t = ev.target.closest("button, a");
+    if (!t) return;
+    if (t.hasAttribute("data-quiz")) {{ ev.preventDefault(); start(t.getAttribute("data-quiz")); return; }}
+    if (t.classList.contains("opt")) {{ answer(+t.getAttribute("data-k")); return; }}
+    if (t.id === "next") {{ run.i++; run.answered = false; if (run.i < run.items.length) {{ draw(); box.querySelector(".opt").focus({{ preventScroll: true }}); }} else finish(); return; }}
+    if (t.id === "quit") {{ back(); return; }}
+    if (t.id === "again") {{ start(run.quiz.id); return; }}
+    if (t.id === "missedBtn") {{ start(run.quiz.id, true); return; }}
+  }});
+  if (document.documentElement.className.indexOf("embed") > -1) document.querySelectorAll("a[href^='/']").forEach(function (a) {{ a.target = "_top"; }});
+  paintBest();
+  var m = /[?&]quiz=([a-z]+)/.exec(location.search); if (m) start(m[1]);
+}})();
+</script>
+</body>
+</html>
+'''
+open(os.path.join(ROOT, "study.html"), "w", encoding="utf-8").write(page)
+print(f"built study.html: {len(data['quizzes'])} quizzes, {TOTAL} questions")

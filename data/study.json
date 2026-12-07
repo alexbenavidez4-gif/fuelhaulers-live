@@ -1,0 +1,148 @@
+{
+ "source": {
+  "name": "Texas Commercial Driver Handbook (DL-7C), Sections 8 and 9",
+  "revised": "March 2026",
+  "url": "https://www.dps.texas.gov/InternetForms/Forms/DL-7C.pdf"
+ },
+ "quizzes": [
+  {
+   "id": "basics",
+   "title": "Hazmat Basics & Shipping Papers",
+   "short": "Basics",
+   "blurb": "Hazard classes, who does what, and reading the shipping paper.",
+   "notes": [
+    "There are 9 hazard classes. Gasoline is Class 3 (flammable liquid). Propane is Division 2.1 (flammable gas). Fuel oil is a combustible liquid.",
+    "The shipper packages, marks, and labels the material, prepares the shipping papers, provides emergency response information, and supplies placards.",
+    "The carrier checks the shipment was prepared right and refuses improper shipments. The driver refuses leaking packages, placards the vehicle when loading, and keeps the papers in the right place.",
+    "The basic description is, in order: identification number, proper shipping name, hazard class or division, and packing group (in Roman numerals, sometimes after \"PG\").",
+    "When hazmat and regular freight share a shipping paper, the hazmat must be listed first, highlighted in a contrasting color, or marked with an X (or RQ) in the HM column.",
+    "RQ means reportable quantity. \"NA\" ID numbers are only used in the U.S. and to and from Canada. A \"G\" in Column 1 means a generic name that needs a technical name.",
+    "While driving, shipping papers go within reach with your seat belt on, or in the pouch on the driver's door. Out of the truck: on the driver's seat or in the door pouch.",
+    "The shipper is responsible for the 24-hour emergency response phone number. Hazmat employees are trained and tested at least every 3 years."
+   ],
+   "questions": [
+    {"q": "How many hazard classes are there?", "a": ["9", "6", "12", "4"], "why": "There are nine hazard classes, plus extra categories like combustible liquids and ORM-D.", "ref": "9.3.1"},
+    {"q": "Gasoline is in which hazard class?", "a": ["Class 3, Flammable Liquids", "Class 2, Gases", "Class 8, Corrosives", "Class 9, Miscellaneous"], "why": "The handbook lists gasoline as the example for Class 3, flammable liquids.", "ref": "Figure 9.1"},
+    {"q": "Propane is in which hazard division?", "a": ["2.1, Flammable Gas", "3, Flammable Liquid", "2.2, Non-Flammable Gas", "4.1, Flammable Solid"], "why": "Propane is the handbook's example of Division 2.1, flammable gases.", "ref": "Figure 9.1"},
+    {"q": "Who must package, mark, and label hazardous materials, prepare the shipping papers, and supply placards?", "a": ["The shipper", "The driver", "The carrier", "The person receiving the load"], "why": "The shipper packages, marks, labels, prepares shipping papers, provides emergency response information, and supplies placards.", "ref": "9.2.1"},
+    {"q": "Who puts the placards on the vehicle when loading, if they're required?", "a": ["The driver", "The shipper", "The consignee", "The dispatcher"], "why": "One of the driver's jobs is to placard the vehicle when loading, if placards are required.", "ref": "9.2.3"},
+    {"q": "A shipping paper lists both hazmat and regular freight. Which of these is NOT an allowed way to show the hazmat?", "a": ["Listing it last with a note", "Listing it first", "Highlighting it in a contrasting color", "Putting an X in the hazardous materials column"], "why": "Hazmat must be entered first, highlighted in a contrasting color, or marked with an X (or RQ) before the description.", "ref": "9.3.5"},
+    {"q": "In what order does the basic description of a hazardous material appear?", "a": ["ID number, proper shipping name, hazard class, packing group", "Proper shipping name, ID number, packing group, hazard class", "Hazard class, ID number, weight, proper shipping name", "Packing group, hazard class, proper shipping name, ID number"], "why": "The basic description is the identification number, proper shipping name, hazard class or division, and packing group, in that order.", "ref": "9.3.5"},
+    {"q": "How is the packing group shown on a shipping paper?", "a": ["In Roman numerals, sometimes after \"PG\"", "As a letter A through D", "As a color code", "As a 4-digit number"], "why": "The packing group is displayed in Roman numerals and may be preceded by \"PG\".", "ref": "9.3.5"},
+    {"q": "What do the letters \"RQ\" on a shipping paper mean?", "a": ["Reportable quantity", "Required quarantine", "Restricted quantity", "Route qualified"], "why": "RQ means the shipment is a reportable quantity of a hazardous substance. Spills of it must be reported.", "ref": "9.3.4"},
+    {"q": "An identification number starts with \"NA.\" What does that mean?", "a": ["The name is only used in the U.S. and to and from Canada", "The material is not applicable to hazmat rules", "It's for air shipments only", "It's a North American Explosive"], "why": "\"NA\" goes with proper shipping names used only within the United States and to and from Canada.", "ref": "9.3.3"},
+    {"q": "A \"G\" in Column 1 of the Hazardous Materials Table means:", "a": ["It's a generic name, and a technical name must go with it on the shipping paper", "It's a gas", "It's only regulated on the ground", "It's going to a government site"], "why": "G marks a generic shipping name. A technical name must go with it on the shipping paper.", "ref": "9.3.3"},
+    {"q": "Where must hazmat shipping papers be while you're driving?", "a": ["Within reach with your seat belt on, or in the pouch on the driver's door", "In the sleeper berth", "In the glove box", "With the load in the trailer"], "why": "Behind the wheel, keep them within reach with your seat belt fastened, or in a pouch on the driver's door.", "ref": "9.6.10"},
+    {"q": "You leave the truck to grab lunch. Where do the hazmat shipping papers go?", "a": ["On the driver's seat or in the driver's door pouch", "In your pocket", "Locked in the sleeper", "Under the dash"], "why": "When you're not behind the wheel, leave shipping papers in the driver's door pouch or on the driver's seat.", "ref": "9.6.10"},
+    {"q": "Who is responsible for the emergency response phone number on the shipping paper?", "a": ["The shipper", "The driver", "The carrier's safety department", "The receiving terminal"], "why": "The emergency response telephone number is the shipper's responsibility.", "ref": "9.3.5"},
+    {"q": "How often must hazmat employees be trained and tested?", "a": ["At least once every 3 years", "Every year", "Every 5 years", "Only once, when hired"], "why": "Hazmat employees must be trained and tested at least once every three years.", "ref": "Section 9 intro"}
+   ]
+  },
+  {
+   "id": "placards",
+   "title": "Placards & Markings",
+   "short": "Placards",
+   "blurb": "Placard tables, sizes, bulk packages, and ID numbers.",
+   "notes": [
+    "A placarded vehicle needs at least 4 identical placards: front, rear, and both sides. The front one can be on the tractor or the trailer.",
+    "Placards are at least 9.84 inches (250 mm) square, set square-on-point like a diamond, at least 3 inches from other markings. Slogans like \"Drive Safely\" are not allowed.",
+    "Table 1 materials (like 1.1 to 1.3 explosives, 2.3 poison gas, 4.3 dangerous when wet) need placards in any amount.",
+    "Table 2 materials (like Class 3 flammable, 2.2 non-flammable gas, Class 8 corrosive) need placards at 1,001 pounds or more total, unless in bulk.",
+    "The DANGEROUS placard is an option when you have 1,001+ pounds of two or more Table 2 classes and haven't loaded 2,205 pounds or more of any one class at one place.",
+    "Bulk packaging is a single container holding more than 119 gallons. A bulk package must be placarded even with only residue in it.",
+    "Cargo tanks show the ID number on placards, orange panels, or white square-on-point displays, in black numbers 3.9 inches (100 mm) tall.",
+    "FLAMMABLE may be used in place of COMBUSTIBLE on a cargo tank. The Class 9 placard isn't required for domestic trips."
+   ],
+   "questions": [
+    {"q": "A placarded vehicle must have at least how many identical placards?", "a": ["4", "2", "1", "6"], "why": "At least four identical placards: on the front, rear, and both sides.", "ref": "9.3.3"},
+    {"q": "How big must a placard be?", "a": ["At least 9.84 inches (250 mm) square, set as a diamond", "At least 6 inches square", "At least 12 inches round", "At least 3 inches tall"], "why": "Placards are at least 250 mm (9.84 inches) square, square-on-point, in a diamond shape.", "ref": "9.3.3"},
+    {"q": "How far from other markings must each placard be?", "a": ["At least 3 inches", "At least 1 inch", "At least 12 inches", "It doesn't matter"], "why": "Each placard must be at least three inches away from any other markings.", "ref": "9.3.10"},
+    {"q": "Which of these must be placarded in any amount (Placard Table 1)?", "a": ["2.3 Poisonous Gas", "Class 3 Flammable Liquids", "Class 8 Corrosives", "2.2 Non-Flammable Gas"], "why": "Division 2.3 poisonous gases are on Table 1, which requires placards for any amount.", "ref": "Figure 9.7"},
+    {"q": "Not counting bulk packaging, Table 2 materials need placards when the total is:", "a": ["1,001 pounds or more, including the packaging", "Any amount", "500 pounds or more", "2,205 pounds or more"], "why": "Except for bulk packaging, Table 2 classes need placards only at 1,001 pounds or more, including the package.", "ref": "9.3.11"},
+    {"q": "When can you use a DANGEROUS placard instead of separate placards?", "a": ["You have 1,001+ lbs of two or more Table 2 classes, and haven't loaded 2,205+ lbs of any one at one place", "Any time you haul more than one hazard class", "Only for Table 1 materials", "When you run out of the right placards"], "why": "DANGEROUS is allowed for mixed Table 2 loads of 1,001+ pounds, unless you loaded 2,205 pounds or more of one class at one place.", "ref": "9.3.11"},
+    {"q": "Bulk packaging is a single container with a capacity greater than:", "a": ["119 gallons", "55 gallons", "500 gallons", "1,000 gallons"], "why": "Bulk packaging is a single container with a capacity greater than 119 gallons.", "ref": "9.3.11"},
+    {"q": "A cargo tank is empty except for a little residue of gasoline. Does it still need placards?", "a": ["Yes, bulk packages with residue must be placarded", "No, only loaded tanks need placards", "Only if it's over 1,001 pounds", "Only on the interstate"], "why": "A bulk package, and the vehicle carrying it, must be placarded even if it only has residue in it.", "ref": "9.3.11"},
+    {"q": "How must a cargo tank show the identification number of its contents?", "a": ["On placards, orange panels, or white square-on-point displays", "Only on the shipping paper", "Painted on the bumper", "On a sticker inside the cab"], "why": "Cargo tanks display the ID number on placards, orange panels, or white square-on-point displays the same size as placards.", "ref": "9.3.3"},
+    {"q": "How tall must the ID numbers on bulk packages be?", "a": ["3.9 inches (100 mm)", "1 inch", "2 inches", "6 inches"], "why": "The rules require black 100 mm (3.9 inch) numbers on orange panels, placards, or a white diamond.", "ref": "9.5.1"},
+    {"q": "On a cargo tank hauling a combustible liquid like fuel oil, which placard may be used instead of COMBUSTIBLE?", "a": ["FLAMMABLE", "DANGEROUS", "CLASS 9", "OXIDIZER"], "why": "FLAMMABLE may be used in place of COMBUSTIBLE on a cargo tank or portable tank.", "ref": "Figure 9.8"},
+    {"q": "Where can the front placard go?", "a": ["On the front of the tractor or the front of the trailer", "Only on the tractor bumper", "Only on the trailer", "On the windshield"], "why": "The front placard may be on the front of the tractor or the front of the trailer.", "ref": "9.3.10"},
+    {"q": "When can you move a vehicle that isn't placarded correctly?", "a": ["Only in an emergency, to protect life or property", "For short trips under 5 miles", "If dispatch approves it", "At night only"], "why": "You may only move an improperly placarded vehicle during an emergency, to protect life or property.", "ref": "9.3.10"},
+    {"q": "Can a placard say \"Drive Safely\"?", "a": ["No, slogans are prohibited", "Yes, on the rear placard only", "Yes, if it's small", "Only on Table 2 placards"], "why": "The use of \"Drive Safely\" and other slogans is prohibited.", "ref": "9.3.10"},
+    {"q": "The words INHALATION HAZARD are on the shipping paper. What placard do you add?", "a": ["POISON INHALATION HAZARD or POISON GAS, even for small amounts", "None if under 1,001 pounds", "DANGEROUS", "Only the hazard class placard"], "why": "Display POISON INHALATION HAZARD or POISON GAS placards in addition to the class placard, even for small amounts.", "ref": "9.3.4"}
+   ]
+  },
+  {
+   "id": "driving",
+   "title": "Driving, Parking & Emergencies",
+   "short": "Road rules",
+   "blurb": "Railroad crossings, smoking, attending, leaks, and fires.",
+   "notes": [
+    "Stop 15 to 50 feet before the nearest rail if you're placarded, carry any amount of chlorine, or have cargo tanks used for hazmat, loaded or empty. Don't shift gears on the tracks.",
+    "No smoking within 25 feet of a placarded cargo tank for Class 3 or Division 2.1, or of any vehicle with Classes 1, 3, 4.1, 4.2, or 5.",
+    "The power unit of a placarded vehicle needs a fire extinguisher rated UL 10 B:C or more.",
+    "Check each tire at the start of each trip and each time you park. The only acceptable way to check pressure is a tire gauge.",
+    "Attending a placarded vehicle means in the vehicle, awake, not in the sleeper, or within 100 feet with it in clear view.",
+    "Turn off the engine to fuel. Someone must be at the nozzle. Never use flares near a Class 3 or 2.1 tank, loaded or empty; use reflective triangles or red electric lights.",
+    "Don't park a placarded vehicle within 300 feet of an open fire. Explosives 1.1 to 1.3: not within 5 feet of the road or 300 feet of a bridge, tunnel, building, or crowd.",
+    "Leak: don't touch it or smell it, don't drive to find help. Park, secure the area, stay, keep people away and upwind, and send for help. The ERG is indexed by proper shipping name and ID number."
+   ],
+   "questions": [
+    {"q": "Your placarded truck comes to a railroad crossing. Where do you stop?", "a": ["15 to 50 feet before the nearest rail", "5 to 10 feet before the nearest rail", "50 to 100 feet before the nearest rail", "You don't have to stop"], "why": "You must stop 15 to 50 feet before the nearest rail.", "ref": "9.6.12"},
+    {"q": "You're pulling an EMPTY cargo tank that's used for hazmat. Do you have to stop at railroad crossings?", "a": ["Yes, cargo tanks used for hazmat must stop loaded or empty", "No, only when loaded", "Only if it still has placards", "Only at crossings without gates"], "why": "Stop if the vehicle has cargo tanks used for hazardous materials, whether loaded or empty.", "ref": "9.6.12"},
+    {"q": "While crossing the railroad tracks, you should:", "a": ["Not shift gears", "Downshift once", "Shift up to clear faster", "Stop on the tracks to look"], "why": "Don't shift gears while crossing the tracks.", "ref": "9.6.12"},
+    {"q": "How close can you smoke to a placarded cargo tank of Class 3 flammable liquid?", "a": ["Not within 25 feet", "Not within 10 feet", "Not within 100 feet", "Anywhere outside the cab"], "why": "Do not smoke within 25 feet of a placarded cargo tank used for Class 3 or Division 2.1.", "ref": "9.6.6"},
+    {"q": "What fire extinguisher must a placarded power unit carry?", "a": ["UL rating of 10 B:C or more", "UL rating of 5 B:C or more", "Any ABC extinguisher", "A water extinguisher"], "why": "The power unit of placarded vehicles must have a fire extinguisher with a UL rating of 10 B:C or more.", "ref": "9.6.8"},
+    {"q": "When must you check the tires on a placarded vehicle?", "a": ["At the start of each trip and each time you park", "Once a day", "Every 2 hours or 100 miles", "Only at the pre-trip"], "why": "Examine each tire at the beginning of each trip and each time the vehicle is parked.", "ref": "9.6.9"},
+    {"q": "What is the only acceptable way to check tire pressure?", "a": ["A tire pressure gauge", "Thumping the tire", "Kicking the tire", "Looking at it"], "why": "The only acceptable way to check tire pressure is to use a tire pressure gauge.", "ref": "9.6.9"},
+    {"q": "Which of these counts as attending a placarded vehicle?", "a": ["Within 100 feet with the truck in clear view", "Asleep in the sleeper berth", "Inside the truck stop eating", "Within 300 feet"], "why": "You must be in the vehicle, awake and not in the sleeper, or within 100 feet with it in clear view.", "ref": "9.6.3"},
+    {"q": "Your tanker hauling gasoline breaks down. What warning devices can you use?", "a": ["Reflective triangles or red electric lights", "Flares", "Fusees", "Any of these"], "why": "Never use burning signals like flares or fusees around a Class 3 or 2.1 tank, loaded or empty.", "ref": "9.6.4"},
+    {"q": "Fueling a truck loaded with hazmat, you must:", "a": ["Turn off the engine and have someone at the nozzle", "Leave the engine idling", "Fuel only at night", "Ground the trailer to the pump"], "why": "Turn off your engine before fueling, and someone must always be at the nozzle controlling fuel flow.", "ref": "9.6.7"},
+    {"q": "How close to an open fire can you park a placarded vehicle?", "a": ["Not within 300 feet", "Not within 50 feet", "Not within 25 feet", "Not within 1,000 feet"], "why": "Do not park within 300 feet of an open fire.", "ref": "9.6.2"},
+    {"q": "Hazmat is slowly leaking from your truck at a rest area and there's no phone. What do you do?", "a": ["Park, secure the area, stay there, and send someone for help", "Drive to the next truck stop to call", "Find the leak by smell", "Repack the leaking container"], "why": "Never keep driving to find a phone. Park, secure the area, stay, and send someone for help, ideally with the details written down.", "ref": "9.7.3"},
+    {"q": "Why should you never try to find a leak by smell?", "a": ["Toxic gases can destroy your sense of smell and can hurt or kill you", "It wastes time", "Most hazmat has no smell", "It's illegal to sniff cargo"], "why": "Toxic gases can destroy your sense of smell and can injure or kill you even if they don't smell.", "ref": "9.7.3"},
+    {"q": "The National Response Center must be called when property damage from a hazmat incident is estimated to exceed:", "a": ["$50,000", "$5,000", "$10,000", "$100,000"], "why": "Call when estimated property damage exceeds $50,000, among other triggers like a death or a hospitalization.", "ref": "9.7.5"},
+    {"q": "The Emergency Response Guidebook (ERG) is indexed by:", "a": ["Proper shipping name and ID number", "Carrier name", "Hazard class color", "Zip code"], "why": "The ERG is indexed by proper shipping name and hazardous materials identification number.", "ref": "9.7.1"}
+   ]
+  },
+  {
+   "id": "tanker",
+   "title": "Tank Vehicles (Tanker)",
+   "short": "Tanker",
+   "blurb": "Surge, baffles, rollover, outage, and loading a cargo tank.",
+   "notes": [
+    "You need a tank endorsement to haul a liquid or gas in tanks with an individual capacity over 119 gallons and a total of 1,000 gallons or more. The liquid doesn't have to be hazmat.",
+    "The most important thing to check is leaks. Never drive with open valves or manhole covers. Close all manholes and valves before moving, no matter how little is in the tank.",
+    "High center of gravity: tankers can roll over at the posted speed for a curve. Take curves and ramps well below the posted speed.",
+    "Surge comes from liquid moving in a partly full tank. When you stop, the wave pushes the truck the way the wave is moving.",
+    "Baffles (bulkheads with holes) control front-to-back surge, but side-to-side surge still happens. Smooth bore tanks have nothing inside, are usually food grade like milk, and surge hard.",
+    "Bulkheads split a tank into compartments; watch weight distribution. Outage is the room left for liquid to expand. Never load a cargo tank totally full.",
+    "How much to load depends on how much the liquid expands, its weight, and legal weight limits. Keep steady brake pressure and don't release too soon. Slow before curves, then accelerate slightly through.",
+    "Wet roads double stopping distance, and empty tankers may take longer to stop than full ones. Loading flammable liquid: engine off unless it runs the pump; ground the tank before opening the fill hole."
+   ],
+   "questions": [
+    {"q": "When do you need a tank endorsement?", "a": ["Tanks over 119 gallons each and 1,000 gallons or more total", "Any tank over 55 gallons", "Only for hazmat tanks", "Tanks over 5,000 gallons"], "why": "A tank endorsement is required for tanks with an individual rated capacity over 119 gallons and an aggregate of 1,000 gallons or more.", "ref": "Section 8"},
+    {"q": "Does the liquid have to be hazardous for you to need a tank endorsement?", "a": ["No, any liquid or gas counts", "Yes, only hazmat", "Only flammable liquids", "Only gases"], "why": "The liquid or gas does not have to be a hazardous material.", "ref": "Section 8"},
+    {"q": "What's the most important thing to check on any tank vehicle?", "a": ["Leaks", "Tire tread", "Mirror adjustment", "The radio"], "why": "On all tank vehicles, the most important item to check for is leaks.", "ref": "8.1.1"},
+    {"q": "Why are liquid tankers so easy to roll over?", "a": ["A high center of gravity", "They're longer than other trailers", "They have fewer axles", "They're lighter"], "why": "Much of the load's weight is carried high up, making the vehicle top-heavy and easy to roll over.", "ref": "8.2.1"},
+    {"q": "How should a tanker take a curve or ramp with a posted speed?", "a": ["Well below the posted speed", "At the posted speed", "5 mph over to keep momentum", "In neutral"], "why": "Tests show tankers can turn over at the posted curve speeds, so take curves and ramps well below the posted speed.", "ref": "8.2.1"},
+    {"q": "Liquid surge comes from:", "a": ["Liquid moving in a partially filled tank", "A completely full tank", "Air in the brake lines", "Tire pressure changes"], "why": "Liquid surge results from movement of the liquid in partially filled tanks.", "ref": "8.2.2"},
+    {"q": "You come to a stop on ice in a partly full tanker. What can the surge do?", "a": ["Push the stopped truck forward, even into an intersection", "Nothing once you're stopped", "Pull the truck backward", "Lock the brakes"], "why": "When the wave hits the end of the tank it pushes the truck the way the wave is moving. On ice it can shove a stopped truck into an intersection.", "ref": "8.2.2"},
+    {"q": "What do baffles in a tank do?", "a": ["Control front-to-back surge, but side-to-side surge can still happen", "Stop all surge", "Keep the liquid cool", "Split the tank into sealed compartments"], "why": "Baffles help control forward and backward surge. Side-to-side surge can still occur and can cause a rollover.", "ref": "8.2.4"},
+    {"q": "Smooth bore tanks are usually used for:", "a": ["Food products like milk", "Gasoline", "Compressed gases", "Acids"], "why": "Sanitation rules forbid baffles in food tanks because they're hard to clean, so milk and food products ride in smooth bore tanks.", "ref": "8.2.5"},
+    {"q": "Bulkheads divide a tank into smaller tanks. What do you watch when loading and unloading them?", "a": ["Weight distribution, front to rear", "The tank's color", "Vapor pressure only", "Nothing special"], "why": "With bulkheads, pay attention to weight distribution. Don't put too much weight on the front or rear.", "ref": "8.2.3"},
+    {"q": "What is \"outage\"?", "a": ["Room left in a tank for the liquid to expand", "A leak in the tank", "Time the truck is out of service", "Product the rack ran out of"], "why": "Never load a cargo tank totally full. The room you leave for expanding liquid is outage.", "ref": "8.2.6"},
+    {"q": "Which three things decide how much liquid you can load?", "a": ["How much it expands, the weight of the liquid, and legal weight limits", "Tank color, outside temperature, and time of day", "Distance, fuel price, and traffic", "The number of axles only"], "why": "The amount depends on how much the liquid will expand in transit, its weight, and legal weight limits.", "ref": "8.2.7"},
+    {"q": "How do you help control surge when stopping?", "a": ["Keep steady brake pressure and don't release too soon", "Pump the brakes quickly", "Brake hard at the last second", "Shift to neutral"], "why": "Keep a steady pressure on the brakes and don't release too soon. Brake far ahead and increase following distance.", "ref": "8.3.2"},
+    {"q": "Compared with a full tanker, an EMPTY tanker:", "a": ["May take longer to stop", "Always stops faster", "Stops in the same distance", "Can't skid"], "why": "Empty tank vehicles may take longer to stop than full ones. Wet roads also double stopping distance.", "ref": "8.3.4"},
+    {"q": "Loading a cargo tank with flammable liquid through an open fill hole, when do you ground it?", "a": ["Before opening the fill hole, and keep it until after closing it", "After filling", "Only if it's raining", "Grounding isn't needed for liquids"], "why": "Ground the tank before opening the filling hole and keep the ground until after closing it. Turn the engine off unless it runs a pump.", "ref": "9.5.3"}
+   ]
+  }
+ ],
+ "faqs": [
+  {"q": "What score do I need to pass the CDL hazmat and tanker tests?", "a": "You need at least 80 percent correct on each CDL knowledge test. These practice quizzes use the same 80 percent mark."},
+  {"q": "What do I need for a hazmat endorsement?", "a": "You must pass the hazardous materials knowledge test, and federal rules also require a TSA security threat assessment with fingerprinting before the endorsement is issued."},
+  {"q": "What is the X endorsement?", "a": "On a Texas CDL, the X endorsement combines tank vehicle (N) and hazardous materials (H), which is what most fuel haulers need."},
+  {"q": "Are these the real DPS test questions?", "a": "No. fuelhaulers.live wrote these practice questions from the Texas Commercial Driver Handbook, Sections 8 and 9, which the knowledge tests are based on. Study the handbook too."},
+  {"q": "Do my quiz scores get sent anywhere?", "a": "No. Your best scores save only on your phone. Nothing is sent to fuelhaulers.live or anyone else."}
+ ]
+}

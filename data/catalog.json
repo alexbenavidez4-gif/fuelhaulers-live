@@ -26,13 +26,13 @@
     "link": "/recap"
    },
    {
-    "name": "City chat",
-    "text": "Chat with other drivers in your area about racks, roads, and the job.",
-    "link": "/"
+    "name": "Hazmat & tanker study guide",
+    "text": "Free practice tests for the CDL hazmat (H), tank vehicle (N), and combined X endorsements: 60 questions in 4 quizzes with explanations and study notes from the Texas CDL handbook. Scores stay on your phone.",
+    "link": "/study"
    },
    {
-    "name": "Scale reports",
-    "text": "Drivers report whether weigh stations are open or closed.",
+    "name": "City chat",
+    "text": "Chat with other drivers in your area about racks, roads, and the job.",
     "link": "/"
    },
    {
@@ -61,7 +61,7 @@
  "faqs": [
   {
    "q": "What is fuelhaulers.live?",
-   "a": "A free site and phone app where fuel haulers share live fuel rack and terminal wait times, plus a free HOS recap calculator, city chat, scale reports, and fuel hauling jobs."
+   "a": "A free site and phone app where fuel haulers share live fuel rack and terminal wait times, plus a free HOS recap calculator, a hazmat and tanker CDL study guide, city chat, private messages, and fuel hauling jobs."
   },
   {
    "q": "Is fuelhaulers.live free?",
@@ -86,6 +86,10 @@
   {
    "q": "Which hours of service rules does it cover?",
    "a": "The HOS Recap calculator handles federal 70 hours in 8 days, federal 60 hours in 7 days, and Texas intrastate 70 hours in 7 days. The guides explain the intrastate rules in Texas, Louisiana, Oklahoma, New Mexico, and Utah. Louisiana, New Mexico, and Utah follow the federal rules; Oklahoma allows 12 hours of driving only for loads that are not hazardous materials."
+  },
+  {
+   "q": "Can I study for my hazmat and tanker endorsements here?",
+   "a": "Yes. The Study tab has free practice tests for the CDL hazmat (H), tank vehicle (N), and combined X endorsements: 60 questions in 4 quizzes, each with an explanation and the handbook section it comes from. You need 80 percent to pass the real tests."
   }
  ],
  "guides": [

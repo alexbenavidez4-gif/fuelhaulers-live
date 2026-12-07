@@ -144,14 +144,14 @@ def page(path, title, desc, body, ld, crumbs):
 <body>
 <header class="top"><div class="in">
 <a class="brand" href="/"><img src="/icon-192.png" alt="" width="30" height="30">fuelhaulers.live</a>
-<nav aria-label="Site"><a href="/">Live racks</a><a href="/terminals/">Terminals</a><a href="/recap">HOS Recap</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav>
+<nav aria-label="Site"><a href="/">Live racks</a><a href="/terminals/">Terminals</a><a href="/recap">HOS Recap</a><a href="/study">Hazmat Study</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav>
 </div></header>
 <main>
 <p class="crumbs">{crumb_html}</p>
 {body}
 </main>
 <footer><div class="in">
-<a href="/">Live rack wait times</a> · <a href="/terminals/">Fuel terminals</a> · <a href="/recap">HOS Recap calculator</a> · <a href="/guides/">Guides</a> · <a href="/about/">About</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a><br>
+<a href="/">Live rack wait times</a> · <a href="/terminals/">Fuel terminals</a> · <a href="/recap">HOS Recap calculator</a> · <a href="/study">Hazmat &amp; tanker practice tests</a> · <a href="/guides/">Guides</a> · <a href="/about/">About</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a><br>
 © {TODAY[:4]} fuelhaulers.live · Built by fuel haulers, for fuel haulers. Never post while driving.
 </div></footer>
 </body>
@@ -338,7 +338,8 @@ def build():
     # ---- llms.txt
     L = [f"# {site['name']}", "", f"> {site['summary']} {site['built_by']} Covers {len(terms)} fuel terminals in {site['areas']}. {site['cost']}", "",
          "## Main pages", f"- [Live rack wait times]({SITE}/): driver-posted fuel rack busyness, lanes down, product outages, wait times, usual busy hours",
-         f"- [HOS Recap calculator]({SITE}/recap): free 70-hour / 8-day recap calculator; hours stay on the user's phone",
+         f"- [HOS Recap calculator]({SITE}/recap): free hours of service recap calculator (federal 70/8 and 60/7, Texas 70/7); hours stay on the user's phone",
+         f"- [Hazmat & tanker study guide]({SITE}/study): free CDL H, N, and X endorsement practice tests (60 questions in 4 quizzes) with study notes from the Texas CDL handbook",
          f"- [Fuel terminals by area]({SITE}/terminals/): {len(terms)} racks with addresses and IRS terminal numbers",
          f"- [About]({SITE}/about/)", f"- [Terminal data (JSON)]({SITE}/terminals.json)", "", "## Guides"]
     L += [f"- [{g['title']}]({SITE}/guides/{g['slug']}/): {g['description']}" for g in cat["guides"]]
@@ -347,7 +348,7 @@ def build():
     write("llms.txt", "\n".join(L) + "\n")
 
     # ---- sitemap
-    base = [("/", "daily", "1.0"), ("/recap", "monthly", "0.9")] + urls + [("/privacy.html", "yearly", "0.2"), ("/terms.html", "yearly", "0.2")]
+    base = [("/", "daily", "1.0"), ("/recap", "monthly", "0.9"), ("/study", "monthly", "0.8")] + urls + [("/privacy.html", "yearly", "0.2"), ("/terms.html", "yearly", "0.2")]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>" for u, c, p in base]
     sm.append("</urlset>")

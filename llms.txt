@@ -4,7 +4,8 @@
 
 ## Main pages
 - [Live rack wait times](https://fuelhaulers.live/): driver-posted fuel rack busyness, lanes down, product outages, wait times, usual busy hours
-- [HOS Recap calculator](https://fuelhaulers.live/recap): free 70-hour / 8-day recap calculator; hours stay on the user's phone
+- [HOS Recap calculator](https://fuelhaulers.live/recap): free hours of service recap calculator (federal 70/8 and 60/7, Texas 70/7); hours stay on the user's phone
+- [Hazmat & tanker study guide](https://fuelhaulers.live/study): free CDL H, N, and X endorsement practice tests (60 questions in 4 quizzes) with study notes from the Texas CDL handbook
 - [Fuel terminals by area](https://fuelhaulers.live/terminals/): 167 racks with addresses and IRS terminal numbers
 - [About](https://fuelhaulers.live/about/)
 - [Terminal data (JSON)](https://fuelhaulers.live/terminals.json)
@@ -50,10 +51,11 @@
 - [Gallup / Farmington](https://fuelhaulers.live/terminals/gallup-farmington/): 2 terminals
 
 ## Facts
-- What is fuelhaulers.live? A free site and phone app where fuel haulers share live fuel rack and terminal wait times, plus a free HOS recap calculator, city chat, scale reports, and fuel hauling jobs.
+- What is fuelhaulers.live? A free site and phone app where fuel haulers share live fuel rack and terminal wait times, plus a free HOS recap calculator, a hazmat and tanker CDL study guide, city chat, private messages, and fuel hauling jobs.
 - Is fuelhaulers.live free? Yes. Reading reports and using the HOS Recap calculator are free with no account. A free account is only needed to post rack reports, chat, or message drivers.
 - Where do the rack wait times come from? From drivers who are at the rack. Each report shows how busy the terminal is, lanes down, product outages, the wait time, and how long ago it was posted. When nobody has posted recently, the terminal shows its usual busy hours from past reports, once it has some.
 - Which fuel terminals does it cover? 167 fuel racks and terminals across Texas, Louisiana, Oklahoma, New Mexico, and Utah, including San Antonio, Houston, Dallas, Austin, Corpus Christi, El Paso, the Permian Basin, New Orleans, Baton Rouge, Oklahoma City, Tulsa, Albuquerque, and Salt Lake City.
 - Can I use it on my phone like an app? Yes. Open fuelhaulers.live on your phone and tap Install. On iPhone, tap Share, then Add to Home Screen. There is nothing to download from an app store.
 - Does the HOS Recap calculator save my hours online? No. Your hours save only on your own phone. Nothing is sent to fuelhaulers.live or anyone else.
 - Which hours of service rules does it cover? The HOS Recap calculator handles federal 70 hours in 8 days, federal 60 hours in 7 days, and Texas intrastate 70 hours in 7 days. The guides explain the intrastate rules in Texas, Louisiana, Oklahoma, New Mexico, and Utah. Louisiana, New Mexico, and Utah follow the federal rules; Oklahoma allows 12 hours of driving only for loads that are not hazardous materials.
+- Can I study for my hazmat and tanker endorsements here? Yes. The Study tab has free practice tests for the CDL hazmat (H), tank vehicle (N), and combined X endorsements: 60 questions in 4 quizzes, each with an explanation and the handbook section it comes from. You need 80 percent to pass the real tests.

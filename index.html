@@ -257,12 +257,7 @@ main#app{min-height:100vh}
 .site-foot{border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center;padding:20px 16px 30px}
 .dangerzone{margin-top:22px;border-color:#5a1f1f}
 .ghost.danger{border-color:var(--s3);color:#ff9b9b}
-.scaleTop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.scaleTop .pill{margin-right:0}
 .hw{display:inline-block;font:700 italic 15px "Barlow Condensed",sans-serif;background:var(--chip);color:var(--orange2);border:1px solid #3a2a18;border-radius:3px;padding:1px 7px;vertical-align:middle;margin-left:4px}
-.scalebtn{flex:1;padding:10px 12px;font-size:16px}
-.scalebtn.open{background:linear-gradient(#ff5a5f,#c81e2a);color:#fff}
-.scalebtn.closed{background:linear-gradient(#3fbf6e,#237a45);color:#fff}
 .roletag{display:inline-block;font:700 11px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.04em;background:#2b3a55;color:#cfe0ff;border-radius:3px;padding:1px 6px;vertical-align:middle}
 .msg.mine .roletag{background:rgba(0,0,0,.25);color:inherit}
 .rolesel{width:auto;padding:6px 8px;font-size:14px}
@@ -493,7 +488,7 @@ main>input[type=text],.regionSel{background:var(--navyDeep);color:var(--chalk);b
 .busyBox .section{color:var(--chalk)}
 .mbars{margin-top:auto}
 .sheet .section{font-size:26px}
-@media (max-width:700px){.tgrid{grid-template-columns:1fr}.tstats b{font-size:28px}.nav{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:700px){.tgrid{grid-template-columns:1fr}.tstats b{font-size:28px}.nav{grid-template-columns:repeat(5,1fr);gap:4px}.navbtn .in,.navbtn[aria-current="true"] .in{flex-direction:column;gap:3px;padding:7px 2px}.navbtn .lb{font-size:10.5px;letter-spacing:.02em}.navwrap{min-height:108px}}
 @keyframes navGlow{0%,16%,100%{background:transparent;box-shadow:none;transform:scale(1)}7%{background:rgba(244,185,66,.22);box-shadow:inset 0 -3px 0 #F4B942,0 0 16px rgba(244,185,66,.45);transform:scale(1.08)}}
 #tabs.pulse .navbtn .in{animation:navGlow 2.8s ease-in-out 2}
 #tabs.pulse .navbtn:nth-child(2) .in{animation-delay:.4s}
@@ -504,7 +499,6 @@ main>input[type=text],.regionSel{background:var(--navyDeep);color:var(--chalk);b
 #tabs.pulse .navbtn:nth-child(7) .in{animation-delay:2.4s}
 #tabs.pulse .navbtn:nth-child(8) .in{animation-delay:2.8s}
 .hosFrame{display:block;width:100%;height:1400px;border:0;border-radius:16px;overflow:hidden;background:transparent}
-.scaleSec{margin:0 0 20px}.scaleSec>summary{cursor:pointer;list-style:none;padding:14px 16px;border-radius:14px;background:var(--panel,#fff);border:1px solid rgba(15,36,54,.15);font-weight:800;font-size:17px}.scaleSec>summary::-webkit-details-marker{display:none}.scaleSec>summary::after{content:' ▾';float:right}.scaleSec[open]>summary::after{content:' ▴'}.scaleSec #scaleBody{margin-top:10px}
 .recapBtn{display:flex;align-items:center;gap:14px;margin:14px 0;padding:18px 20px;border-radius:16px;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--orange),var(--orangeDeep));border:3px solid var(--orange2);animation:recapFlash 1.6s ease-in-out infinite}
 .recapBtn span{flex:1;display:flex;flex-direction:column;line-height:1.1}
 .recapBtn b{font-size:24px;letter-spacing:.04em}
@@ -585,7 +579,7 @@ a{color:#B5401C}
 <section class="seoAbout" aria-labelledby="aboutH">
   <h2 id="aboutH">Live fuel rack wait times, from the drivers in line</h2>
   <p>fuelhaulers.live is a free site and app for fuel haulers and tanker drivers. Drivers at the rack post how busy each fuel terminal is right now, from dead to packed, with lanes down, product outages, and about how long the wait is. Check the rack before you roll, see the usual busy hours for each terminal, and pick the fastest load.</p>
-  <p>It also has city chat for 32 areas in Texas, Louisiana, Oklahoma, New Mexico, and Utah, weigh station (scale) reports, fuel hauling jobs, carrier reviews, private messages between drivers, and a free <a href="/recap">HOS recap calculator</a> for federal 70-hour / 8-day, 60-hour / 7-day, and Texas 70-hour / 7-day rules. Built by fuel haulers, for fuel haulers.</p>
+  <p>It also has city chat for 32 areas in Texas, Louisiana, Oklahoma, New Mexico, and Utah, fuel hauling jobs, carrier reviews, private messages between drivers, a free <a href="/study">hazmat and tanker CDL study guide</a> with practice quizzes, and a free <a href="/recap">HOS recap calculator</a> for federal 70-hour / 8-day, 60-hour / 7-day, and Texas 70-hour / 7-day rules. Built by fuel haulers, for fuel haulers.</p>
   <p>New to the rules? Read <a href="/guides/hours-of-service-by-state/">hours of service by state</a>, <a href="/guides/texas-vs-federal-hours-of-service/">Texas vs. federal hours of service</a>, <a href="/guides/70-hour-8-day-recap-explained/">how the 70-hour recap works</a>, and <a href="/guides/34-hour-restart/">the 34-hour restart</a>.</p>
   <h3><a href="/terminals/">Fuel terminals we cover</a></h3>
   <p class="seoNote">167 fuel racks and terminals across Texas, Louisiana, Oklahoma, New Mexico, and Utah, including San Antonio, Houston, Dallas, Austin, Corpus Christi, El Paso, New Orleans, Baton Rouge, Oklahoma City, Tulsa, Albuquerque, and Salt Lake City.</p>
@@ -605,12 +599,12 @@ function roleTag(p){return p&&p.role&&p.role!=='driver'?`<span class="roletag">$
 const REGIONS=['San Antonio','Austin','Houston','Dallas','Corpus Christi','Laredo','Rio Grande Valley','Waco / Bryan','Beaumont / Port Arthur','East Texas','El Paso','Permian Basin','Abilene / San Angelo','Lubbock','Amarillo / Panhandle','Wichita Falls','Victoria','Salt Lake City','Cedar City / St. George','Cisco / Grand Junction','Shreveport / Monroe','Alexandria / Opelousas','Lake Charles','Baton Rouge','New Orleans','Oklahoma City','Tulsa','Ardmore / Wynnewood','Enid / Ponca City','Albuquerque','Artesia','Gallup / Farmington'];
 const ST=[{n:'Dead',c:'var(--s0)'},{n:'Moderate',c:'var(--s1)'},{n:'Busy',c:'var(--s2)'},{n:'Packed',c:'var(--s3)'}];
 const CATS=[['pay','Pay'],['home','Home time'],['equip','Equipment'],['dispatch','Dispatch'],['safety','Safety']];
-const TABS=[['racks','Rack','Rack'],['chat','City Chat','Chat'],['dm','Messages','DMs'],['hos','HOS Recap','HOS'],['news','News','News'],['jobs','Jobs & Reviews','Jobs'],['memorial','Memorial','Memorial'],['me','Me','Me']];
+const TABS=[['racks','Rack','Rack'],['chat','City Chat','Chat'],['dm','Messages','DMs'],['hos','HOS Recap','HOS'],['study','Hazmat & Tanker Study','Study'],['news','News','News'],['jobs','Jobs & Reviews','Jobs'],['memorial','Memorial','Memorial'],['me','Me','Me']];
 const ICONS={
   racks:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 7.2v3.3c0 1.7 3.6 3 8 3s8-1.3 8-3V7.2c-1.4 1.4-4.5 2.2-8 2.2S5.4 8.6 4 7.2z"/><path d="M4 12.7V16c0 1.7 3.6 3 8 3s8-1.3 8-3v-3.3c-1.4 1.4-4.5 2.2-8 2.2s-6.6-.8-8-2.2z"/><path d="M4 18.2V19c0 1.7 3.6 3 8 3s8-1.3 8-3v-.8c-1.4 1.4-4.5 2.2-8 2.2s-6.6-.8-8-2.2z"/>',
   chat:'<path d="M3 3h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8l-4 3.5V13H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M18 7.5h3a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1V21l-4-3.5h-5a2 2 0 0 1-2-2V15h6a3 3 0 0 0 3-3z"/><circle cx="5" cy="8" r="1.2" fill="#111"/><circle cx="8.5" cy="8" r="1.2" fill="#111"/><circle cx="12" cy="8" r="1.2" fill="#111"/>',
   hos:'<path fill-rule="evenodd" d="M12 1.5a10.5 10.5 0 1 1 0 21 10.5 10.5 0 0 1 0-21zm-1.3 4.2v7.1l5.4 3.3 1.3-2.1-4.2-2.6V5.7z"/>',
-  scales:'<path fill-rule="evenodd" d="M12 1.8a1.6 1.6 0 0 1 1.6 1.6V5h6v2h-1.2l2.9 7.2a3.6 3.6 0 0 1-7.2 0L17 7h-3.4v12.2H17v2.3H7v-2.3h3.4V7H7l2.9 7.2a3.6 3.6 0 0 1-7.2 0L5.6 7H4.4V5h6V3.4A1.6 1.6 0 0 1 12 1.8zm5.9 7.3-1.7 4.4h3.4zm-11.8 0-1.7 4.4h3.4z"/>',
+  study:'<path d="M2 4.5C4.8 3.4 8.3 3.6 11 5.2v15.3C8.3 19 4.8 18.8 2 19.9z"/><path d="M22 4.5c-2.8-1.1-6.3-.9-9 .7v15.3c2.7-1.5 6.2-1.7 9-.6z"/>',
   feed:'<path d="M4 2.5h16a1.5 1.5 0 0 1 1.5 1.5v13a1.5 1.5 0 0 1-1.5 1.5H9.5L5 22v-3.5H4A1.5 1.5 0 0 1 2.5 17V4A1.5 1.5 0 0 1 4 2.5z"/><path d="M6.5 7h11M6.5 10.5h11M6.5 14h7" stroke="#111" stroke-width="1.8" stroke-linecap="round"/>',
   jobs:'<path d="M9 1.5h6a1 1 0 0 1 1 1V4h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2.5a1 1 0 0 1 1-1z"/><path d="M7.5 10l1.5 1.5 2.5-2.5M7.5 15.5l1.5 1.5 2.5-2.5M13.5 10.3h3.5M13.5 15.8h3.5" stroke="#111" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
   memorial:'<path fill-rule="evenodd" d="M12 1.5c2.9 0 4.7 2.1 4.7 4.7 0 2-1 3.8-2.5 5.8L20.3 20l-2.8 2.2-5.5-7.4-5.5 7.4L3.7 20l6.1-8C8.3 10 7.3 8.2 7.3 6.2 7.3 3.6 9.1 1.5 12 1.5zm0 2.6c-1.2 0-2 .9-2 2.2 0 1.2.8 2.7 2 4.2 1.2-1.5 2-3 2-4.2 0-1.3-.8-2.2-2-2.2z"/>',
@@ -790,7 +784,7 @@ const TERMINALS=[
 ];
 
 /* screen settings remembered on this phone (not driver data) */
-let S={tab:'racks',region:'San Antonio',city:'San Antonio',scaleRegion:'All',q:'',auth:'in'};
+let S={tab:'racks',region:'San Antonio',city:'San Antonio',q:'',auth:'in'};
 function hadAccount(){try{return localStorage.getItem('fhl-member')==='1'}catch(e){return false}}
 S.auth=hadAccount()?'in':'up';
 function joinNow(){S.auth='up';go('me')}
@@ -868,10 +862,10 @@ if(S.tab==='feed'||S.tab==='scales')S.tab='hos';
   if(c&&REGIONS.includes(c)){S.tab='racks';S.region=c}
   const t=r&&TERMINALS.find(x=>x.id===r);
   if(t){S.tab='racks';S.region=t.region;setTimeout(()=>terminal(t.id),900)}}catch(e){}})();
-function save(){try{localStorage.setItem('fhl-ui',JSON.stringify({tab:S.tab,region:S.region,city:S.city,scaleRegion:S.scaleRegion}))}catch(e){}}
+function save(){try{localStorage.setItem('fhl-ui',JSON.stringify({tab:S.tab,region:S.region,city:S.city}))}catch(e){}}
 
 /* live data from the database */
-const D={react:{},scales:null,sreports:[],blocked:new Set(),tPhotos:[],admin:{},session:null,me:null,people:{},reports:[],loaded:{},posts:null,liked:new Set(),chats:{},companies:null,reviews:[],jobs:[],tributes:null,checkEmail:null,recovery:false};
+const D={react:{},blocked:new Set(),tPhotos:[],admin:{},session:null,me:null,people:{},reports:[],loaded:{},posts:null,liked:new Set(),chats:{},companies:null,reviews:[],jobs:[],tributes:null,checkEmail:null,recovery:false};
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -901,7 +895,7 @@ function canPost(){
 }
 function canDrive(){
   if(!canPost())return false;
-  if(D.me.role&&D.me.role!=='driver'){toast('Rack reports, scale reports, and company reviews are for drivers only');return false}
+  if(D.me.role&&D.me.role!=='driver'){toast('Rack reports and company reviews are for drivers only');return false}
   return true;
 }
 const FLAG_REASONS=['Spam or advertising','Harassment or threats','Fake or false information','Personal info about someone','Sexual or offensive content','Other'];
@@ -947,7 +941,7 @@ function thumb(kind,id,own){const o=rx(kind,id);
   return `<button class="ghost sm react ${o.mine?'on':''}" onclick="toggleReact('${kind}',${id})" aria-label="Thumbs up">👍${o.n?' '+o.n:''}</button>`}
 
 function flagGroups(){const g={};(D.admin.flags||[]).forEach(f=>{const k=f.kind+':'+f.item_id;(g[k]=g[k]||{kind:f.kind,item_id:f.item_id,list:[]}).list.push(f)});return Object.values(g)}
-function adminCount(){const A=D.admin;if(!A.pending)return 0;return A.pending.length+A.tributes.length+flagGroups().length+(A.scales||[]).length}
+function adminCount(){const A=D.admin;if(!A.pending)return 0;return A.pending.length+A.tributes.length+flagGroups().length}
 function regionPicker(key,withAll){
   const cur=S[key],list=withAll?['All',...REGIONS]:REGIONS;
   if(!list.includes(cur))S[key]=withAll?'All':REGIONS[0];
@@ -1493,99 +1487,12 @@ function outFields(){return `<label>Arms or bays down</label>
   </div>
   <button type="button" class="btn alt" style="margin-top:8px" onclick="addOut()">+ Add to list</button>`}
 
-/* ---------- SCALES ---------- */
-const SCALE_FRESH=60*M;
-async function loadScales(){
-  const since=new Date(Date.now()-3*60*M).toISOString();
-  const [s,r]=await Promise.all([
-    sb.from('scales').select('*').order('highway').order('name'),
-    sb.from('scale_reports').select('id,scale_id,is_open,created_at,user_id').gte('created_at',since).order('created_at',{ascending:false}).limit(1000)]);
-  if(s.error||r.error){D.scales=[];D.scalesErr=true;if(S.tab==='hos')render();return}
-  D.scalesErr=false;D.scales=s.data;D.sreports=r.data;
-  if(S.tab==='hos')render();
-}
-function scaleStatus(id){
-  const recent=D.sreports.filter(x=>x.scale_id===id&&Date.now()-T(x.created_at)<SCALE_FRESH);
-  if(!recent.length)return null;
-  const last=recent[0],agree=recent.filter(x=>x.is_open===last.is_open).length;
-  return {open:last.is_open,at:T(last.created_at),agree};
-}
-function scaleLabel(s){return `${esc(s.highway)}${s.direction?' '+esc(s.direction):''}`}
-/* ---------- HOS RECAP TAB (the /recap calculator inside the app, weigh stations below) ---------- */
-function hos(){
-  return `<iframe id="hosFrame" class="hosFrame" src="/recap?embed=1" title="HOS Recap calculator" loading="eager" onload="hosFit()"></iframe>
-  <p class="note" style="text-align:center;margin:6px 0 18px"><a href="/guides/hours-of-service-by-state/">Hours of service rules by state</a></p>
-  <details id="scaleSec" class="scaleSec" ${S.scalesOpen?'open':''} ontoggle="S.scalesOpen=this.open;save();hosScales()"><summary>Weigh stations: open or closed?</summary><div id="scaleBody"></div></details>`;
-}
-function hosScales(){const sec=$('scaleSec'),b=$('scaleBody');if(!sec||!b)return;b.innerHTML=sec.open?scales():''}
-function hosFit(){const f=$('hosFrame');if(!f)return;try{const d=f.contentDocument;const fit=()=>{f.style.height=(d.documentElement.scrollHeight+4)+'px'};fit();if(!f._ro&&window.ResizeObserver){f._ro=new ResizeObserver(fit);f._ro.observe(d.body)}}catch(e){f.style.height='1400px'}}
-function scales(){
-  if(!D.scales){loadScales();return '<div class="card empty">Loading...</div>'}
-  if(D.scalesErr)return '<div class="card empty">Scale reports are almost ready. Check back soon.</div>';
-  const list=D.scales.filter(s=>s.approved&&(S.scaleRegion==='All'||s.region===S.scaleRegion))
-    .sort((a,b)=>((scaleStatus(b.id)?1:0)-(scaleStatus(a.id)?1:0))||(a.highway+a.name).localeCompare(b.highway+b.name));
-  const mineWaiting=D.scales.filter(s=>!s.approved&&s.created_by===uid());
-  const isAdmin=D.me&&D.me.is_admin;
-  return `<h2 class="section">Scale reports</h2>
-  <p class="note">Is the scale open or closed? Reports clear after 1 hour. Only report when you're parked or stopped. Reports are blocked while your truck is moving.</p>
-  ${regionPicker('scaleRegion',true)}
-  ${list.length?'':'<div class="card empty">No scales listed for this area yet. Know one? Add it below.</div>'}
-  ${list.map(s=>{const st=scaleStatus(s.id);return `<div class="card scalecard">
-    <div class="scaleTop">
-      <div><h3 style="font-size:22px">${esc(s.name)} <span class="hw">${scaleLabel(s)}</span></h3>
-        ${s.near?`<div class="addr">${esc(s.near)}</div>`:''}
-        <div class="addr">${st?`Reported ${ago(st.at)}${st.agree>1?`, ${st.agree} drivers agree`:''}`:'No report in the last hour'}</div></div>
-      ${st?`<span class="pill" style="background:${st.open?'var(--s3)':'var(--s0)'}">${st.open?'Open':'Closed'}</span>`:'<span class="pill none">No data</span>'}
-    </div>
-    <div class="actions"><button class="btn scalebtn open" onclick="reportScale(${s.id},true,this)">It's open</button><button class="btn scalebtn closed" onclick="reportScale(${s.id},false,this)">It's closed</button>
-      ${isAdmin?`<button class="ghost" onclick="removeScale(${s.id})">Remove</button>`:''}</div>
-  </div>`}).join('')}
-  ${mineWaiting.length?`<div class="card"><b>Waiting for approval:</b> ${mineWaiting.map(s=>esc(s.name+' '+s.highway)).join(', ')}</div>`:''}
-  <button class="btn alt block" style="margin-top:6px" onclick="scaleForm()">Add a scale that's missing</button>`;
-}
-async function reportScale(id,open,b){
-  if(!canDrive())return;
-  const s=D.scales.find(x=>x.id===id);
-  if(!await notRolling(b))return;
-  if(!confirm(`Report ${s.name} ${s.highway}${s.direction?' '+s.direction:''} as ${open?'OPEN':'CLOSED'}?\n\nOnly report when you're parked or stopped.`))return;
-  busy(b,true,'Sending...');
-  const {data,error}=await sb.from('scale_reports').insert({scale_id:id,is_open:open}).select('id,scale_id,is_open,created_at,user_id').single();
-  busy(b,false);
-  if(error)return toast('Could not report: '+error.message);
-  if(!D.sreports.some(x=>x.id===data.id))D.sreports.unshift(data);
-  track('scale_report',{scale:s.name+' '+s.highway,status:open?'open':'closed'});
-  render();toast('Thanks! Scale reported '+(open?'open':'closed'));
-}
-function scaleForm(){
-  if(!canPost())return;
-  openSheet(head('Add a scale')+`
-  <p class="note">Tell us where it is. An admin will check it before it shows up.</p>
-  <label for="sc_n">Name or nearest town</label><input type="text" id="sc_n" maxlength="80" placeholder="Example: Seguin">
-  <label for="sc_h">Highway</label><input type="text" id="sc_h" maxlength="40" placeholder="Example: I-10 or US-281">
-  <label for="sc_d">Direction</label><select id="sc_d"><option value="">Not sure</option><option>NB</option><option>SB</option><option>EB</option><option>WB</option><option>Both</option></select>
-  <label for="sc_w">Where exactly? (optional)</label><input type="text" id="sc_w" maxlength="120" placeholder="Example: Mile 616, east of town">
-  <label for="sc_r">Area</label><select id="sc_r">${REGIONS.map(r=>`<option ${r===(S.scaleRegion==='All'?(D.me&&D.me.region):S.scaleRegion)?'selected':''}>${r}</option>`).join('')}</select>
-  <button class="btn block" style="margin-top:14px" onclick="submitScale(this)">Send to admin</button>`);
-}
-async function submitScale(b){
-  const name=$('sc_n').value.trim(),hw=$('sc_h').value.trim().toUpperCase();
-  if(name.length<2)return toast('Add the name or nearest town');
-  if(!hw)return toast('Add the highway');
-  const row={name,highway:hw,region:$('sc_r').value,near:$('sc_w').value.trim()||null};
-  if($('sc_d').value)row.direction=$('sc_d').value;
-  busy(b,true,'Sending...');
-  const {error}=await sb.from('scales').insert(row);
-  busy(b,false);
-  if(error)return toast('Could not send: '+error.message);
-  closeSheet();toast('Sent! It will show once an admin approves it.');D.scales=null;loadScales();if(D.me&&D.me.is_admin){D.admin.loading=false;loadAdmin()}
-}
-async function removeScale(id){
-  const s=D.scales.find(x=>x.id===id);
-  if(!confirm(`Remove ${s.name} ${s.highway} from the list? Its reports will be deleted too.`))return;
-  const {error}=await sb.from('scales').delete().eq('id',id);
-  if(error)return toast(error.message);
-  toast('Removed');D.scales=null;loadScales();if(D.me&&D.me.is_admin){D.admin.loading=false;loadAdmin()}
-}
+/* ---------- HOS RECAP + STUDY TABS (their own pages, shown inside the app) ---------- */
+const FRAMES={hos:['hosFrame','/recap?embed=1','HOS Recap calculator'],study:['studyFrame','/study?embed=1','Hazmat and tanker study guide']};
+function frameTab(k){const [id,src,title]=FRAMES[k];return `<iframe id="${id}" class="hosFrame" src="${src}" title="${title}" loading="eager" onload="frameFit('${id}')"></iframe>`}
+function hos(){return frameTab('hos')+`<p class="note" style="text-align:center;margin:6px 0 18px"><a href="/guides/hours-of-service-by-state/">Hours of service rules by state</a></p>`}
+function study(){return frameTab('study')}
+function frameFit(id){const f=$(id);if(!f)return;try{const d=f.contentDocument;const fit=()=>{f.style.height=(d.documentElement.scrollHeight+4)+'px'};fit();if(!f._ro&&window.ResizeObserver){f._ro=new ResizeObserver(fit);f._ro.observe(d.body)}}catch(e){f.style.height='1400px'}}
 
 /* ---------- MEMBER PROFILE ---------- */
 async function showProfile(id){
@@ -2161,7 +2068,7 @@ function me(){
     <button class="btn block" style="margin-top:14px" onclick="signIn(this)">Sign in</button>
     <div class="actions" style="margin-top:12px"><button class="ghost" onclick="forgot()">Forgot password?</button><button class="ghost" onclick="S.auth='up';render()">New here? Join</button></div></div>`;
   return `<div class="card"><h2 class="section">Join fuelhaulers.live</h2>
-    <p class="note">For fuel haulers and the people who work with them. Rack reports, scale reports, and company reviews are for drivers only.</p>
+    <p class="note">For fuel haulers and the people who work with them. Rack reports and company reviews are for drivers only.</p>
     <label for="jn">Your name</label><input type="text" id="jn" maxlength="100" autocomplete="name">
     <label for="jrole">I am a...</label>
     <select id="jrole"><option value="">Choose one</option><option value="driver">Driver (CDL fuel hauler)</option><option value="dispatcher">Dispatcher</option><option value="manager">Manager or Supervisor</option><option value="other">Other (fuel industry)</option></select>
@@ -2294,8 +2201,7 @@ async function loadAdmin(){
   const want={};f.data.forEach(x=>{if(FLAG_SRC[x.kind])(want[x.kind]=want[x.kind]||[]).push(+x.item_id)});
   const items={};
   await Promise.all(Object.keys(want).map(async k=>{const [tb,cols]=FLAG_SRC[k];const {data}=await sb.from(tb).select('id,'+cols).in('id',want[k]);(data||[]).forEach(r=>items[k+':'+r.id]=r)}));
-  const sc=await sb.from('scales').select('*').eq('approved',false).order('created_at');
-  D.admin={pending:p.data||[],drivers:d.data||[],tributes:t.data||[],flags:f.data,items,scales:sc.error?[]:sc.data};
+  D.admin={pending:p.data||[],drivers:d.data||[],tributes:t.data||[],flags:f.data,items};
   render();
 }
 function flagText(x){
@@ -2333,13 +2239,6 @@ function admin(){
     <div class="actions"><button class="btn" onclick="approveTribute(${t.id},this)">Approve</button><button class="ghost" onclick="deleteTribute(${t.id})">Delete</button></div>
   </div>`).join(''):'<div class="card empty">Nothing waiting.</div>'}
 
-  <h3 class="section" style="font-size:22px;margin-top:20px">Scales waiting (${A.scales.length})</h3>
-  ${A.scales.length?A.scales.map(s=>`<div class="card">
-    <b>${esc(s.name)} ${scaleLabel(s)}</b> <span class="addr">${esc(s.region)}</span>
-    ${s.near?`<div class="addr">${esc(s.near)}</div>`:''}
-    <div class="actions"><button class="btn" onclick="approveScale(${s.id},this)">Approve</button><button class="ghost" onclick="removeScale(${s.id})">Delete</button></div>
-  </div>`).join(''):'<div class="card empty">Nothing waiting.</div>'}
-
   <h3 class="section" style="font-size:22px;margin-top:20px">Reported by members (${flagGroups().length})</h3>
   ${flagGroups().length?flagGroups().map(g=>{const it=A.items[g.kind+':'+g.item_id];return `<div class="card">
     <b>${esc((FLAG_SRC[g.kind]||[,,g.kind])[2])}</b> <span class="addr">reported by ${g.list.length} member${g.list.length>1?'s':''}</span> ${it&&it.hidden?'<span class="tag-s">Hidden automatically</span>':''}
@@ -2354,10 +2253,6 @@ function admin(){
     <span><b>${esc(d.name)}</b> ${roleTag(d)}<br><span class="addr">${[d.company,d.region].filter(Boolean).map(esc).join(', ')}, joined ${ago(T(d.created_at))}</span></span>
     ${d.id===uid()?'<span class="addr">You</span>':`<span class="actions" style="margin:0"><select class="rolesel" aria-label="Role for ${esc(d.name)}" onchange="setRole('${d.id}',this.value)">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${(d.role||'driver')===k?'selected':''}>${v}</option>`).join('')}</select><button class="ghost" onclick="if(confirm('Turn off posting for ${esc(d.name).replace(/'/g,'')}?'))setApproved('${d.id}',false,this)">Remove access</button></span>`}
   </div>`).join('')}</div>`;
-}
-async function approveScale(id,b){
-  busy(b,true);const {error}=await sb.from('scales').update({approved:true}).eq('id',id);busy(b,false);
-  if(error)return toast(error.message);toast('Scale approved');D.admin.loading=false;loadAdmin();D.scales=null;loadScales();
 }
 async function setRole(id,role){
   const {error}=await sb.rpc('admin_set_role',{p_user:id,p_role:role});
@@ -2395,9 +2290,8 @@ function render(){
   document.querySelectorAll('#app input[id],#app textarea[id]').forEach(e=>{if(e.type!=='file'&&e.type!=='checkbox')keep[e.id]=e.value});
   renderTabs();
   $('market').style.display=S.tab==='news'?'block':'none';
-  if(S.tab==='hos'&&$('hosFrame')){hosScales();return} /* don't reload the calculator while it's open */
-  $('app').innerHTML=({racks,chat,dm,hos,news,feed,jobs,memorial,me,admin}[S.tab]||racks)();
-  if(S.tab==='hos')hosScales();
+  if(FRAMES[S.tab]&&$(FRAMES[S.tab][0]))return; /* don't reload the calculator or a quiz while it's open */
+  $('app').innerHTML=({racks,chat,dm,hos,study,news,feed,jobs,memorial,me,admin}[S.tab]||racks)();
   for(const k in keep){const e=$(k);if(e&&e.type!=='file'&&e.type!=='checkbox')e.value=keep[k]}
   if(fid&&$(fid)&&$('app').contains($(fid))){const e=$(fid);e.focus();try{if(pos!=null)e.setSelectionRange(pos,pos)}catch(err){}}
   const m=$('msgs');if(m)m.scrollTop=0;
@@ -2436,9 +2330,6 @@ sb.channel('live')
     list.push(m);if(S.tab==='chat'&&S.city===m.region)render();
   })
   .on('postgres_changes',{event:'INSERT',schema:'public',table:'posts'},()=>loadPosts())
-  .on('postgres_changes',{event:'INSERT',schema:'public',table:'scale_reports'},({new:r})=>{
-    if(D.sreports.some(x=>x.id===r.id))return;D.sreports.unshift(r);if(S.tab==='hos')render();
-  })
   .subscribe();
 
 render();
@@ -2446,8 +2337,7 @@ render();
   const {data}=await sb.auth.getSession();D.session=data.session;await loadMe();await loadBlocks();if(S.tab==='admin'&&!(D.me&&D.me.is_admin))S.tab='racks';render();loadAdmin();
   loadReports();loadPosts();loadJobs();loadTributes();dmUser();
 })();
-setInterval(()=>{if(S.tab==='racks'||S.tab==='hos')render()},60000);
-setInterval(()=>{if(S.tab==='hos'&&S.scalesOpen)loadScales()},5*60000);
+setInterval(()=>{if(S.tab==='racks')render()},60000);
 setInterval(loadReports,5*60000);
 setInterval(()=>{if(uid())loadDMs()},3*60000);
 
