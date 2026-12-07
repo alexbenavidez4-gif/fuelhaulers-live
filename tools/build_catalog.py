@@ -353,7 +353,7 @@ def build():
     write("llms.txt", "\n".join(L) + "\n")
 
     # ---- sitemap
-    base = [("/", "daily", "1.0"), ("/recap", "monthly", "0.9"), ("/study", "monthly", "0.8"), ("/study/hazmat-flashcards/", "monthly", "0.7"), ("/study/tanker-flashcards/", "monthly", "0.7")] + urls + [("/privacy.html", "yearly", "0.2"), ("/terms.html", "yearly", "0.2")]
+    base = [("/", "daily", "1.0"), ("/recap", "monthly", "0.9"), ("/study", "monthly", "0.8"), ("/study/hazmat-flashcards/", "monthly", "0.7"), ("/study/tanker-flashcards/", "monthly", "0.7")] + [(f"/study/{x}/", "monthly", "0.7") for x in ("texas", "louisiana", "oklahoma", "new-mexico", "utah")] + urls + [("/privacy.html", "yearly", "0.2"), ("/terms.html", "yearly", "0.2")]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>" for u, c, p in base]
     sm.append("</urlset>")

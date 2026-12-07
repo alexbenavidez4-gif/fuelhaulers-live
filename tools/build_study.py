@@ -183,6 +183,8 @@ html.embed body {{ background: transparent; }}
         <li><a href="/guides/hazmat-endorsement-renewal-texas/">How to renew your hazmat endorsement in Texas: TSA background check, test, and fees</a></li>
         <li><a href="/guides/cdl-x-endorsement/">What the CDL X endorsement is (tanker plus hazmat)</a></li>
       </ul>
+      <h3 style="margin:16px 0 6px">Practice tests by state</h3>
+      <p><a href="/study/texas/">Texas</a> · <a href="/study/louisiana/">Louisiana</a> · <a href="/study/oklahoma/">Oklahoma</a> · <a href="/study/new-mexico/">New Mexico</a> · <a href="/study/utah/">Utah</a></p>
     </section>
     <section class="faq" aria-labelledby="faqH">
       <h2 id="faqH">Questions drivers ask</h2>
@@ -419,3 +421,105 @@ document.addEventListener("click", function (ev) {{
     os.makedirs(os.path.join(ROOT, "study", cfg["slug"]), exist_ok=True)
     open(os.path.join(ROOT, "study", cfg["slug"], "index.html"), "w", encoding="utf-8").write(fc_page)
     print(f"built study/{cfg['slug']}/: {len(qs)} flashcards")
+
+
+# ---------------------------------------------------------------------------
+# State pages: same practice tests (every state uses the national CDL manual),
+# plus each state's own steps for getting and renewing the endorsement.
+# ---------------------------------------------------------------------------
+ST = json.load(open(os.path.join(ROOT, "data", "study_states.json"), encoding="utf-8"))["states"]
+HZ = [q for t in data["sides"][0]["tests"] for q in t["questions"]]
+TK = [q for t in data["sides"][1]["tests"] for q in t["questions"]]
+TOPICS_H = "Hazard classes, shipping papers, placards and the placard tables, bulk packages and ID numbers, loading and unloading, parking and attending, railroad crossings, and what to do in a leak, spill, or fire (Section 9)."
+TOPICS_T = "Inspecting tank vehicles, high center of gravity and rollover, liquid surge, baffles and smooth bore tanks, bulkheads, outage and how much to load, and safe braking and curves (Section 8)."
+for si, st in enumerate(ST):
+    url = f"https://fuelhaulers.live/study/{st['slug']}/"
+    nm = st["name"]
+    title = f"{nm} CDL HazMat Practice Test & Tanker Practice Test (2026): Free | FuelHaulers"
+    desc = (f"Free {nm} CDL hazmat and tanker endorsement practice tests (90 questions with answers explained), plus how to get "
+            f"or renew your hazmat endorsement with {st['agency']}: TSA check, knowledge test, and ELDT.")
+    samp = [HZ[(si * 7 + k * 11) % len(HZ)] for k in range(5)] + [TK[(si * 5 + k * 7) % len(TK)] for k in range(3)]
+    samples = "".join(f'<article class="fc"><p class="fq">{e(q["q"])}</p><div class="fa" style="display:block"><p><b>Answer:</b> {e(q["a"][0])}</p><p class="fw">{e(q["why"])}</p></div></article>' for q in samp)
+    steps = "".join(f"<li>{e(x)}</li>" for x in st["steps"])
+    others = " · ".join(f'<a href="/study/{o["slug"]}/">{e(o["name"])}</a>' for o in ST if o is not st)
+    src = "".join(f'<li><a href="{e(u)}" rel="noopener">{e(n)}</a></li>' for n, u in st["sources"])
+    guide = f'<p><a href="{st["guide"][0]}">{e(st["guide"][1])} →</a></p>' if st.get("guide") else ""
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "fuelhaulers.live", "item": "https://fuelhaulers.live/"},
+        {"@type": "ListItem", "position": 2, "name": "HazMat & Tanker Study Guide", "item": URL},
+        {"@type": "ListItem", "position": 3, "name": nm, "item": url}]}
+    sp = f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta name="theme-color" content="#1b2a44">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="fuelhaulers.live">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="https://fuelhaulers.live/icon-512.png">
+<script type="application/ld+json">{json.dumps(crumbs)}</script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FN67N6TDTN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-FN67N6TDTN');</script>
+<style>{FC_CSS}
+.crumbs {{ font-size: .88rem; color: #c9d1de; margin: 0 0 6px; }} .crumbs a {{ color: #c9d1de; }}
+.starts {{ display: grid; gap: 10px; margin: 6px 0 4px; }}
+.steps {{ padding-left: 22px; }} .steps li {{ margin: 0 0 10px; }}
+.fc {{ background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin: 0 0 10px; }}
+.fq {{ margin: 0 0 8px; font-weight: 700; }} .fa {{ padding: 10px 12px; border-radius: 10px; background: var(--ok-soft); }} .fa p {{ margin: 0; }} .fa .fw {{ margin-top: 6px; font-size: .95rem; }}
+.src {{ padding-left: 20px; font-size: .92rem; }}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="site"><a href="/">fuelhaulers<span>.live</span></a><span class="tag">{e(nm.upper())} · H · N · X</span></div>
+    <p class="crumbs"><a href="/study">HazMat &amp; Tanker Study Guide</a> › {e(nm)}</p>
+    <h1>{e(nm)} HazMat &amp; <span>Tanker</span> Practice Test</h1>
+    <p class="sub">Free practice for the {e(nm)} CDL HazMat (H), Tanker (N), and X endorsement tests.</p>
+  </div>
+</header>
+<main class="wrap">
+  <p>Every state writes its HazMat and Tanker tests from the same national CDL manual, so the practice questions are the same in {e(nm)} as anywhere else. What's different in {e(nm)} is the process, below. You need 80 percent to pass each test.</p>
+  <div class="starts">
+    <a class="btn" href="/study?quiz=hazmat1">Start HazMat Practice Test 1 (30 questions)</a>
+    <a class="btn" href="/study?quiz=hazmat2">Start HazMat Practice Test 2 (30 questions)</a>
+    <a class="btn" href="/study?quiz=tanker1">Start the Tanker Practice Test (30 questions)</a>
+    <a class="btn alt" href="/study/hazmat-flashcards/">All HazMat questions and answers</a>
+    <a class="btn alt" href="/study/tanker-flashcards/">All Tanker questions and answers</a>
+  </div>
+  <h2>How to get a hazmat endorsement in {e(nm)}</h2>
+  <ol class="steps">{steps}</ol>
+  <h2>Renewing your hazmat endorsement in {e(nm)}</h2>
+  <p>{e(st["renew"])}</p>
+  <p>TSA's fee for new and renewing hazmat applicants is $88.25 as of October 1, 2026, or $41 with a valid TWIC card where the state accepts it. {e(st["agency"])} fees are separate. TSA recommends applying at least 60 days before you need the endorsement.</p>
+  {guide}
+  <h2>What's on the {e(nm)} HazMat and Tanker tests</h2>
+  <p><b>HazMat:</b> {TOPICS_H}</p>
+  <p><b>Tanker:</b> {TOPICS_T}</p>
+  <p>{e(st["extra"])}</p>
+  <h2>Sample practice questions with answers</h2>
+  {samples}
+  <p><a href="/study/hazmat-flashcards/">See all 60 HazMat questions →</a> · <a href="/study/tanker-flashcards/">See all 30 Tanker questions →</a></p>
+  <h2>Other states</h2>
+  <p>{others}</p>
+  <h2>Sources</h2>
+  <ul class="src">{src}<li><a href="https://www.tsa.gov/for-industry/hazmat-endorsement" rel="noopener">TSA: HAZMAT Endorsement</a></li></ul>
+  <p class="fine">Practice questions written by fuelhaulers.live from the CDL handbook; they are not the actual test questions. Rules and fees change, so check with {e(st["agency"])} and TSA before you go. Also on fuelhaulers.live: <a href="/">live fuel rack wait times</a> · <a href="/recap">HOS Recap calculator</a> · <a href="/guides/cdl-x-endorsement/">the X endorsement</a></p>
+</main>
+</body>
+</html>
+'''
+    os.makedirs(os.path.join(ROOT, "study", st["slug"]), exist_ok=True)
+    open(os.path.join(ROOT, "study", st["slug"], "index.html"), "w", encoding="utf-8").write(sp)
+print(f"built {len(ST)} state pages")

@@ -1,0 +1,58 @@
+{
+ "states": [
+  {"slug": "texas", "name": "Texas", "agency": "Texas DPS", "office": "a DPS driver license office",
+   "steps": [
+    "Start the hazmat application at a DPS driver license office: the CDL Application (CDL-1), the Texas Hazardous Materials Endorsement Application (CDL-6), and the CDL medical certification requirement. You can't start fingerprinting on your own.",
+    "Bring proof of U.S. citizenship or permanent residence, like an unexpired U.S. passport or a Green Card.",
+    "Pay the fee and take the HazMat knowledge test, which comes from Section 9 of the Texas CMV Driver's Handbook (DL-7C). You need 80 percent.",
+    "Use the Service Code DPS gives you to schedule TSA fingerprints with IdentoGo.",
+    "First-time hazmat applicants must finish Entry-Level Driver Training (ELDT) first."],
+   "renew": "The hazmat endorsement expires with your CDL or five years after your TSA approval, whichever comes first. Renewing goes back through the DPS hazmat application and a new TSA check, and existing holders get a 90-day temporary endorsement while TSA finishes.",
+   "extra": "In Texas, the Tanker test comes before the HazMat test, and you need 80 percent on each. X on a Texas CDL means both tanker (N) and hazmat (H).",
+   "guide": ["/guides/hazmat-endorsement-renewal-texas/", "Full Texas hazmat renewal guide"],
+   "sources": [["Texas DPS: Hazardous Materials Endorsement (HME) for CDL", "https://www.dps.texas.gov/section/driver-license/hazardous-materials-endorsement-hme-commercial-driver-license-cdl"],
+               ["Texas CMV Driver's Handbook (DL-7C)", "https://www.dps.texas.gov/InternetForms/Forms/DL-7C.pdf"]]},
+  {"slug": "louisiana", "name": "Louisiana", "agency": "Louisiana OMV", "office": "an OMV office",
+   "steps": [
+    "Every hazmat applicant (new, renewal, or change of state) needs a TSA security threat assessment before Louisiana can issue the endorsement. This is a federal requirement.",
+    "You must also take and pass the HazMat knowledge test for a new endorsement, a renewal, or a change of state.",
+    "If you've never had a hazmat endorsement, you must complete Entry-Level Driver Training (ELDT) before you can take the written test.",
+    "Drivers transferring a CDL from another state don't retake the other written or skills tests, except HazMat."],
+   "renew": "To keep your hazmat endorsement when you renew in Louisiana, plan on a new TSA check and passing the HazMat written test again.",
+   "extra": "The HazMat and Tanker questions come from the same national CDL manual Louisiana uses, so these practice tests cover the same material.",
+   "sources": [["Louisiana OMV: New CDL (hazmat requirements)", "https://expresslane.la.gov/omv/drivers/commercial-driver-s-licenses-cdl/new-cdl"],
+               ["Louisiana OMV: CDL Renewal", "https://expresslane.la.gov/omv/drivers/commercial-driver-s-licenses-cdl/cdl-renewal"],
+               ["Louisiana OMV: CDL Transfer", "https://expresslane.la.gov/omv/drivers/commercial-driver-s-licenses-cdl/cdl-transfer"]]},
+  {"slug": "oklahoma", "name": "Oklahoma", "agency": "Service Oklahoma", "office": "a Service Oklahoma licensing office",
+   "steps": [
+    "Complete the TSA background check. It reviews criminal, immigration, and FBI records, and the state will deny the endorsement if TSA finds a security threat.",
+    "Pass the HazMat written test. You can take an endorsement test during the same appointment as your general CDL written test.",
+    "First-time hazmat applicants must complete hazmat Entry-Level Driver Training (ELDT) before the written test."],
+   "renew": "Oklahoma hazmat holders must take the HazMat written test at each renewal and complete a new TSA background check at each renewal. Licensed operators can't renew hazmat endorsements, so plan on a Service Oklahoma licensing office.",
+   "extra": "The questions come from the same national CDL manual Oklahoma uses, so these practice tests cover the same material.",
+   "sources": [["Service Oklahoma: CDL renewal and replacement", "https://oklahoma.gov/service/all-pages/cdl-renewal-replacement-online-.html"],
+               ["Service Oklahoma: Endorsements and restrictions", "https://oklahoma.gov/service/all-pages/endorsements-and-restrictions.html"]]},
+  {"slug": "new-mexico", "name": "New Mexico", "agency": "New Mexico MVD", "office": "an MVD office that handles CDLs",
+   "steps": [
+    "Any driver who needs a hazmat endorsement must take a written test, be fingerprinted, and get a background check.",
+    "Finish the TSA assessment first. New Mexico only lets you take the HazMat knowledge test at an MVD office after the TSA assessment is complete.",
+    "Pass the knowledge test before MVD issues the CDL with the hazmat endorsement.",
+    "First-time hazmat applicants must complete Entry-Level Driver Training (ELDT) before the knowledge test."],
+   "renew": "MVD notifies hazmat holders of the TSA requirement within 60 days of their CDL expiration. Not every MVD field office issues CDLs, so find a CDL office before you go.",
+   "extra": "The questions come from the same national CDL manual New Mexico uses, plus a New Mexico addendum, so these practice tests cover the same core material.",
+   "sources": [["New Mexico MVD: Hazardous Material Endorsement", "https://www.mvd.newmexico.gov/hazardous-material-endorsement/"],
+               ["New Mexico MVD: Is a knowledge test required?", "https://www.mvd.newmexico.gov/?p=4069"],
+               ["New Mexico MVD: Commercial driver", "https://www.mvd.newmexico.gov/drivers/commercial-driver/"]]},
+  {"slug": "utah", "name": "Utah", "agency": "Utah Driver License Division", "office": "a Driver License office",
+   "steps": [
+    "File your TSA application online or by calling 855-347-8371. Utah says this must be done before fingerprinting.",
+    "Then go to your local Driver License office to start the application and the written knowledge test for the hazmat endorsement. The Driver License Division is notified electronically of your TSA results.",
+    "First-time hazmat applicants must complete the theory part of Entry-Level Driver Training (ELDT) before the written test.",
+    "For X (tanker plus hazmat), Utah gives a 30-question hazmat test and a 20-question tanker test. No driving skills test is required."],
+   "renew": "The hazmat written test must be completed at each Utah CDL renewal, along with a TSA check at least every five years. You can renew up to six months before your CDL expires, and CDLs can't be renewed online.",
+   "extra": "The questions come from the same national CDL manual Utah uses, so these practice tests cover the same material.",
+   "sources": [["Utah DLD: Hazardous Materials Endorsement", "https://dld.utah.gov/hme/"],
+               ["Utah DLD: CDL classes, ELDT, endorsements", "https://dld.utah.gov/cdl-class-training-end-rest"],
+               ["Utah DLD: CDL renewal", "https://dld.utah.gov/cdl-renewal/"]]}
+ ]
+}
