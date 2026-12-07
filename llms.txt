@@ -5,7 +5,7 @@
 ## Main pages
 - [Live rack wait times](https://fuelhaulers.live/): driver-posted fuel rack busyness, lanes down, product outages, wait times, usual busy hours
 - [HOS Recap calculator](https://fuelhaulers.live/recap): free hours of service recap calculator (federal 70/8 and 60/7, Texas 70/7); hours stay on the user's phone
-- [Hazmat & tanker study guide](https://fuelhaulers.live/study): free CDL H, N, and X endorsement practice tests (60 questions in 4 quizzes) with study notes from the Texas CDL handbook
+- [Hazmat & tanker study guide](https://fuelhaulers.live/study): free CDL H, N, and X endorsement practice tests (two 30-question HazMat tests and a 30-question Tanker test, kept separate like the real tests) with study notes from the Texas CDL handbook
 - [Fuel terminals by area](https://fuelhaulers.live/terminals/): 167 racks with addresses and IRS terminal numbers
 - [About](https://fuelhaulers.live/about/)
 - [Terminal data (JSON)](https://fuelhaulers.live/terminals.json)
@@ -58,4 +58,4 @@
 - Can I use it on my phone like an app? Yes. Open fuelhaulers.live on your phone and tap Install. On iPhone, tap Share, then Add to Home Screen. There is nothing to download from an app store.
 - Does the HOS Recap calculator save my hours online? No. Your hours save only on your own phone. Nothing is sent to fuelhaulers.live or anyone else.
 - Which hours of service rules does it cover? The HOS Recap calculator handles federal 70 hours in 8 days, federal 60 hours in 7 days, and Texas intrastate 70 hours in 7 days. The guides explain the intrastate rules in Texas, Louisiana, Oklahoma, New Mexico, and Utah. Louisiana, New Mexico, and Utah follow the federal rules; Oklahoma allows 12 hours of driving only for loads that are not hazardous materials.
-- Can I study for my hazmat and tanker endorsements here? Yes. The Study tab has free practice tests for the CDL hazmat (H), tank vehicle (N), and combined X endorsements: 60 questions in 4 quizzes, each with an explanation and the handbook section it comes from. You need 80 percent to pass the real tests.
+- Can I study for my hazmat and tanker endorsements here? Yes. The Study tab has free practice tests for the CDL hazmat (H), tank vehicle (N), and combined X endorsements: two 30-question HazMat tests and a 30-question Tanker test, kept separate like the real tests, each question with an explanation and the handbook section it comes from. You need 80 percent on each real test.

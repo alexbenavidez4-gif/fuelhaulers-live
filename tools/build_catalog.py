@@ -339,7 +339,7 @@ def build():
     L = [f"# {site['name']}", "", f"> {site['summary']} {site['built_by']} Covers {len(terms)} fuel terminals in {site['areas']}. {site['cost']}", "",
          "## Main pages", f"- [Live rack wait times]({SITE}/): driver-posted fuel rack busyness, lanes down, product outages, wait times, usual busy hours",
          f"- [HOS Recap calculator]({SITE}/recap): free hours of service recap calculator (federal 70/8 and 60/7, Texas 70/7); hours stay on the user's phone",
-         f"- [Hazmat & tanker study guide]({SITE}/study): free CDL H, N, and X endorsement practice tests (60 questions in 4 quizzes) with study notes from the Texas CDL handbook",
+         f"- [Hazmat & tanker study guide]({SITE}/study): free CDL H, N, and X endorsement practice tests (two 30-question HazMat tests and a 30-question Tanker test, kept separate like the real tests) with study notes from the Texas CDL handbook",
          f"- [Fuel terminals by area]({SITE}/terminals/): {len(terms)} racks with addresses and IRS terminal numbers",
          f"- [About]({SITE}/about/)", f"- [Terminal data (JSON)]({SITE}/terminals.json)", "", "## Guides"]
     L += [f"- [{g['title']}]({SITE}/guides/{g['slug']}/): {g['description']}" for g in cat["guides"]]

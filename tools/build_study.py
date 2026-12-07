@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds study.html (Hazmat & Tanker study guide + 4 practice quizzes) from data/study.json.
+"""Builds study.html (HazMat & Tanker study guide: separate HazMat and Tanker practice tests) from data/study.json.
 Run: python3 tools/build_study.py   (the site's GitHub Action also runs it)."""
 import html
 import json
@@ -9,23 +9,38 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 data = json.load(open(os.path.join(ROOT, "data", "study.json"), encoding="utf-8"))
 e = html.escape
 SRC = data["source"]
-TOTAL = sum(len(q["questions"]) for q in data["quizzes"])
-TITLE = "Free CDL Hazmat & Tanker Practice Test (H, N, X) | FuelHaulers"
-DESC = (f"Free hazmat and tanker practice tests for your CDL H, N, and X endorsements: {TOTAL} questions in 4 quizzes, "
-        "with study notes from the Texas CDL handbook. Scores save on your phone.")
+TESTS = [dict(t, side=sd["id"]) for sd in data["sides"] for t in sd["tests"]]
+TOTAL = sum(len(t["questions"]) for t in TESTS)
+TITLE = "Free CDL HazMat & Tanker Practice Tests (H, N, X) | FuelHaulers"
+DESC = ("Free CDL practice tests: two 30-question HazMat tests and a 30-question Tanker test, kept separate like the real "
+        "knowledge tests, with study notes from the Texas CDL handbook. Scores save on your phone.")
 URL = "https://fuelhaulers.live/study"
 
-notes_html = ""
-cards_html = ""
-for qz in data["quizzes"]:
-    n = len(qz["questions"])
-    cards_html += f'''<button type="button" class="qcard" data-quiz="{qz["id"]}">
-  <span class="qt">{e(qz["title"])}</span><span class="qb">{e(qz["blurb"])}</span>
-  <span class="qm"><span>{n} questions</span><span class="best" data-best="{qz["id"]}">Not taken yet</span></span>
+tabs_html = ""
+panels_html = ""
+for i, sd in enumerate(data["sides"]):
+    sel = "true" if i == 0 else "false"
+    tabs_html += f'<button type="button" class="sideBtn" role="tab" id="tab-{sd["id"]}" aria-controls="side-{sd["id"]}" aria-selected="{sel}" data-side="{sd["id"]}">{e(sd["name"])}</button>'
+    cards = ""
+    for t in sd["tests"]:
+        n = len(t["questions"])
+        cards += f'''<button type="button" class="qcard" data-quiz="{t["id"]}">
+  <span class="qt">{e(t["title"])}</span>
+  <span class="qm"><span>{n} questions · 80% to pass</span><span class="best" data-best="{t["id"]}">Not taken yet</span></span>
 </button>
 '''
-    lis = "".join(f"<li>{e(t)}</li>" for t in qz["notes"])
-    notes_html += f'<details class="notes"><summary>{e(qz["title"])}</summary><ul>{lis}</ul><button type="button" class="btn small" data-quiz="{qz["id"]}">Take this quiz</button></details>\n'
+    notes = ""
+    for g in sd["notes"]:
+        lis = "".join(f"<li>{e(x)}</li>" for x in g["items"])
+        notes += f'<details class="notes"><summary>{e(g["title"])}</summary><ul>{lis}</ul></details>\n'
+    panels_html += f'''<section class="side" role="tabpanel" id="side-{sd["id"]}" aria-labelledby="tab-{sd["id"]}"{"" if i == 0 else " hidden"}>
+  <p class="intro">{e(sd["intro"])}</p>
+  <h2>{e(sd["test"])} practice</h2>
+  <div class="qgrid">
+{cards}  </div>
+  <h2>Study notes</h2>
+{notes}</section>
+'''
 
 faq_html = "".join(f"<h3>{e(f['q'])}</h3><p>{e(f['a'])}</p>" for f in data["faqs"])
 ld_app = {"@context": "https://schema.org", "@type": "WebApplication", "name": "Hazmat & Tanker CDL Practice Test",
@@ -34,7 +49,7 @@ ld_app = {"@context": "https://schema.org", "@type": "WebApplication", "name": "
           "publisher": {"@type": "Organization", "name": "fuelhaulers.live", "url": "https://fuelhaulers.live/"}}
 ld_faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in data["faqs"]]}
-quiz_js = json.dumps([{"id": q["id"], "title": q["title"], "questions": q["questions"]} for q in data["quizzes"]], ensure_ascii=False)
+quiz_js = json.dumps([{"id": t["id"], "title": t["title"], "side": t["side"], "questions": [{k: q[k] for k in ("q", "a", "why", "ref")} for q in t["questions"]]} for t in TESTS], ensure_ascii=False)
 
 page = f'''<!DOCTYPE html>
 <html lang="en">
@@ -89,6 +104,11 @@ h1 span {{ color: var(--orange); }}
 .privacy {{ display: flex; gap: 8px; align-items: flex-start; color: var(--muted); font-size: .9rem; margin: 2px 0 14px; }}
 h2 {{ font-family: var(--font-display); font-weight: 700; font-size: 1.45rem; text-transform: uppercase; margin: 22px 0 10px; }}
 .qgrid {{ display: grid; gap: 12px; }}
+.sides {{ display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; background: var(--surface-2); border-radius: 14px; margin: 4px 0 6px; position: sticky; top: 0; z-index: 5; }}
+.sideBtn {{ min-height: 48px; border: 0; border-radius: 10px; background: transparent; color: var(--fg); font: 700 1.05rem var(--font-body); cursor: pointer; }}
+.sideBtn[aria-selected="true"] {{ background: var(--navy); color: #fff; box-shadow: inset 0 -3px 0 var(--orange); }}
+.sideBtn:focus-visible {{ outline: 3px solid var(--orange); outline-offset: 2px; }}
+.intro {{ margin: 10px 0 0; color: var(--muted); font-size: .95rem; }}
 .qcard {{ display: flex; flex-direction: column; gap: 4px; text-align: left; width: 100%; padding: 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; cursor: pointer; }}
 .qcard:active {{ transform: scale(.99); }}
 .qcard:focus-visible, .opt:focus-visible, .btn:focus-visible {{ outline: 3px solid var(--orange); outline-offset: 2px; }}
@@ -145,17 +165,14 @@ html.embed body {{ background: transparent; }}
   <div class="top-inner">
     <div class="site"><a href="/">fuelhaulers<span>.live</span></a><span class="tag">H · N · X ENDORSEMENTS</span></div>
     <h1>Hazmat &amp; <span>Tanker</span> Study Guide</h1>
-    <p class="sub">{TOTAL} free practice questions in 4 quizzes, from the Texas CDL handbook.</p>
+    <p class="sub">{TOTAL} free practice questions. HazMat and Tanker are kept separate, like the real tests.</p>
   </div>
 </header>
 <main class="wrap">
   <div class="privacy"><span aria-hidden="true">🔒</span><span>Your scores save only on this phone. Nothing is sent to fuelhaulers.live or anyone else.</span></div>
   <div id="home">
-    <h2>Practice quizzes</h2>
-    <div class="qgrid">
-{cards_html}    </div>
-    <h2>Study notes</h2>
-{notes_html}
+    <div class="sides" role="tablist" aria-label="Which test">{tabs_html}</div>
+{panels_html}
     <section class="faq" aria-labelledby="faqH">
       <h2 id="faqH">Questions drivers ask</h2>
       {faq_html}
@@ -175,6 +192,14 @@ html.embed body {{ background: transparent; }}
   function esc(s) {{ return String(s).replace(/[&<>"]/g, function (c) {{ return {{"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}}[c]; }}); }}
   function shuffle(a) {{ a = a.slice(); for (var i = a.length - 1; i > 0; i--) {{ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }} return a; }}
   var home = document.getElementById("home"), box = document.getElementById("quiz");
+  var SKEY = "fhl-study-side";
+  function showSide(id, focus) {{
+    var ok = false;
+    document.querySelectorAll(".sideBtn").forEach(function (b) {{ var on = b.getAttribute("data-side") === id; b.setAttribute("aria-selected", on ? "true" : "false"); if (on) {{ ok = true; if (focus) b.focus(); }} }});
+    if (!ok) return;
+    document.querySelectorAll(".side").forEach(function (p) {{ p.hidden = p.id !== "side-" + id; }});
+    try {{ localStorage.setItem(SKEY, id); }} catch (e) {{}}
+  }}
   var run = null;
 
   function paintBest() {{
@@ -189,6 +214,7 @@ html.embed body {{ background: transparent; }}
   function start(id, onlyMissed) {{
     var qz = QUIZZES.filter(function (q) {{ return q.id === id; }})[0];
     if (!qz) return;
+    showSide(qz.side);
     var list = qz.questions;
     if (onlyMissed && run && run.missed.length) list = run.missed.map(function (m) {{ return m.src; }});
     run = {{ quiz: qz, items: shuffle(list).map(function (q) {{ return {{ src: q, opts: shuffle(q.a.map(function (t, i) {{ return {{ t: t, ok: i === 0 }}; }})) }}; }}), i: 0, right: 0, missed: [], answered: false, partial: !!onlyMissed }};
@@ -248,6 +274,7 @@ html.embed body {{ background: transparent; }}
   document.addEventListener("click", function (ev) {{
     var t = ev.target.closest("button, a");
     if (!t) return;
+    if (t.hasAttribute("data-side")) {{ showSide(t.getAttribute("data-side")); return; }}
     if (t.hasAttribute("data-quiz")) {{ ev.preventDefault(); start(t.getAttribute("data-quiz")); return; }}
     if (t.classList.contains("opt")) {{ answer(+t.getAttribute("data-k")); return; }}
     if (t.id === "next") {{ run.i++; run.answered = false; if (run.i < run.items.length) {{ draw(); box.querySelector(".opt").focus({{ preventScroll: true }}); }} else finish(); return; }}
@@ -256,12 +283,20 @@ html.embed body {{ background: transparent; }}
     if (t.id === "missedBtn") {{ start(run.quiz.id, true); return; }}
   }});
   if (document.documentElement.className.indexOf("embed") > -1) document.querySelectorAll("a[href^='/']").forEach(function (a) {{ a.target = "_top"; }});
+  var sq = /[?&]side=([a-z]+)/.exec(location.search), st = null;
+  try {{ st = localStorage.getItem(SKEY); }} catch (e) {{}}
+  showSide(sq ? sq[1] : (st || "hazmat"));
+  document.querySelector(".sides").addEventListener("keydown", function (ev) {{
+    if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
+    var b = Array.prototype.slice.call(document.querySelectorAll(".sideBtn")), i = b.indexOf(document.activeElement);
+    if (i < 0) return; ev.preventDefault(); showSide(b[(i + (ev.key === "ArrowRight" ? 1 : b.length - 1)) % b.length].getAttribute("data-side"), true);
+  }});
   paintBest();
-  var m = /[?&]quiz=([a-z]+)/.exec(location.search); if (m) start(m[1]);
+  var m = /[?&]quiz=([a-z0-9]+)/.exec(location.search); if (m) start(m[1]);
 }})();
 </script>
 </body>
 </html>
 '''
 open(os.path.join(ROOT, "study.html"), "w", encoding="utf-8").write(page)
-print(f"built study.html: {len(data['quizzes'])} quizzes, {TOTAL} questions")
+print(f"built study.html: {len(TESTS)} practice tests, {TOTAL} questions")
