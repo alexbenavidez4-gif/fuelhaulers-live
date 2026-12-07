@@ -503,6 +503,8 @@ main>input[type=text],.regionSel{background:var(--navyDeep);color:var(--chalk);b
 #tabs.pulse .navbtn:nth-child(6) .in{animation-delay:2s}
 #tabs.pulse .navbtn:nth-child(7) .in{animation-delay:2.4s}
 #tabs.pulse .navbtn:nth-child(8) .in{animation-delay:2.8s}
+.hosFrame{display:block;width:100%;height:1400px;border:0;border-radius:16px;overflow:hidden;background:transparent}
+.scaleSec{margin:0 0 20px}.scaleSec>summary{cursor:pointer;list-style:none;padding:14px 16px;border-radius:14px;background:var(--panel,#fff);border:1px solid rgba(15,36,54,.15);font-weight:800;font-size:17px}.scaleSec>summary::-webkit-details-marker{display:none}.scaleSec>summary::after{content:' ▾';float:right}.scaleSec[open]>summary::after{content:' ▴'}.scaleSec #scaleBody{margin-top:10px}
 .recapBtn{display:flex;align-items:center;gap:14px;margin:14px 0;padding:18px 20px;border-radius:16px;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--orange),var(--orangeDeep));border:3px solid var(--orange2);animation:recapFlash 1.6s ease-in-out infinite}
 .recapBtn span{flex:1;display:flex;flex-direction:column;line-height:1.1}
 .recapBtn b{font-size:24px;letter-spacing:.04em}
@@ -603,10 +605,11 @@ function roleTag(p){return p&&p.role&&p.role!=='driver'?`<span class="roletag">$
 const REGIONS=['San Antonio','Austin','Houston','Dallas','Corpus Christi','Laredo','Rio Grande Valley','Waco / Bryan','Beaumont / Port Arthur','East Texas','El Paso','Permian Basin','Abilene / San Angelo','Lubbock','Amarillo / Panhandle','Wichita Falls','Victoria','Salt Lake City','Cedar City / St. George','Cisco / Grand Junction','Shreveport / Monroe','Alexandria / Opelousas','Lake Charles','Baton Rouge','New Orleans','Oklahoma City','Tulsa','Ardmore / Wynnewood','Enid / Ponca City','Albuquerque','Artesia','Gallup / Farmington'];
 const ST=[{n:'Dead',c:'var(--s0)'},{n:'Moderate',c:'var(--s1)'},{n:'Busy',c:'var(--s2)'},{n:'Packed',c:'var(--s3)'}];
 const CATS=[['pay','Pay'],['home','Home time'],['equip','Equipment'],['dispatch','Dispatch'],['safety','Safety']];
-const TABS=[['racks','Rack','Rack'],['chat','City Chat','Chat'],['dm','Messages','DMs'],['scales','Scales','Scales'],['news','News','News'],['jobs','Jobs & Reviews','Jobs'],['memorial','Memorial','Memorial'],['me','Me','Me']];
+const TABS=[['racks','Rack','Rack'],['chat','City Chat','Chat'],['dm','Messages','DMs'],['hos','HOS Recap','HOS'],['news','News','News'],['jobs','Jobs & Reviews','Jobs'],['memorial','Memorial','Memorial'],['me','Me','Me']];
 const ICONS={
   racks:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 7.2v3.3c0 1.7 3.6 3 8 3s8-1.3 8-3V7.2c-1.4 1.4-4.5 2.2-8 2.2S5.4 8.6 4 7.2z"/><path d="M4 12.7V16c0 1.7 3.6 3 8 3s8-1.3 8-3v-3.3c-1.4 1.4-4.5 2.2-8 2.2s-6.6-.8-8-2.2z"/><path d="M4 18.2V19c0 1.7 3.6 3 8 3s8-1.3 8-3v-.8c-1.4 1.4-4.5 2.2-8 2.2s-6.6-.8-8-2.2z"/>',
   chat:'<path d="M3 3h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8l-4 3.5V13H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M18 7.5h3a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1V21l-4-3.5h-5a2 2 0 0 1-2-2V15h6a3 3 0 0 0 3-3z"/><circle cx="5" cy="8" r="1.2" fill="#111"/><circle cx="8.5" cy="8" r="1.2" fill="#111"/><circle cx="12" cy="8" r="1.2" fill="#111"/>',
+  hos:'<path fill-rule="evenodd" d="M12 1.5a10.5 10.5 0 1 1 0 21 10.5 10.5 0 0 1 0-21zm-1.3 4.2v7.1l5.4 3.3 1.3-2.1-4.2-2.6V5.7z"/>',
   scales:'<path fill-rule="evenodd" d="M12 1.8a1.6 1.6 0 0 1 1.6 1.6V5h6v2h-1.2l2.9 7.2a3.6 3.6 0 0 1-7.2 0L17 7h-3.4v12.2H17v2.3H7v-2.3h3.4V7H7l2.9 7.2a3.6 3.6 0 0 1-7.2 0L5.6 7H4.4V5h6V3.4A1.6 1.6 0 0 1 12 1.8zm5.9 7.3-1.7 4.4h3.4zm-11.8 0-1.7 4.4h3.4z"/>',
   feed:'<path d="M4 2.5h16a1.5 1.5 0 0 1 1.5 1.5v13a1.5 1.5 0 0 1-1.5 1.5H9.5L5 22v-3.5H4A1.5 1.5 0 0 1 2.5 17V4A1.5 1.5 0 0 1 4 2.5z"/><path d="M6.5 7h11M6.5 10.5h11M6.5 14h7" stroke="#111" stroke-width="1.8" stroke-linecap="round"/>',
   jobs:'<path d="M9 1.5h6a1 1 0 0 1 1 1V4h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2.5a1 1 0 0 1 1-1z"/><path d="M7.5 10l1.5 1.5 2.5-2.5M7.5 15.5l1.5 1.5 2.5-2.5M13.5 10.3h3.5M13.5 15.8h3.5" stroke="#111" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -859,7 +862,7 @@ if(/[?&]install\b/.test(location.search)&&!isApp())setTimeout(()=>installApp(),1
 function signInNow(){S.auth='in';go('me')}
 try{Object.assign(S,JSON.parse(localStorage.getItem('fhl-ui')||'{}'))}catch(e){}
 try{localStorage.removeItem('fhl-demo-v1')}catch(e){}
-if(S.tab==='feed')S.tab='scales';
+if(S.tab==='feed'||S.tab==='scales')S.tab='hos';
 /* links from the catalog pages: ?rack=ID opens that rack, ?city=Area picks the area */
 (function(){try{const q=new URLSearchParams(location.search),c=q.get('city'),r=q.get('rack');
   if(c&&REGIONS.includes(c)){S.tab='racks';S.region=c}
@@ -1497,9 +1500,9 @@ async function loadScales(){
   const [s,r]=await Promise.all([
     sb.from('scales').select('*').order('highway').order('name'),
     sb.from('scale_reports').select('id,scale_id,is_open,created_at,user_id').gte('created_at',since).order('created_at',{ascending:false}).limit(1000)]);
-  if(s.error||r.error){D.scales=[];D.scalesErr=true;if(S.tab==='scales')render();return}
+  if(s.error||r.error){D.scales=[];D.scalesErr=true;if(S.tab==='hos')render();return}
   D.scalesErr=false;D.scales=s.data;D.sreports=r.data;
-  if(S.tab==='scales')render();
+  if(S.tab==='hos')render();
 }
 function scaleStatus(id){
   const recent=D.sreports.filter(x=>x.scale_id===id&&Date.now()-T(x.created_at)<SCALE_FRESH);
@@ -1508,6 +1511,14 @@ function scaleStatus(id){
   return {open:last.is_open,at:T(last.created_at),agree};
 }
 function scaleLabel(s){return `${esc(s.highway)}${s.direction?' '+esc(s.direction):''}`}
+/* ---------- HOS RECAP TAB (the /recap calculator inside the app, weigh stations below) ---------- */
+function hos(){
+  return `<iframe id="hosFrame" class="hosFrame" src="/recap?embed=1" title="HOS Recap calculator" loading="eager" onload="hosFit()"></iframe>
+  <p class="note" style="text-align:center;margin:6px 0 18px"><a href="/guides/hours-of-service-by-state/">Hours of service rules by state</a></p>
+  <details id="scaleSec" class="scaleSec" ${S.scalesOpen?'open':''} ontoggle="S.scalesOpen=this.open;save();hosScales()"><summary>Weigh stations: open or closed?</summary><div id="scaleBody"></div></details>`;
+}
+function hosScales(){const sec=$('scaleSec'),b=$('scaleBody');if(!sec||!b)return;b.innerHTML=sec.open?scales():''}
+function hosFit(){const f=$('hosFrame');if(!f)return;try{const d=f.contentDocument;const fit=()=>{f.style.height=(d.documentElement.scrollHeight+4)+'px'};fit();if(!f._ro&&window.ResizeObserver){f._ro=new ResizeObserver(fit);f._ro.observe(d.body)}}catch(e){f.style.height='1400px'}}
 function scales(){
   if(!D.scales){loadScales();return '<div class="card empty">Loading...</div>'}
   if(D.scalesErr)return '<div class="card empty">Scale reports are almost ready. Check back soon.</div>';
@@ -2384,7 +2395,9 @@ function render(){
   document.querySelectorAll('#app input[id],#app textarea[id]').forEach(e=>{if(e.type!=='file'&&e.type!=='checkbox')keep[e.id]=e.value});
   renderTabs();
   $('market').style.display=S.tab==='news'?'block':'none';
-  $('app').innerHTML=({racks,chat,dm,scales,news,feed,jobs,memorial,me,admin}[S.tab]||racks)();
+  if(S.tab==='hos'&&$('hosFrame')){hosScales();return} /* don't reload the calculator while it's open */
+  $('app').innerHTML=({racks,chat,dm,hos,news,feed,jobs,memorial,me,admin}[S.tab]||racks)();
+  if(S.tab==='hos')hosScales();
   for(const k in keep){const e=$(k);if(e&&e.type!=='file'&&e.type!=='checkbox')e.value=keep[k]}
   if(fid&&$(fid)&&$('app').contains($(fid))){const e=$(fid);e.focus();try{if(pos!=null)e.setSelectionRange(pos,pos)}catch(err){}}
   const m=$('msgs');if(m)m.scrollTop=0;
@@ -2424,7 +2437,7 @@ sb.channel('live')
   })
   .on('postgres_changes',{event:'INSERT',schema:'public',table:'posts'},()=>loadPosts())
   .on('postgres_changes',{event:'INSERT',schema:'public',table:'scale_reports'},({new:r})=>{
-    if(D.sreports.some(x=>x.id===r.id))return;D.sreports.unshift(r);if(S.tab==='scales')render();
+    if(D.sreports.some(x=>x.id===r.id))return;D.sreports.unshift(r);if(S.tab==='hos')render();
   })
   .subscribe();
 
@@ -2433,8 +2446,8 @@ render();
   const {data}=await sb.auth.getSession();D.session=data.session;await loadMe();await loadBlocks();if(S.tab==='admin'&&!(D.me&&D.me.is_admin))S.tab='racks';render();loadAdmin();
   loadReports();loadPosts();loadJobs();loadTributes();dmUser();
 })();
-setInterval(()=>{if(S.tab==='racks'||S.tab==='scales')render()},60000);
-setInterval(()=>{if(S.tab==='scales')loadScales()},5*60000);
+setInterval(()=>{if(S.tab==='racks'||S.tab==='hos')render()},60000);
+setInterval(()=>{if(S.tab==='hos'&&S.scalesOpen)loadScales()},5*60000);
 setInterval(loadReports,5*60000);
 setInterval(()=>{if(uid())loadDMs()},3*60000);
 

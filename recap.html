@@ -209,9 +209,14 @@ footer { margin-top: 22px; color: var(--muted); font-size: .8rem; line-height: 1
 footer a { color: var(--accent); font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Inside the fuelhaulers.live app (HOS tab): hide this page's own links, install card and FAQ */
+html.embed .top .site a, html.embed #instCard, html.embed .faq, html.embed #shareLink, html.embed #instLink, html.embed .embedHide { display: none !important; }
+html.embed body { background: transparent; }
 </style>
 </head>
 <body>
+<script>if(/[?&]embed=1\b/.test(location.search))document.documentElement.className+=" embed";</script>
 
 <header class="top">
   <div class="top-inner">
@@ -283,8 +288,8 @@ footer a { color: var(--accent); font-weight: 600; }
 
   <footer>
     Enter each day's on-duty time (driving plus on-duty not driving). Your recap counts that day and the <span id="ruleBefore">7</span> days before it. Turning on 34h Restart zeroes the count at the start of that day. This is a planning aid only; your ELD is the official record.
-    <br><br><a href="#" id="shareLink">Share HOS Recap with a driver</a><br><br><a href="#" id="instLink">Install HOS Recap as an app on this phone</a>
-    <br><br><a href="/">← Back to fuelhaulers.live</a>
+    <span class="embedHide"><br><br><a href="#" id="shareLink">Share HOS Recap with a driver</a><br><br><a href="#" id="instLink">Install HOS Recap as an app on this phone</a>
+    <br><br><a href="/">← Back to fuelhaulers.live</a></span>
   </footer>
 </main>
 
