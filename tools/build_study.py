@@ -2,6 +2,7 @@
 """Builds study.html (HazMat & Tanker study guide: separate HazMat and Tanker practice tests) from data/study.json.
 Run: python3 tools/build_study.py   (the site's GitHub Action also runs it)."""
 import html
+import re
 import json
 import os
 
@@ -11,9 +12,9 @@ e = html.escape
 SRC = data["source"]
 TESTS = [dict(t, side=sd["id"]) for sd in data["sides"] for t in sd["tests"]]
 TOTAL = sum(len(t["questions"]) for t in TESTS)
-TITLE = "Free CDL HazMat & Tanker Practice Tests (H, N, X) | FuelHaulers"
-DESC = ("Free CDL practice tests: two 30-question HazMat tests and a 30-question Tanker test, kept separate like the real "
-        "knowledge tests, with study notes from the Texas CDL handbook. Scores save on your phone.")
+TITLE = "Free CDL HazMat Practice Test & Tanker Endorsement Practice Test (2026) | FuelHaulers"
+DESC = ("Free CDL hazmat practice test and tanker endorsement practice test: two 30-question HazMat tests and a 30-question "
+        "Tanker test with answers explained, for the H, N, and X endorsements and renewals. From the CDL handbook.")
 URL = "https://fuelhaulers.live/study"
 
 tabs_html = ""
@@ -109,6 +110,7 @@ h2 {{ font-family: var(--font-display); font-weight: 700; font-size: 1.45rem; te
 .sideBtn[aria-selected="true"] {{ background: var(--navy); color: #fff; box-shadow: inset 0 -3px 0 var(--orange); }}
 .sideBtn:focus-visible {{ outline: 3px solid var(--orange); outline-offset: 2px; }}
 .intro {{ margin: 10px 0 0; color: var(--muted); font-size: .95rem; }}
+.links {{ margin: 0; padding-left: 20px; }} .links li {{ margin: 0 0 8px; }}
 .qcard {{ display: flex; flex-direction: column; gap: 4px; text-align: left; width: 100%; padding: 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; cursor: pointer; }}
 .qcard:active {{ transform: scale(.99); }}
 .qcard:focus-visible, .opt:focus-visible, .btn:focus-visible {{ outline: 3px solid var(--orange); outline-offset: 2px; }}
@@ -164,7 +166,7 @@ html.embed body {{ background: transparent; }}
 <header class="top">
   <div class="top-inner">
     <div class="site"><a href="/">fuelhaulers<span>.live</span></a><span class="tag">H · N · X ENDORSEMENTS</span></div>
-    <h1>Hazmat &amp; <span>Tanker</span> Study Guide</h1>
+    <h1>HazMat &amp; <span>Tanker</span> Practice Tests</h1>
     <p class="sub">{TOTAL} free practice questions. HazMat and Tanker are kept separate, like the real tests.</p>
   </div>
 </header>
@@ -173,6 +175,15 @@ html.embed body {{ background: transparent; }}
   <div id="home">
     <div class="sides" role="tablist" aria-label="Which test">{tabs_html}</div>
 {panels_html}
+    <section class="more" aria-labelledby="moreH">
+      <h2 id="moreH">More ways to study</h2>
+      <ul class="links">
+        <li><a href="/study/hazmat-flashcards/">All 60 HazMat practice test questions and answers (flashcards)</a></li>
+        <li><a href="/study/tanker-flashcards/">All 30 Tanker endorsement practice test questions and answers (flashcards)</a></li>
+        <li><a href="/guides/hazmat-endorsement-renewal-texas/">How to renew your hazmat endorsement in Texas: TSA background check, test, and fees</a></li>
+        <li><a href="/guides/cdl-x-endorsement/">What the CDL X endorsement is (tanker plus hazmat)</a></li>
+      </ul>
+    </section>
     <section class="faq" aria-labelledby="faqH">
       <h2 id="faqH">Questions drivers ask</h2>
       {faq_html}
@@ -300,3 +311,111 @@ html.embed body {{ background: transparent; }}
 '''
 open(os.path.join(ROOT, "study.html"), "w", encoding="utf-8").write(page)
 print(f"built study.html: {len(TESTS)} practice tests, {TOTAL} questions")
+
+
+# ---------------------------------------------------------------------------
+# Flashcard pages: every question and answer written into the page so search
+# engines can read them, with Quiz (Flashcard) structured data for Google's
+# education Q&A results.
+# ---------------------------------------------------------------------------
+FC = {
+    "hazmat": {
+        "slug": "hazmat-flashcards",
+        "title": "CDL HazMat Practice Test Questions and Answers: 60 Free Flashcards (2026) | FuelHaulers",
+        "h1": "HazMat Practice Test <span>Questions &amp; Answers</span>",
+        "desc": "60 free CDL hazmat practice test questions with answers, as flashcards: placards, shipping papers, loading, parking, railroad crossings, and emergencies. From the Texas CDL handbook, Section 9.",
+        "about": "Hazardous materials (HazMat) endorsement for a commercial driver's license",
+        "lead": "Every question from both HazMat practice tests, with the answer and why. Tap a card to flip it, or show all answers. These match Section 9 of the CDL handbook, which every state's HazMat test is written from.",
+    },
+    "tanker": {
+        "slug": "tanker-flashcards",
+        "title": "Tanker Endorsement Practice Test Questions and Answers: 30 Free Flashcards | FuelHaulers",
+        "h1": "Tanker Practice Test <span>Questions &amp; Answers</span>",
+        "desc": "30 free CDL tanker (N) endorsement practice test questions with answers, as flashcards: surge, baffles, outage, rollover, braking, and inspecting tank vehicles. From the CDL handbook, Section 8.",
+        "about": "Tank vehicle (tanker) endorsement for a commercial driver's license",
+        "lead": "Every question from the Tanker practice test, with the answer and why. Tap a card to flip it, or show all answers. These match Section 8 of the CDL handbook, which every state's Tanker test is written from.",
+    },
+}
+FC_CSS = page[page.index("<style>") + 7: page.index("</style>")]
+for sd in data["sides"]:
+    cfg = FC[sd["id"]]
+    qs = [q for t in sd["tests"] for q in t["questions"]]
+    url = f"https://fuelhaulers.live/study/{cfg['slug']}/"
+    ref = lambda r: ("section " + r) if r[:1].isdigit() else r
+    cards = "".join(
+        f'<article class="fc" id="q{i + 1}"><p class="fq"><b>{i + 1}.</b> {e(q["q"])}</p>'
+        f'<button type="button" class="flip" aria-expanded="false">Show answer</button>'
+        f'<div class="fa"><p><b>Answer:</b> {e(q["a"][0])}</p><p class="fw">{e(q["why"])} <small>(Handbook {e(ref(q["ref"]))})</small></p></div></article>\n'
+        for i, q in enumerate(qs))
+    quiz_ld = {"@context": "https://schema.org", "@type": "Quiz", "name": re.sub(r"<[^>]+>", "", cfg["h1"]).replace("&amp;", "&"),
+               "about": {"@type": "Thing", "name": cfg["about"]},
+               "educationalAlignment": [{"@type": "AlignmentObject", "alignmentType": "educationalSubject", "targetName": "Commercial driver's license (CDL)"}],
+               "hasPart": [{"@type": "Question", "eduQuestionType": "Flashcard", "text": q["q"],
+                            "acceptedAnswer": {"@type": "Answer", "text": q["a"][0] + ". " + q["why"]}} for q in qs]}
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "fuelhaulers.live", "item": "https://fuelhaulers.live/"},
+        {"@type": "ListItem", "position": 2, "name": "HazMat & Tanker Study Guide", "item": URL},
+        {"@type": "ListItem", "position": 3, "name": "Questions and answers", "item": url}]}
+    other = "tanker" if sd["id"] == "hazmat" else "hazmat"
+    fc_page = f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e(cfg["title"])}</title>
+<meta name="description" content="{e(cfg["desc"])}">
+<meta name="theme-color" content="#1b2a44">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="fuelhaulers.live">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="{e(cfg["title"])}">
+<meta property="og:description" content="{e(cfg["desc"])}">
+<meta property="og:image" content="https://fuelhaulers.live/icon-512.png">
+<script type="application/ld+json">{json.dumps(quiz_ld, ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps(crumbs)}</script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FN67N6TDTN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-FN67N6TDTN');</script>
+<style>{FC_CSS}
+.crumbs {{ font-size: .88rem; color: #c9d1de; margin: 0 0 6px; }} .crumbs a {{ color: #c9d1de; }}
+.tools {{ display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 16px; }}
+.fc {{ background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin: 0 0 10px; }}
+.fq {{ margin: 0 0 10px; font-weight: 700; font-size: 1.05rem; }}
+.flip {{ min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--bg); color: var(--fg); font: 600 .95rem var(--font-body); cursor: pointer; }}
+.fa {{ display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--ok-soft); }}
+.fa p {{ margin: 0; }} .fa .fw {{ margin-top: 6px; color: var(--fg); font-size: .95rem; }} .fa small {{ color: var(--muted); }}
+.fc.open .fa, body.all .fa {{ display: block; }} body.all .flip {{ display: none; }}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="site"><a href="/">fuelhaulers<span>.live</span></a><span class="tag">{len(qs)} FLASHCARDS</span></div>
+    <p class="crumbs"><a href="/study">HazMat &amp; Tanker Study Guide</a> › Questions and answers</p>
+    <h1>{cfg["h1"]}</h1>
+    <p class="sub">{e(cfg["lead"])}</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="tools"><button type="button" class="btn" id="all">Show all answers</button><a class="btn alt" href="/study?side={sd["id"]}">Take the practice test</a></div>
+{cards}
+  <p class="fine">Practice questions written by fuelhaulers.live from the <a href="{SRC["url"]}" rel="noopener">{e(SRC["name"])}</a> (revised {e(SRC["revised"])}), which follows the national CDL manual every state uses. They are not the actual test questions. Also see: <a href="/study/{FC[other]["slug"]}/">{"Tanker" if other == "tanker" else "HazMat"} questions and answers</a> · <a href="/guides/hazmat-endorsement-renewal-texas/">Renewing a hazmat endorsement in Texas</a> · <a href="/guides/cdl-x-endorsement/">What the X endorsement is</a> · <a href="/">Live fuel rack wait times</a></p>
+</main>
+<script>
+document.addEventListener("click", function (ev) {{
+  var b = ev.target.closest(".flip");
+  if (b) {{ var c = b.closest(".fc"); var o = c.classList.toggle("open"); b.textContent = o ? "Hide answer" : "Show answer"; b.setAttribute("aria-expanded", o); return; }}
+  if (ev.target.id === "all") {{ var on = document.body.classList.toggle("all"); ev.target.textContent = on ? "Hide all answers" : "Show all answers"; }}
+}});
+</script>
+</body>
+</html>
+'''
+    os.makedirs(os.path.join(ROOT, "study", cfg["slug"]), exist_ok=True)
+    open(os.path.join(ROOT, "study", cfg["slug"], "index.html"), "w", encoding="utf-8").write(fc_page)
+    print(f"built study/{cfg['slug']}/: {len(qs)} flashcards")

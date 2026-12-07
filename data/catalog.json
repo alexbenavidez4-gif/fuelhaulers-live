@@ -541,6 +541,210 @@
      "https://texasfoodandfuelassociation.growthzoneapp.com/tffa-buzz/Details/texas-dps-regulations-governing-transportation-safety-134052"
     ]
    ]
+  },
+  {
+   "slug": "hazmat-endorsement-renewal-texas",
+   "licensing": true,
+   "title": "How to Renew Your Hazmat Endorsement in Texas (2026): TSA Check, Test, and Fees",
+   "description": "Step-by-step Texas hazmat endorsement (HME) renewal: when to start, the DPS hazmat application and knowledge test, TSA fingerprints and the $88.25 fee, and the 90-day temporary endorsement.",
+   "updated": "2026-12-07",
+   "intro": "A Texas hazmat endorsement doesn't renew on its own. You go back through the DPS hazmat application, including the knowledge test, and a new TSA background check with fingerprints. Start early: TSA recommends at least 60 days before you need it.",
+   "sections": [
+    {
+     "h": "When your hazmat endorsement expires",
+     "p": [
+      "Texas DPS says the hazmat endorsement expires on your CDL's expiration date or five years from your TSA approval date, whichever comes first.",
+      "Federal rules make every state renew hazmat endorsements at least every five years, so drivers get a new TSA security check each time. The state must also notify you at least 60 days before it expires that you need a new TSA security threat assessment to renew."
+     ]
+    },
+    {
+     "h": "Step by step",
+     "p": [
+      "Here's the Texas DPS process:"
+     ],
+     "table": {
+      "head": [
+       "Step",
+       "What to do"
+      ],
+      "rows": [
+       [
+        "1. Start at a DPS driver license office",
+        "Fill out the CDL Application (CDL-1) and the Texas Hazardous Materials Endorsement Application (CDL-6), and meet the CDL medical certification requirement. You can't start the fingerprinting on your own; it begins with the application at the DPS office."
+       ],
+       [
+        "2. Bring proof of citizenship or permanent residence",
+        "For example an unexpired U.S. passport or a Green Card (I-551). The TSA check verifies U.S. citizenship, permanent residence, or immigration eligibility."
+       ],
+       [
+        "3. Pay the fee and take the HazMat knowledge test",
+        "The test comes from Section 9 of the Texas CMV Driver's Handbook (DL-7C). You need 80 percent to pass."
+       ],
+       [
+        "4. Get fingerprinted for TSA",
+        "DPS gives you a Service Code. Schedule with IdentoGo online or at 888-467-2080, bring your Texas CDL, and they take your photo and fingerprints and give you a tracking number."
+       ],
+       [
+        "5. Wait for TSA clearance",
+        "If you already hold a hazmat endorsement, DPS grants a 90-day temporary endorsement while TSA finishes the check."
+       ]
+      ]
+     }
+    },
+    {
+     "h": "What it costs",
+     "p": [
+      "TSA's fee for new and renewing hazmat applicants is $88.25, after an FBI fingerprint fee increase that took effect October 1, 2026. If you hold a valid TWIC card and your state accepts it, the reduced fee is $41.",
+      "Texas DPS charges its own CDL and endorsement fees on top of the TSA fee. Check the current amounts with DPS, and note the IdentoGo fingerprint fee is non-refundable."
+     ]
+    },
+    {
+     "h": "Do you need entry-level training (ELDT) again?",
+     "p": [
+      "No. DPS requires Entry-Level Driver Training only for first-time hazmat applicants. Renewing drivers skip it."
+     ]
+    },
+    {
+     "h": "Tanker and X endorsements",
+     "p": [
+      "The tank vehicle (N) endorsement doesn't need a TSA check. The X endorsement is tanker plus hazmat combined, so the hazmat renewal steps here apply to X holders too."
+     ]
+    },
+    {
+     "h": "Get ready for the test",
+     "p": [
+      "Use the free fuelhaulers.live HazMat practice tests: two 30-question tests with every answer explained, plus all 60 questions and answers as flashcards."
+     ]
+    }
+   ],
+   "cta": [
+    [
+     "Take the free HazMat practice test",
+     "/study?side=hazmat"
+    ],
+    [
+     "HazMat questions and answers",
+     "/study/hazmat-flashcards/"
+    ]
+   ],
+   "faqs": [
+    {
+     "q": "How early should I start renewing my Texas hazmat endorsement?",
+     "a": "TSA recommends enrolling at least 60 days before you need your clearance, and the state must notify you at least 60 days before your endorsement expires."
+    },
+    {
+     "q": "How much is the TSA fee to renew a hazmat endorsement?",
+     "a": "$88.25 for new and renewing applicants as of October 1, 2026, or $41 if you hold a valid TWIC card in a state that accepts it. Texas DPS fees are separate."
+    },
+    {
+     "q": "Do I have to retake the hazmat test to renew in Texas?",
+     "a": "Plan on it. Renewing goes through the DPS hazmat application, which includes the HazMat knowledge exam, and a new TSA background check."
+    },
+    {
+     "q": "Can I keep hauling hazmat while TSA processes my renewal?",
+     "a": "Texas DPS grants existing hazmat endorsement holders a 90-day temporary endorsement until TSA completes the threat assessment."
+    },
+    {
+     "q": "Do I need ELDT to renew my hazmat endorsement?",
+     "a": "No. Texas requires Entry-Level Driver Training only for first-time hazmat applicants."
+    }
+   ],
+   "sources": [
+    [
+     "Texas DPS: Hazardous Materials Endorsement (HME) for CDL",
+     "https://www.dps.texas.gov/section/driver-license/hazardous-materials-endorsement-hme-commercial-driver-license-cdl"
+    ],
+    [
+     "TSA: HAZMAT Endorsement",
+     "https://www.tsa.gov/for-industry/hazmat-endorsement"
+    ],
+    [
+     "TSA Universal Enroll: HME Threat Assessment Program",
+     "https://universalenroll.tsa.gov/programs/hme"
+    ],
+    [
+     "49 CFR 383.141 (hazmat endorsement renewal and TSA check)",
+     "https://www.law.cornell.edu/cfr/text/49/383.141"
+    ],
+    [
+     "Texas CMV Driver's Handbook (DL-7C)",
+     "https://www.dps.texas.gov/InternetForms/Forms/DL-7C.pdf"
+    ]
+   ]
+  },
+  {
+   "slug": "cdl-x-endorsement",
+   "licensing": true,
+   "title": "CDL X Endorsement Explained: Tanker + HazMat (N + H) in Texas",
+   "description": "What the X endorsement on a Texas CDL means, who needs it, the two tests you take (Tanker and HazMat), the TSA check, and how it differs from the X restriction.",
+   "updated": "2026-12-07",
+   "intro": "X on a Texas CDL means both tank vehicle (N) and hazardous materials (H). It's what most fuel haulers carry, because gasoline and diesel loads are placarded hazmat hauled in a tank.",
+   "sections": [
+    {
+     "h": "What the X endorsement means",
+     "p": [
+      "The Texas CDL handbook lists X as the combination of N (tank vehicle) and H (hazardous materials). Drivers of tank vehicles who haul hazardous materials or waste in amounts requiring placards must add the X endorsement, showing they passed the knowledge tests for both tank vehicles and hazardous materials."
+     ]
+    },
+    {
+     "h": "Who needs it",
+     "p": [
+      "You need the tank part if you haul a liquid or gas in tanks with an individual rated capacity over 119 gallons and a total of 1,000 gallons or more, permanently or temporarily attached. The liquid doesn't have to be hazmat. You need the hazmat part if the load requires placards. A placarded fuel load in a cargo tank needs both."
+     ]
+    },
+    {
+     "h": "How to get it",
+     "p": [
+      "Pass two separate knowledge tests, the Tanker test and the HazMat test, with at least 80 percent on each. The hazmat part also requires a TSA security threat assessment with fingerprints, and first-time hazmat applicants must complete Entry-Level Driver Training first."
+     ]
+    },
+    {
+     "h": "X endorsement vs. X restriction",
+     "p": [
+      "Don't mix them up. On a Texas license, the X restriction means \"No cargo in CMV tank vehicle.\" A learner's permit holder with an N endorsement may only operate an empty tank vehicle, and not one that held hazardous materials unless it's been purged of any residue."
+     ]
+    },
+    {
+     "h": "Renewing",
+     "p": [
+      "The hazmat part of X has to be renewed at least every five years with a new TSA check. See the Texas hazmat renewal guide for the steps."
+     ]
+    }
+   ],
+   "cta": [
+    [
+     "Tanker practice test",
+     "/study?side=tanker"
+    ],
+    [
+     "HazMat practice test",
+     "/study?side=hazmat"
+    ]
+   ],
+   "faqs": [
+    {
+     "q": "Is the X endorsement the same as having H and N?",
+     "a": "Yes. On a Texas CDL, X is the combination of the tank vehicle (N) and hazardous materials (H) endorsements."
+    },
+    {
+     "q": "How many tests do I take for the X endorsement?",
+     "a": "Two knowledge tests: Tanker and HazMat. You need 80 percent or better on each."
+    },
+    {
+     "q": "Do I need a TSA background check for the X endorsement?",
+     "a": "Yes, for the hazmat part. The tanker part alone doesn't need one."
+    }
+   ],
+   "sources": [
+    [
+     "Texas CMV Driver's Handbook (DL-7C): endorsements and restrictions",
+     "https://www.dps.texas.gov/InternetForms/Forms/DL-7C.pdf"
+    ],
+    [
+     "Texas DPS: Hazardous Materials Endorsement (HME) for CDL",
+     "https://www.dps.texas.gov/section/driver-license/hazardous-materials-endorsement-hme-commercial-driver-license-cdl"
+    ]
+   ]
   }
  ]
 }

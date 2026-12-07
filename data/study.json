@@ -1164,6 +1164,10 @@
    "a": "Yes. In Texas, the Tanker test and the HazMat test are separate knowledge tests, given in that order after the general tests. You need 80 percent or better on each one."
   },
   {
+   "q": "Is the HazMat test different in each state?",
+   "a": "The questions come from the same national CDL manual in every state (Section 9 for HazMat and Section 8 for Tanker), so what you study is the same. What changes by state is the process: where you test, state fees, forms, and renewal rules."
+  },
+  {
    "q": "What score do I need to pass the CDL hazmat and tanker tests?",
    "a": "You need at least 80 percent correct on each CDL knowledge test. These practice tests use the same 80 percent mark."
   },
@@ -1182,6 +1186,10 @@
   {
    "q": "Do my quiz scores get sent anywhere?",
    "a": "No. Your best scores save only on your phone. Nothing is sent to fuelhaulers.live or anyone else."
+  },
+  {
+   "q": "Do I have to retake the HazMat test when I renew?",
+   "a": "In Texas, plan on it: renewing a hazmat endorsement means going through the DPS hazmat application again, including the knowledge test and a new TSA background check. See the Texas renewal guide for the steps."
   }
  ]
 }

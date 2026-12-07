@@ -278,6 +278,9 @@ def build():
           [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Guides for Fuel Haulers", "url": SITE + "/guides/"}],
           [("Home", "/"), ("Guides", None)]))
     urls.append(("/guides/", "monthly", "0.7"))
+    def cta_html(g):
+        c = g.get("cta") or [["Open the free HOS Recap calculator", "/recap"], ["Live rack wait times", "/"]]
+        return '<div class="cta">' + "".join(f'<a class="btn{"" if i == 0 else " alt"}" href="{e(h)}">{e(t)}</a>' for i, (t, h) in enumerate(c)) + "</div>"
     for g in cat["guides"]:
         secs = ""
         for s in g["sections"]:
@@ -290,15 +293,17 @@ def build():
         fh, fld = faq_block(g.get("faqs"))
         others = "".join(f'<li><a href="/guides/{o["slug"]}/">{e(o["title"])}</a></li>' for o in cat["guides"] if o is not g)
         src = "".join(f'<li><a href="{e(u)}" rel="noopener">{e(n)}</a></li>' for n, u in g.get("sources", []))
+        disclaimer = ("<p class=\"note\">This guide is general information, not legal advice. Rules and fees change, so check with Texas DPS and TSA before you go.</p>"
+                      if g.get("licensing") else "<p class=\"note\">This guide is general information, not legal advice. Your carrier's policies and your ELD records come first.</p>")
         body = f"""<h1>{e(g['title'])}</h1>
 <p class="note">Updated {e(g['updated'])} · fuelhaulers.live</p>
 <p class="lead">{e(g['intro'])}</p>
 {secs}
-<div class="cta"><a class="btn" href="/recap">Open the free HOS Recap calculator</a><a class="btn alt" href="/">Live rack wait times</a></div>
+{cta_html(g)}
 {fh}
 <h2>More guides</h2><ul>{others}</ul>
 <h2>Sources</h2><ul class="src">{src}</ul>
-<p class="note">This guide is general information, not legal advice. Your carrier's policies and your ELD records come first.</p>"""
+{disclaimer}"""
         ld = [{"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["description"],
                "dateModified": g["updated"], "author": {"@type": "Organization", "name": "fuelhaulers.live", "url": SITE + "/"},
                "publisher": {"@type": "Organization", "name": "fuelhaulers.live", "logo": {"@type": "ImageObject", "url": SITE + "/icon-512.png"}},
@@ -348,7 +353,7 @@ def build():
     write("llms.txt", "\n".join(L) + "\n")
 
     # ---- sitemap
-    base = [("/", "daily", "1.0"), ("/recap", "monthly", "0.9"), ("/study", "monthly", "0.8")] + urls + [("/privacy.html", "yearly", "0.2"), ("/terms.html", "yearly", "0.2")]
+    base = [("/", "daily", "1.0"), ("/recap", "monthly", "0.9"), ("/study", "monthly", "0.8"), ("/study/hazmat-flashcards/", "monthly", "0.7"), ("/study/tanker-flashcards/", "monthly", "0.7")] + urls + [("/privacy.html", "yearly", "0.2"), ("/terms.html", "yearly", "0.2")]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>" for u, c, p in base]
     sm.append("</urlset>")

@@ -15,6 +15,8 @@
 - [Hours of Service by State for Fuel Haulers: Texas, Louisiana, Oklahoma, New Mexico, Utah](https://fuelhaulers.live/guides/hours-of-service-by-state/): Intrastate hours of service rules for fuel haulers in Texas, Louisiana, Oklahoma, New Mexico, and Utah, compared with the federal rules, including what changes when you haul placarded fuel.
 - [How the 70-Hour / 8-Day Recap Works (With Examples)](https://fuelhaulers.live/guides/70-hour-8-day-recap-explained/): How to figure your 70-hour / 8-day recap: what counts as on duty, how hours drop off at midnight, a worked example, and how Texas 70-in-7 differs.
 - [The 34-Hour Restart: How It Works for Fuel Haulers](https://fuelhaulers.live/guides/34-hour-restart/): How the 34-hour restart resets your 60/70-hour clock, when it makes sense to take one, and how it works on Texas intrastate time.
+- [How to Renew Your Hazmat Endorsement in Texas (2026): TSA Check, Test, and Fees](https://fuelhaulers.live/guides/hazmat-endorsement-renewal-texas/): Step-by-step Texas hazmat endorsement (HME) renewal: when to start, the DPS hazmat application and knowledge test, TSA fingerprints and the $88.25 fee, and the 90-day temporary endorsement.
+- [CDL X Endorsement Explained: Tanker + HazMat (N + H) in Texas](https://fuelhaulers.live/guides/cdl-x-endorsement/): What the X endorsement on a Texas CDL means, who needs it, the two tests you take (Tanker and HazMat), the TSA check, and how it differs from the X restriction.
 
 ## Areas
 - [San Antonio](https://fuelhaulers.live/terminals/san-antonio/): 11 terminals
