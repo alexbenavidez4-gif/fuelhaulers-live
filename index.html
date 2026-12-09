@@ -1123,9 +1123,9 @@ function rackCard(t,g,tag){
    To change it, edit only these lines.
    link: a page on this site ('/study') or a full web address ('https://...').
    sponsored: true when someone pays you for the spot (adds a "Sponsored" tag). */
-const BANNER={on:true,icon:'📘',title:'Free HazMat & Tanker practice tests',
-  text:'30-question tests, flashcards and renewal steps for your state.',
-  button:'Start',link:'/study',sponsored:false};
+const BANNER={on:true,icon:'🩺',title:'Mobile DOT physicals – we come to you',
+  text:'Lone Star DOT · Med card printed on the spot · San Antonio area · Mon–Sat 9:30am–8pm · (210) 902-2517',
+  button:'Book',link:'https://www.lonestardot.net/',sponsored:true};
 function promoBanner(){const b=BANNER;if(!b.on)return'';
   const ext=/^https?:/.test(b.link),inApp=b.link==='/study'||b.link==='/recap';
   const click=inApp?`event.preventDefault();track('banner_click',{to:'${b.link}'});go('${b.link==='/study'?'study':'hos'}')`:`track('banner_click',{to:'${esc(b.link)}'})`;
