@@ -545,6 +545,14 @@ a{color:#B5401C}
 /* ===== RACK CARDS AT A GLANCE (Dec 2026) ===== */
 .rhero{padding:8px 10px 4px}
 @media(max-width:700px){.rhero h1{font-size:2.1rem}.rhero p{margin-top:6px;font-size:15px}}
+.promo{display:flex;align-items:center;gap:12px;text-decoration:none;background:linear-gradient(100deg,#0F2436 0%,#1b3a55 100%);color:#fff;border-radius:12px;padding:12px 14px;margin:0 0 12px;border:2px solid #F7941D;box-shadow:0 2px 8px rgba(15,36,54,.18)}
+.promo:active{transform:scale(.99)}
+.promo .pIcon{font-size:28px;line-height:1;flex:none}
+.promo .pTxt{flex:1;min-width:0}
+.promo .pTxt b{display:block;font-size:16px;color:#fff}
+.promo .pTxt span{display:block;font-size:13px;color:#cfd8e1;margin-top:2px}
+.promo .pGo{flex:none;background:#F7941D;color:#0F2436;font-weight:800;border-radius:8px;padding:8px 10px;font-size:13px;white-space:nowrap}
+.promo .pTag{position:absolute;top:-8px;right:10px;background:#fff;color:#0F2436;font-size:10px;font-weight:700;letter-spacing:.05em;border-radius:4px;padding:1px 5px}
 .rsum{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid #d9dee4;border-radius:12px;padding:12px 14px;margin:0 0 12px;color:#0F2436}
 .rsum b{font:600 13px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
 .rsChips{display:flex;flex-wrap:wrap;gap:6px}
@@ -1111,6 +1119,17 @@ function rackCard(t,g,tag){
     ${outTicker(t.id)}
   </button></div>`;
 }
+/* ---------- BANNER above My racks ----------
+   To change it, edit only these lines.
+   link: a page on this site ('/study') or a full web address ('https://...').
+   sponsored: true when someone pays you for the spot (adds a "Sponsored" tag). */
+const BANNER={on:true,icon:'📘',title:'Free HazMat & Tanker practice tests',
+  text:'30-question tests, flashcards and renewal steps for your state.',
+  button:'Start',link:'/study',sponsored:false};
+function promoBanner(){const b=BANNER;if(!b.on)return'';
+  const ext=/^https?:/.test(b.link),inApp=b.link==='/study'||b.link==='/recap';
+  const click=inApp?`event.preventDefault();track('banner_click',{to:'${b.link}'});go('${b.link==='/study'?'study':'hos'}')`:`track('banner_click',{to:'${esc(b.link)}'})`;
+  return `<a class="promo" style="position:relative" href="${esc(b.link)}"${ext?' target="_blank" rel="noopener'+(b.sponsored?' sponsored':'')+'"':''} onclick="${click}">${b.sponsored?'<span class="pTag">SPONSORED</span>':''}<span class="pIcon" aria-hidden="true">${b.icon}</span><span class="pTxt"><b>${esc(b.title)}</b><span>${esc(b.text)}</span></span><span class="pGo">${esc(b.button)} →</span></a>`;}
 function racks(){
   const q=(S.q||'').toLowerCase(),mine=myActive();
   const my=q?{pinned:[],often:[],ids:new Set()}:myRacks();
@@ -1135,6 +1154,7 @@ function racks(){
   ${regionPicker('region',true)}
   ${D.loaded.reports?summary:'<p class="note">Loading rack reports...</p>'}
   <input type="text" id="tq" value="${esc(S.q||'')}" placeholder="Search terminals by name, street, or TCN" style="margin-bottom:12px" oninput="S.q=this.value;render()">
+  ${q?'':promoBanner()}
   ${mine2.length?`<h2 class="section myH">My racks</h2><div class="tgrid">${mine2.map(({t,g,tag})=>rackCard(t,g,tag)).join('')}</div><h2 class="section myH">${S.region==='All'?'All racks':esc(S.region)+' racks'}</h2>`
     :(q?'':`<p class="note tipFav">Tip: tap ☆ on the racks you load at most to keep them at the top.</p>`)}
   ${list.length?'':'<div class="card empty">No terminals match that search.</div>'}
