@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="light only">
+<meta name="darkreader-lock">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0F2436">
 <title>Live Fuel Rack Wait Times for Fuel Haulers | FuelHaulers</title>
@@ -539,6 +541,47 @@ a{color:#B5401C}
 .hm i.now{box-shadow:0 0 0 2px #0F2436}
 .mbars{background:#F3F5F7;border-top:1px solid #e4ddcb}
 .mbars .ml{color:#3E6A80}
+
+/* ===== RACK CARDS AT A GLANCE (Dec 2026) ===== */
+.rhero{padding:8px 10px 4px}
+@media(max-width:700px){.rhero h1{font-size:2.1rem}.rhero p{margin-top:6px;font-size:15px}}
+.rsum{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid #d9dee4;border-radius:12px;padding:12px 14px;margin:0 0 12px;color:#0F2436}
+.rsum b{font:600 13px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.rsChips{display:flex;flex-wrap:wrap;gap:6px}
+.rsNone{font-size:14px;color:#3E4A55}
+.spill{display:inline-flex;align-items:center;padding:7px 12px;border-radius:999px;font:800 15px/1.1 Inter,system-ui,sans-serif;white-space:nowrap;letter-spacing:0}
+.spill.s0{background:var(--s0);color:#0F2436}.spill.s1{background:var(--s1);color:#0F2436}.spill.s2{background:var(--s2);color:#0F2436}.spill.s3{background:var(--s3);color:#fff}
+.spill.none{background:#E7EAEE;color:#3E4A55;font-weight:700}
+.term.rc{border-left:10px solid #C9CFD6!important;opacity:1}
+.term.rc.st0{border-left-color:var(--s0)!important}.term.rc.st1{border-left-color:var(--s1)!important}.term.rc.st2{border-left-color:var(--s2)!important}.term.rc.st3{border-left-color:var(--s3)!important}
+.rcTop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:14px 16px 6px}
+.rcName h3{font-size:24px;line-height:1.05;color:var(--navy)}
+.rcName .addr{display:block;margin-top:2px;color:#4A4A46;font-size:14px}
+.rcGo{font:700 30px/1 Inter,sans-serif;color:#8A96A0;margin-top:-2px}
+.rcStat{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:4px 16px 14px}
+.rcSub{font-size:14px;color:#3E4A55}
+.term.rc.quiet .rcName h3{color:#2F4A60}
+.rmid{margin:20px 0}
+.mbars .mb{height:40px}.mbars .mb i{min-width:3px}
+/* stronger busy chart */
+.hcol .hb{background:rgba(15,36,54,.30)!important}
+.hcol .hb.peak{background:rgba(242,140,40,.65)!important}
+.hcol .tb{width:70%;min-width:6px}
+.hist{background-image:linear-gradient(to top,rgba(15,36,54,.10) 1px,transparent 1px);background-size:100% 25%}
+.hcol.now{outline:none;background:rgba(242,140,40,.16);border-radius:3px}
+
+.rcWrap{position:relative}
+.rcWrap .term.rc{width:100%}
+.star{position:absolute;top:8px;right:8px;z-index:2;width:46px;height:46px;border:0;border-radius:50%;background:transparent;font:400 30px/1 Inter,system-ui,sans-serif;color:#8A96A0;cursor:pointer}
+.star.on{color:#E8A317}
+.star:focus-visible{outline:3px solid var(--orange);outline-offset:1px}
+.rcTop{padding-right:56px!important}
+.rcTag{display:inline-block;margin-bottom:4px;font:700 11px/1 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#B85C00}
+.myH{margin:6px 0 10px!important;font-size:22px!important}
+.favBig{width:100%;margin:0 0 10px}
+.tipFav{margin:0 0 10px}
+/* keep phones from forcing this site into dark mode (it stays light either way) */
+@media (prefers-color-scheme: dark){:root{color-scheme:only light}}
 </style>
 </head>
 <body>
@@ -1025,31 +1068,78 @@ function miniBars(tid){
   return `<span class="mbars"><span class="mb">${sum.map((v,h)=>{const a=cnt[h]?v/cnt[h]:null;
     return `<i style="height:${a===null?'3px':Math.max(12,(a+1)/4*100)+'%'};background:${a===null?'rgba(15,36,54,.14)':ST[Math.round(a)].c}${h===nowH?';box-shadow:0 0 0 2px var(--orange2)':''}"></i>`}).join('')}</span><span class="ml"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>11p</span></span></span>`;
 }
+/* ---------- MY RACKS: pinned favorites (saved to the driver's private list when signed in) + most-used racks (this phone) ---------- */
+D.favs=new Set();try{(JSON.parse(localStorage.getItem('fhl-favs')||'[]')||[]).forEach(x=>D.favs.add(x))}catch(e){}
+function favSaveLocal(){try{localStorage.setItem('fhl-favs',JSON.stringify([...D.favs]))}catch(e){}}
+function rackUse(){try{return JSON.parse(localStorage.getItem('fhl-rackuse')||'{}')||{}}catch(e){return {}}}
+function bumpUse(id,n){const u=rackUse();u[id]=(u[id]||0)+(n||1);try{localStorage.setItem('fhl-rackuse',JSON.stringify(u))}catch(e){}}
+async function loadFavs(){if(!uid())return;try{const {data,error}=await sb.from('rack_favs').select('terminal_id').eq('user_id',uid());
+  if(error)return;const had=D.favs.size;(data||[]).forEach(r=>D.favs.add(r.terminal_id));
+  const missing=[...D.favs].filter(id=>!(data||[]).some(r=>r.terminal_id===id));if(missing.length)sb.from('rack_favs').upsert(missing.map(terminal_id=>({terminal_id})),{onConflict:'user_id,terminal_id'}).then(()=>{});
+  favSaveLocal();if(D.favs.size!==had&&S.tab==='racks')render()}catch(e){}}
+function toggleFav(id,ev){if(ev){ev.stopPropagation();ev.preventDefault()}
+  const on=!D.favs.has(id);on?D.favs.add(id):D.favs.delete(id);favSaveLocal();
+  if(uid()){try{(on?sb.from('rack_favs').upsert({terminal_id:id},{onConflict:'user_id,terminal_id'}):sb.from('rack_favs').delete().eq('user_id',uid()).eq('terminal_id',id)).then(()=>{})}catch(e){}}
+  toast(on?`${tname(id)} added to My racks`:`Removed from My racks`);track('rack_fav',{on,terminal:id});render();
+  const fb=$('favBtn');if(fb)fb.outerHTML=favBtn(id)}
+function favBtn(id){const on=D.favs.has(id);return `<button type="button" id="favBtn" class="btn ${on?'':'alt'} favBig" onclick="toggleFav('${id}')">${on?'★ In My racks':'☆ Add to My racks'}</button>`}
+function myRacks(){const u=rackUse();
+  const pinned=TERMINALS.filter(t=>D.favs.has(t.id));
+  const often=TERMINALS.filter(t=>!D.favs.has(t.id)&&(u[t.id]||0)>=3).sort((a,b)=>u[b.id]-u[a.id]).slice(0,3);
+  return {pinned,often,ids:new Set([...pinned,...often].map(t=>t.id))}}
+
+/* What each rack card shows at a glance: live status if anyone reported this hour or last hour, else the latest fresh report,
+   else what today's last report said. */
+function rackGlance(t){
+  const x=rackNow(t.id),r=latest(t.id),f=fresh(r);TZ=tzOf(t.id);
+  const day=txDay(Date.now()),todays=D.reports.filter(z=>z.terminal_id===t.id&&!z.hidden&&!z.disputed&&txDay(rt(z))===day);
+  if(x){const n=x.reps.length;
+    return {live:2,st:x.status,main:`${ST[x.status].n} · ${x.wait!=null?`~${x.wait} min wait`:`~${x.trucks} in line`}`,
+      sub:`${n} report${n===1?'':'s'} ${x.from==null?'this hour':'last hour'} · ${ago(x.last)}`,todays}}
+  if(f)return {live:1,st:r.status,main:`${ST[r.status].n} · ${r.wait_min!=null?`~${r.wait_min} min wait`:`${r.trucks} in line`}`,sub:`Reported ${ago(rt(r))}`,todays};
+  if(todays.length){const l=todays[0];
+    return {live:0,st:null,main:'No report in 2 hrs',sub:`Last today: ${ST[l.status].n} at ${new Date(rt(l)).toLocaleTimeString('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'})}`,todays}}
+  return {live:-1,st:null,main:'No reports yet today',sub:'Be the first when you get there',todays};
+}
+function rackCard(t,g,tag){
+  const fav=D.favs.has(t.id);
+  const pill=g.st==null?`<span class="spill none">${g.main}</span>`:`<span class="spill s${g.st}">${g.main}</span>`;
+  return `<div class="rcWrap"><button type="button" class="star${fav?' on':''}" onclick="toggleFav('${t.id}',event)" aria-pressed="${fav}" aria-label="${fav?'Remove '+esc(t.name)+' from My racks':'Add '+esc(t.name)+' to My racks'}">${fav?'★':'☆'}</button><button class="term rc${g.st==null?' quiet':' st'+g.st}${outagesFor(t.id)?' hasOut':''}" onclick="terminal('${t.id}')">
+    <span class="rcTop"><span class="rcName">${tag?`<span class="rcTag">${tag}</span>`:''}<h3>${esc(t.name)}</h3><span class="addr">${esc(t.addr)}${(S.region==='All'||tag)&&!t.addr.includes(t.region)?' · '+esc(t.region):''}</span></span></span>
+    <span class="rcStat">${pill}<span class="rcSub">${g.sub}</span></span>
+    ${g.todays.length?miniBars(t.id):''}
+    ${outTicker(t.id)}
+  </button></div>`;
+}
 function racks(){
   const q=(S.q||'').toLowerCase(),mine=myActive();
-  const list=TERMINALS.filter(t=>(S.region==='All'||t.region===S.region)&&(!q||(t.name+' '+t.addr+' '+t.id).toLowerCase().includes(q)))
-    .sort((a,b)=>((fresh(latest(b.id))?1:0)-(fresh(latest(a.id))?1:0))||a.name.localeCompare(b.name));
-  return `<div class="rhero"><h1>Know the rack <span>before you roll.</span></h1><p>Live wait times from drivers at fuel terminals in TX, LA, OK, NM, and UT. Built by fuel haulers, for fuel haulers.</p></div>${installCard()}<div class="shareLine"><button type="button" onclick="shareApp()">📤 Share this app with a driver</button></div>${D.session?'':`<div class="joinCard"><p><b>Drivers: join free.</b> Post rack reports, see who's waiting, chat with your city, and message other drivers.</p><div class="actions"><button class="btn" onclick="joinNow()">Join free</button><button class="ghost" onclick="signInNow()">I already have an account</button></div></div>`}
-  <div class="wxSlot">${wxTicker(S.region)}</div>
+  const my=q?{pinned:[],often:[],ids:new Set()}:myRacks();
+  const mine2=[...my.pinned.map(t=>({t,g:rackGlance(t),tag:'★ My rack'})),...my.often.map(t=>({t,g:rackGlance(t),tag:'You check often'}))]
+    .sort((a,b)=>(b.g.live-a.g.live)||a.t.name.localeCompare(b.t.name));
+  const list=TERMINALS.filter(t=>!my.ids.has(t.id)&&(S.region==='All'||t.region===S.region)&&(!q||(t.name+' '+t.addr+' '+t.id).toLowerCase().includes(q)))
+    .map(t=>({t,g:rackGlance(t)}))
+    .sort((a,b)=>(b.g.live-a.g.live)||((b.g.st??-1)-(a.g.st??-1))||a.t.name.localeCompare(b.t.name));
+  const cnt=[0,0,0,0];let none=0;list.forEach(({g})=>g.live>0?cnt[g.st]++:none++);
+  const where=S.region==='All'?'all areas':S.region;
+  const summary=`<div class="rsum" role="status"><b>Right now · ${esc(where)}</b><span class="rsChips">${[3,2,1,0].filter(i=>cnt[i]).map(i=>`<span class="spill s${i}">${cnt[i]} ${ST[i].n}</span>`).join('')}${cnt.some(Boolean)?'':'<span class="spill none">No live reports yet</span>'}</span><span class="rsNone">${none} of ${list.length} racks have no report in the last 2 hours. Report yours when you get there.</span></div>`;
+  const extras=`${installCard()}<div class="shareLine"><button type="button" onclick="shareApp()">📤 Share this app with a driver</button></div>${D.session?'':`<div class="joinCard"><p><b>Drivers: join free.</b> Post rack reports, see who's waiting, chat with your city, and message other drivers.</p><div class="actions"><button class="btn" onclick="joinNow()">Join free</button><button class="ghost" onclick="signInNow()">I already have an account</button></div></div>`}`;
+  const cards=list.map(({t,g})=>rackCard(t,g));
+  const at=Math.min(3,cards.length);
+  return `<div class="rhero"><h1>Know the rack <span>before you roll.</span></h1><p>Live wait times from drivers at fuel terminals in TX, LA, OK, NM, and UT.</p></div>
   ${mine?`<div class="card myspot">
       <span class="stamp" style="color:var(--navy)">Your spot</span>
       <h3 style="font-size:30px;margin-top:10px">${esc(tname(mine.terminal_id))}</h3>
       <div class="facts">${lineTxt(mine)}<span>${whenTxt(mine)}</span></div>
       <div class="actions"><button class="btn" onclick="reportForm('${mine.terminal_id}',${mine.id})">Update my spot</button>${mine.ahead?`<button class="btn alt" onclick="loadingNow(${mine.id},this)">I'm loading now</button>`:''}</div>
     </div>`:''}
-  <p class="note">${D.loaded.reports?'Tap a terminal to see reports or post one when you get there.':'Loading rack reports...'}</p>
-  <input type="text" id="tq" value="${esc(S.q||'')}" placeholder="Search terminals by name, street, or TCN" style="margin-bottom:12px" oninput="S.q=this.value;render()">
   ${regionPicker('region',true)}
+  ${D.loaded.reports?summary:'<p class="note">Loading rack reports...</p>'}
+  <input type="text" id="tq" value="${esc(S.q||'')}" placeholder="Search terminals by name, street, or TCN" style="margin-bottom:12px" oninput="S.q=this.value;render()">
+  ${mine2.length?`<h2 class="section myH">My racks</h2><div class="tgrid">${mine2.map(({t,g,tag})=>rackCard(t,g,tag)).join('')}</div><h2 class="section myH">${S.region==='All'?'All racks':esc(S.region)+' racks'}</h2>`
+    :(q?'':`<p class="note tipFav">Tip: tap ☆ on the racks you load at most to keep them at the top.</p>`)}
   ${list.length?'':'<div class="card empty">No terminals match that search.</div>'}
-  <div class="tgrid">${list.map(t=>{const r=latest(t.id),f=fresh(r);return`
-  <button class="term${f?'':' old'}${outagesFor(t.id)?' hasOut':''}" onclick="terminal('${t.id}')">
-    <span class="thead"><span><h3>${esc(t.name)}</h3><span class="addr">${esc(t.addr)}</span></span>
-      ${f?`<span class="stamp" style="color:${STAMPC[r.status]}">${ST[r.status].n}</span>`:`<span class="stamp none">No data</span>`}</span>
-    ${f?`<span class="tstats"><span><b>${r.trucks}</b><i>In line</i></span><span><b>${r.ahead==null?'–':r.ahead}</b><i>Ahead</i></span><span><b>${r.lanes_down||0}</b><i>Lanes down</i></span><span><b>${agoShort(rt(r))}</b><i>${r.updates?'Updated':'Posted'}</i></span></span>`
-      :`<span class="tnone">No report in the last 2 hours. Be the first when you get there.</span>`}
-    ${miniBars(t.id)}
-    ${outTicker(t.id)}
-  </button>`}).join('')}</div>`;
+  <div class="tgrid">${cards.slice(0,at).join('')}</div>
+  ${list.length>at?`<div class="rmid">${extras}<div class="wxSlot">${wxTicker(S.region)}</div></div><div class="tgrid">${cards.slice(at).join('')}</div>`:`${extras}<div class="wxSlot">${wxTicker(S.region)}</div>`}`;
 }
 const IS_APPLE=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)&&('ontouchend' in document||/iPhone|iPad|iPod/.test(navigator.userAgent));
 function navButtons(t){
@@ -1058,11 +1148,11 @@ function navButtons(t){
   const a=`<a class="btn navgo" href="https://maps.apple.com/?daddr=${dest}&dirflg=d" target="_blank" rel="noopener" onclick="track('directions',{app:'apple',terminal:'${t.id}'})">🧭 Apple Maps</a>`;
   return `<div class="navrow">${IS_APPLE?a+g:g}</div><p class="note" style="margin:6px 0 14px">Set your route before you roll.</p>`;
 }
-function terminal(id){setTimeout(()=>loadBusy(id),0);
+function terminal(id){setTimeout(()=>loadBusy(id),0);bumpUse(id);
   const t=TERMINALS.find(x=>x.id===id),reps=D.reports.filter(r=>r.terminal_id===id).slice(0,8);
   openSheet(head(esc(t.name))+`<p class="addr" style="margin:0 0 14px">${esc(t.addr)}${/^T-/.test(t.id)?`<br>TCN ${esc(t.id)}`:''}</p>
   ${outBanner(id,true)}
-  ${navButtons(t)}<div id="busyBox" class="busyBox"></div>
+  ${favBtn(id)}${navButtons(t)}<div id="busyBox" class="busyBox"></div>
   <button class="btn block" onclick="reportForm('${id}')">Report rack status</button>
   <h3 class="section" style="margin-top:18px">Reports from the last 24 hours</h3>
   ${reps.length?reps.map(r=>`<div class="report ${fresh(r)&&!r.disputed&&!r.hidden?'':'stale'}">
@@ -1122,7 +1212,7 @@ async function submitReport(b){
   busy(b,true,draft.rid?'Saving...':'Posting...');
   row.outages=draft.outages;
   if($('wt').value!=='')row.wait_min=+$('wt').value;
-  const save=x=>draft.rid?sb.from('reports').update(x).eq('id',draft.rid):sb.from('reports').insert({...x,terminal_id:draft.tid});
+  bumpUse(draft.tid,2);const save=x=>draft.rid?sb.from('reports').update(x).eq('id',draft.rid):sb.from('reports').insert({...x,terminal_id:draft.tid});
   let {error}=await save(row);
   if(error&&'wait_min' in row&&/wait_min/i.test(error.message)){delete row.wait_min;({error}=await save(row))}
   if(error&&/outages|permission denied/i.test(error.message)){
@@ -1293,7 +1383,7 @@ function drawBusy(id){
   ${peaks}
   <div class="hist">${cols}</div>
   <div class="barLbl">${usual.map((d,h)=>`<span>${h%3===0?hrLabel(h):''}</span>`).join('')}</div>
-  <div class="hmKey">${showToday?ST.map(x=>`<span><i style="background:${x.c}"></i>${x.n}</span>`).join(''):''}<span><i style="background:rgba(15,36,54,.18)"></i>Usual day</span><span><i style="background:rgba(242,140,40,.55)"></i>Peak hours</span>${showToday?'<span><i style="background:transparent;outline:2px solid var(--chalk)"></i>Right now</span>':''}</div>
+  <div class="hmKey">${showToday?ST.map(x=>`<span><i style="background:${x.c}"></i>${x.n}</span>`).join(''):''}<span><i style="background:rgba(15,36,54,.30)"></i>Usual day</span><span><i style="background:rgba(242,140,40,.55)"></i>Peak hours</span>${showToday?'<span><i style="background:rgba(242,140,40,.25);border:1px solid rgba(242,140,40,.6)"></i>Right now</span>':''}</div>
   <p class="busyInfo" id="busyInfo">Tap an hour to compare today with a usual ${DAYS[dow]}.</p>
   <p class="note" style="margin:6px 0 0">${note}</p>`;
 }
@@ -2302,7 +2392,7 @@ async function loadMe(){
   if(!uid()){D.me=null;return}
   const {data,error}=await sb.from('profiles').select('*').eq('id',uid()).maybeSingle();
   if(error)console.error(error);
-  D.me=data||null;person(D.me);
+  D.me=data||null;person(D.me);loadFavs();
 }
 sb.auth.onAuthStateChange((ev,session)=>{
   D.session=session;
