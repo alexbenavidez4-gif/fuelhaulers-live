@@ -285,6 +285,8 @@ def build():
         secs = ""
         for s in g["sections"]:
             secs += f"<h2>{e(s['h'])}</h2>" + "".join(f"<p>{e(p)}</p>" for p in s.get("p", []))
+            if s.get("list"):
+                secs += "<ul>" + "".join(f"<li>{e(x)}</li>" for x in s["list"]) + "</ul>"
             if s.get("table"):
                 tb = s["table"]
                 secs += '<div class="tablewrap"><table><thead><tr>' + "".join(f"<th>{e(h)}</th>" for h in tb["head"]) + "</tr></thead><tbody>" + "".join(
@@ -294,11 +296,15 @@ def build():
         others = "".join(f'<li><a href="/guides/{o["slug"]}/">{e(o["title"])}</a></li>' for o in cat["guides"] if o is not g)
         src = "".join(f'<li><a href="{e(u)}" rel="noopener">{e(n)}</a></li>' for n, u in g.get("sources", []))
         disclaimer = ("<p class=\"note\">This guide is general information, not legal advice. Rules and fees change, so check with Texas DPS and TSA before you go.</p>"
-                      if g.get("licensing") else "<p class=\"note\">This guide is general information, not legal advice. Your carrier's policies and your ELD records come first.</p>")
+                      if g.get("licensing") else "<p class=\"note\">This guide is general information, not legal or compliance advice. Your carrier's policies and your ELD records come first.</p>")
+        stamp = "Last reviewed" if g.get("reviewed") else "Updated"
+        quick = ""
+        if g.get("quick"):
+            quick = '<div class="facts"><b>Quick answer</b><ul>' + "".join(f"<li>{e(x)}</li>" for x in g["quick"]) + "</ul></div>\n"
         body = f"""<h1>{e(g['title'])}</h1>
-<p class="note">Updated {e(g['updated'])} · fuelhaulers.live</p>
+<p class="note">{stamp} {e(g['updated'])} · fuelhaulers.live</p>
 <p class="lead">{e(g['intro'])}</p>
-{secs}
+{quick}{secs}
 {cta_html(g)}
 {fh}
 <h2>More guides</h2><ul>{others}</ul>
