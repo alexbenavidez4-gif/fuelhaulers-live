@@ -2170,7 +2170,7 @@ function me(){
       <button class="ghost danger" onclick="deleteAccount(this)">Delete my account</button></div>`;
   }
   if(D.checkEmail)return `<div class="card"><h2 class="section">Check your email</h2>
-    <p>We sent a link to <b>${esc(D.checkEmail)}</b>. Tap it to confirm your account, then come back here and sign in.</p>
+    <p>We sent a link to <b>${esc(D.checkEmail)}</b>. Tap it to confirm your account, then come back here and sign in. Don't see it in a few minutes? Check your spam or junk folder.</p>
     <button class="btn alt" onclick="D.checkEmail=null;S.auth='in';render()">Go to sign in</button></div>`;
   if(S.auth==='in')return `<div class="card"><h2 class="section">Sign in</h2>
     <label for="le">Email</label><input type="email" id="le" autocomplete="email">
@@ -2193,6 +2193,15 @@ function me(){
     <button class="btn block" onclick="signUp(this)">Join</button>
     <div class="actions" style="margin-top:12px"><button class="ghost" onclick="S.auth='in';render()">Already joined? Sign in</button></div></div>`;
 }
+function authMsg(m){m=String(m||'');
+  if(/not authorized/i.test(m))return "We couldn't send your confirmation email right now. Please try again later or email support@fuelhaulers.live.";
+  if(/rate limit|too many|security purposes/i.test(m))return 'Too many sign-ups right now. Wait a few minutes and try again.';
+  if(/invalid.*email|email.*invalid|unable to validate email/i.test(m))return 'That email address does not look right. Check it for typos.';
+  if(/already registered|already exists/i.test(m))return 'That email already has an account. Tap Sign in.';
+  if(/invalid login credentials/i.test(m))return 'Wrong email or password. Try again or tap Forgot password.';
+  if(/password/i.test(m)&&/weak|short|characters/i.test(m))return 'Pick a longer password (at least 8 characters).';
+  if(/fetch|network/i.test(m))return 'No connection. Check your signal and try again.';
+  return m;}
 async function signUp(b){
   const name=$('jn').value.trim(),company='',email=$('jem').value.trim(),password=$('jpw').value;
   if(!name)return toast('Add your name');
@@ -2204,7 +2213,7 @@ async function signUp(b){
   busy(b,true,'Joining...');
   const {data,error}=await sb.auth.signUp({email,password,options:{data:{name,company,region,endorsements,role,terms_accepted_at:new Date().toISOString()},emailRedirectTo:location.origin}});
   busy(b,false);
-  if(error)return toast(error.message);
+  if(error){track('sign_up_error',{msg:String(error.message).slice(0,90)});return toast(authMsg(error.message))}
   if(data.user&&data.user.identities&&data.user.identities.length===0){S.auth='in';render();return toast('That email already has an account. Sign in instead.')}
   track('sign_up',{method:'email',region});S.region=region;S.city=region;save();
   if(!data.session){D.checkEmail=email;render()}
@@ -2215,13 +2224,14 @@ async function signIn(b){
   busy(b,true,'Signing in...');
   const {error}=await sb.auth.signInWithPassword({email,password});
   busy(b,false);
-  if(error)return toast(/confirm/i.test(error.message)?'Confirm your email first. Check your inbox.':error.message);
+  if(error){track('sign_in_error',{msg:String(error.message).slice(0,90)});return toast(/confirm/i.test(error.message)?'Confirm your email first. Check your inbox (and spam folder).':authMsg(error.message))}
   toast('Signed in');
 }
 async function forgot(){
   const email=($('le')&&$('le').value.trim())||prompt('Your email address');if(!email)return;
   const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin});
-  toast(error?error.message:'Check your email for a reset link');
+  if(error)track('reset_error',{msg:String(error.message).slice(0,90)});
+  toast(error?authMsg(error.message):'Check your email (and spam folder) for a reset link');
 }
 async function setPw(b){
   const p=$('np').value;if(p.length<8)return toast('Use at least 8 characters');
