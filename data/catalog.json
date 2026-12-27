@@ -385,7 +385,7 @@
    "slug": "70-hour-8-day-recap-explained",
    "title": "How the 70-Hour / 8-Day Recap Works (With Examples)",
    "description": "How to figure your 70-hour / 8-day recap: what counts as on duty, how hours drop off at midnight, a worked example, and how Texas 70-in-7 differs.",
-   "updated": "2026-12-05",
+   "updated": "2026-12-27",
    "intro": "Your recap is how many on-duty hours you have used in the last 8 days, and how many you have left before you hit 70. Here is how to figure it, and how to know what you get back each night.",
    "sections": [
     {
@@ -463,6 +463,10 @@
     }
    ],
    "faqs": [
+    {
+     "q": "How do recap hours work?",
+     "a": "Add up your on-duty hours for the last 8 days, counting today, and subtract the total from 70. What is left is what you can still work. At midnight the oldest day drops out of the window, and those hours come back to you the next day. On a 60-hour/7-day or Texas 70-hour/7-day schedule, the window is 7 days."
+    },
     {
      "q": "When do hours drop off a 70-hour recap?",
      "a": "At midnight. The oldest day in your 8-day window falls off, and those hours become available again."
@@ -935,6 +939,159 @@
     [
      "Texas DPS: Hazardous Materials Endorsement (HME) for CDL",
      "https://www.dps.texas.gov/section/driver-license/hazardous-materials-endorsement-hme-commercial-driver-license-cdl"
+    ]
+   ]
+  },
+  {
+   "slug": "short-haul-exemption-150-air-mile",
+   "title": "Short-Haul Exemption: 150 Air-Mile Rule for Fuel Haulers",
+   "description": "Short-haul exemption for fuel haulers: the 150 air-mile rule, the 14-hour limit, time records, the 30-minute break, and how Texas intrastate rules differ.",
+   "updated": "2026-12-27",
+   "reviewed": true,
+   "intro": "A lot of fuel hauling is out-and-back: load at the rack, drop at a few stations, park at the same yard. If that is your day, the short-haul exemption can take the logbook off your plate. It does not take the hours limits off, and one long day at the rack can knock you out of it.",
+   "quick": [
+    "Federal short-haul: stay within 150 air miles of your normal work reporting location, and be back there and released within 14 consecutive hours.",
+    "Property-carrying drivers need at least 10 hours off in a row between those shifts.",
+    "No log or ELD entry is required for that day, and no 30-minute break, but your carrier has to keep time records.",
+    "Texas intrastate: same 150 air miles and 14 hours, with 8 hours off between shifts."
+   ],
+   "sections": [
+    {
+     "h": "The four conditions (federal rules)",
+     "p": [
+      "The rule is 49 CFR 395.1(e)(1). You are exempt from keeping a record of duty status only if all of these are true:"
+     ],
+     "list": [
+      "You operate within a 150 air-mile radius of your normal work reporting location. That is 172.6 statute (road sign) miles, measured in a straight line, not by the road you drive.",
+      "You return to that reporting location and are released from work within 14 consecutive hours.",
+      "You have at least 10 consecutive hours off duty between each 14 hours on duty.",
+      "Your carrier keeps accurate time records for 6 months."
+     ],
+     "p2": [
+      "The time records have to show the time you reported for duty, your total on-duty hours, and the time you were released, each day. For a driver used for the first time or now and then, they also need the total on-duty time for the preceding 7 days."
+     ]
+    },
+    {
+     "h": "What you skip, and what still applies",
+     "table": {
+      "head": [
+       "Rule",
+       "On a qualifying short-haul day"
+      ],
+      "rows": [
+       [
+        "Logbook or ELD record",
+        "Not required. Time records instead."
+       ],
+       [
+        "30-minute break",
+        "Not required for drivers who qualify."
+       ],
+       [
+        "11-hour driving limit",
+        "Still applies."
+       ],
+       [
+        "14-hour limit",
+        "Still applies, and you have to be back and released within 14 hours."
+       ],
+       [
+        "60 hours in 7 days or 70 in 8",
+        "Still applies."
+       ]
+      ]
+     },
+     "p2": [
+      "Short-haul is a paperwork break, not extra hours. Keep your own count of on-duty time so your recap does not surprise you on day seven."
+     ]
+    },
+    {
+     "h": "A fuel hauler's example",
+     "p": [
+      "Say you report at 4:00 a.m. To stay short-haul you have to be back at your reporting location and released by 6:00 p.m. You pre-trip, wait an hour and a half at the rack, load, drop, reload and drop again. Every bit of that sits inside the same 14 hours, including the wait in line.",
+      "If you can see by early afternoon that a slow rack is going to push you past 6:00 p.m., tell dispatch then, not at 5:45. Checking how busy the rack is before you head over is the cheapest way to protect your day."
+     ]
+    },
+    {
+     "h": "What if you go over 14 hours or past 150 air miles?",
+     "p": [
+      "Then you did not meet the conditions that day, so the normal rules apply to it: you need a record of duty status for the day, and the 30-minute break rule for drivers who have driven more than 8 hours applies.",
+      "If you only need a log now and then, federal rules let a carrier have you keep it by hand instead of on an ELD when you need one on not more than 8 days within any 30-day period. Past that, an ELD is generally required. Some other ELD exceptions exist, such as trucks built before model year 2000. Ask your safety department how your company handles these days before you have one."
+     ]
+    },
+    {
+     "h": "What about the 16-hour short-haul day?",
+     "p": [
+      "There is a separate rule, 49 CFR 395.1(o), that lets some property-carrying drivers go past the 14th hour. It requires all of this: you returned to your normal work reporting location and were released there on your previous five duty tours, you are released there within 16 hours after coming on duty following 10 hours off, and you have not used it in the previous 6 days (unless you have since started over with a 34-hour restart).",
+      "It does not add driving time. And because a day longer than 14 hours does not meet the 150 air-mile conditions above, plan on logging that day."
+     ]
+    },
+    {
+     "h": "Texas intrastate is a little different",
+     "p": [
+      "If your loads and routes stay inside Texas and you run Texas intrastate rules, 37 Texas Administrative Code 4.12 sets the short-haul conditions: within 150 air miles of your normal work reporting location, back and released within 14 consecutive hours, at least 8 consecutive hours off duty between each 14 hours on duty, and true and accurate time and business records kept for 6 months.",
+      "The wider Texas limits are 12 hours of driving after 8 hours off, no driving after 15 hours on duty, and 70 hours in 7 days. Do not assume a load is intrastate just because you never leave Texas: freight that is part of an interstate move runs under federal rules. Ask your carrier."
+     ]
+    },
+    {
+     "h": "Before you count on it",
+     "list": [
+      "Know your normal work reporting location. The radius and the return are both measured from it.",
+      "Ask whether your runs are interstate or intrastate.",
+      "Write down your report time and release time every day, even if the carrier also tracks it.",
+      "Watch the clock from your first hour, not your last.",
+      "Follow company policy if it is stricter than the rule. Many carriers log every day anyway."
+     ]
+    }
+   ],
+   "cta": [
+    [
+     "Track your hours with the free HOS Recap calculator",
+     "/recap"
+    ],
+    [
+     "Check rack wait times",
+     "/"
+    ],
+    [
+     "Hours of service by state",
+     "/guides/hours-of-service-by-state/"
+    ]
+   ],
+   "faqs": [
+    {
+     "q": "Do short-haul drivers need a 30-minute break?",
+     "a": "Not on days they qualify for the short-haul exception. The federal 30-minute break rule leaves out drivers who qualify under 49 CFR 395.1(e)(1) or (2)."
+    },
+    {
+     "q": "Is 150 air miles the same as 150 miles on the odometer?",
+     "a": "No. It is a straight-line radius from your normal work reporting location, equal to 172.6 statute miles. Road miles to get there are usually more."
+    },
+    {
+     "q": "Does waiting at the fuel rack count against the 14 hours?",
+     "a": "Yes. The 14 hours are consecutive, so time in line at the rack is part of them, and it is on-duty time toward your weekly limit."
+    },
+    {
+     "q": "Do the 11-hour and 70-hour limits still apply to short-haul?",
+     "a": "Yes. The exception covers the record of duty status and the 30-minute break. Driving, workday and weekly limits still apply."
+    }
+   ],
+   "sources": [
+    [
+     "49 CFR 395.1: short-haul operations, 16-hour exception",
+     "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-395/subpart-A/section-395.1"
+    ],
+    [
+     "49 CFR 395.3: driving limits and 30-minute break",
+     "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-395/subpart-A/section-395.3"
+    ],
+    [
+     "49 CFR 395.8: record of duty status",
+     "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-395/subpart-A/section-395.8"
+    ],
+    [
+     "37 Texas Administrative Code § 4.12 (Texas intrastate exceptions)",
+     "https://law.cornell.edu/regulations/texas/37-Tex-Admin-Code-SS-4-12"
     ]
    ]
   }
