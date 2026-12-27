@@ -24,6 +24,9 @@ UA_PLAIN = "Mozilla/5.0"
 SKIP_EXTERNAL = ("fonts.googleapis.com", "fonts.gstatic.com", "facebook.com", "www.facebook.com",
                  "tiktok.com", "www.tiktok.com", "instagram.com", "www.instagram.com",
                  "x.com", "twitter.com", "linkedin.com", "www.linkedin.com")
+# Government sites that often don't answer GitHub's servers. No answer at all goes under
+# "could not check"; a real error page (404 and so on) still counts as broken.
+MAY_NOT_ANSWER = ("www.dps.texas.gov",)
 # Links inside the app's JavaScript templates, not real addresses.
 TEMPLATE = re.compile(r"\$\{|\{\{")
 
@@ -134,6 +137,8 @@ def main():
         for url, (st, _, _) in zip(external, ex.map(lambda u: fetch(u, "HEAD"), external)):
             if st in (401, 403, 429):
                 blocked.append((url, f"answers {st} (site blocks robots - check by hand)", linked_from.get(url, "?")))
+            elif st == 0 and urlparse(url).netloc in MAY_NOT_ANSWER:
+                blocked.append((url, "no answer (site often ignores robots - check by hand)", linked_from.get(url, "?")))
             elif st == 0 or st >= 400:
                 problems["external"].append((url, f"answers {st or 'no connection'}", linked_from.get(url, "?")))
 

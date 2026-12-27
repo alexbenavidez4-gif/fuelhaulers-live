@@ -191,6 +191,7 @@ html.embed body {{ background: transparent; }}
       {faq_html}
     </section>
     <p class="fine">Practice questions written by fuelhaulers.live from the <a href="{SRC["url"]}" rel="noopener" target="_blank">{e(SRC["name"])}</a> (revised {e(SRC["revised"])}). They are not the actual DPS test questions, and rules change, so study the handbook too.<span class="embedHide"> More tools: <a href="/recap">HOS Recap calculator</a> · <a href="/guides/hours-of-service-by-state/">Hours of service by state</a> · <a href="/">Live rack wait times</a></span></p>
+    <p class="fine"><a href="/about/">About &amp; contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
   </div>
   <div id="quiz" hidden></div>
 </main>
@@ -407,6 +408,7 @@ for sd in data["sides"]:
   <div class="tools"><button type="button" class="btn" id="all">Show all answers</button><a class="btn alt" href="/study?side={sd["id"]}">Take the practice test</a></div>
 {cards}
   <p class="fine">Practice questions written by fuelhaulers.live from the <a href="{SRC["url"]}" rel="noopener">{e(SRC["name"])}</a> (revised {e(SRC["revised"])}), which follows the national CDL manual every state uses. They are not the actual test questions. Also see: <a href="/study/{FC[other]["slug"]}/">{"Tanker" if other == "tanker" else "HazMat"} questions and answers</a> · <a href="/guides/hazmat-endorsement-renewal-texas/">Renewing a hazmat endorsement in Texas</a> · <a href="/guides/cdl-x-endorsement/">What the X endorsement is</a> · <a href="/">Live fuel rack wait times</a></p>
+  <p class="fine"><a href="/about/">About &amp; contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
 </main>
 <script>
 document.addEventListener("click", function (ev) {{
@@ -516,6 +518,7 @@ for si, st in enumerate(ST):
   <h2>Sources</h2>
   <ul class="src">{src}<li><a href="https://www.tsa.gov/for-industry/hazmat-endorsement" rel="noopener">TSA: HAZMAT Endorsement</a></li></ul>
   <p class="fine">Practice questions written by fuelhaulers.live from the CDL handbook; they are not the actual test questions. Rules and fees change, so check with {e(st["agency"])} and TSA before you go. Also on fuelhaulers.live: <a href="/">live fuel rack wait times</a> · <a href="/recap">HOS Recap calculator</a> · <a href="/guides/cdl-x-endorsement/">the X endorsement</a></p>
+  <p class="fine"><a href="/about/">About &amp; contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
 </main>
 </body>
 </html>

@@ -11,7 +11,7 @@ Writes:
 Run from the repo root:  python3 tools/build_catalog.py
 Uses only the Python standard library.
 """
-import html, json, os, re, shutil, datetime
+import hashlib, html, json, os, re, shutil, datetime
 from urllib.parse import quote, quote_plus
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -111,6 +111,12 @@ footer a{color:#F5F0E6}
 """
 
 
+def road_name(street):
+    """'12901 American Petroleum Rd' -> 'American Petroleum Rd'. Empty if there is no house number."""
+    m = re.match(r"\d+[A-Za-z]?\s+(.+)$", street.strip())
+    return m.group(1).strip() if m else ""
+
+
 def page(path, title, desc, body, ld, crumbs):
     canon = SITE + path
     crumb_html = " › ".join((f'<a href="{u}">{e(n)}</a>' if u else e(n)) for n, u in crumbs)
@@ -174,6 +180,30 @@ def faq_block(faqs, heading="Common questions"):
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in faqs]}
     return h, ld
+
+
+def page_hash(url):
+    """Fingerprint of a page's text, so the sitemap date only moves when the page really changes."""
+    rel = url.lstrip("/")
+    if rel == "":
+        rel = "index.html"
+    elif rel.endswith("/"):
+        rel += "index.html"
+    elif not rel.endswith(".html"):
+        rel += ".html"
+    p = os.path.join(ROOT, rel)
+    if not os.path.exists(p):
+        return ""
+    text = re.sub("\u00a9 \\d{4}", "", open(p, encoding="utf-8").read())
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:12]
+
+
+def old_sitemap_dates():
+    p = os.path.join(ROOT, "sitemap.xml")
+    if not os.path.exists(p):
+        return {}
+    found = re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>.*?</url><!--h:([0-9a-f]+)-->", open(p, encoding="utf-8").read())
+    return {loc: (day, h) for loc, day, h in found}
 
 
 def place_ld(t):
@@ -248,7 +278,19 @@ def build():
     # ---- rack pages
     for t in terms:
         r = t["region"]; nearby = [o for o in by[r] if o is not t]
-        near = "".join(f'<a class="card" href="/racks/{o["slug"]}/"><b>{e(o["name"])}</b><span>{e(o["addr"])}</span></a>' for o in nearby)
+        def cards(rows):
+            return '<div class="cards">' + "".join(f'<a class="card" href="/racks/{o["slug"]}/"><b>{e(o["name"])}</b><span>{e(o["addr"])}</span></a>' for o in rows) + "</div>"
+        in_city = [o for o in nearby if o["city"] == t["city"]]
+        rest = [o for o in nearby if o["city"] != t["city"]]
+        near = ""
+        road = road_name(t["street"])
+        on_road = [o for o in in_city if road and road_name(o["street"]) == road]
+        if on_road:
+            near += f'<h2>Other racks on {e(road)}</h2><p>' + ", ".join(f'<a href="/racks/{o["slug"]}/">{e(o["name"])}</a> ({e(o["street"])})' for o in on_road) + ".</p>"
+        if in_city:
+            near += f'<h2>More fuel terminals in {e(t["city"])}</h2>' + cards(in_city)
+        if rest:
+            near += f'<h2>{"Other" if not in_city else "Also in the"} {e(r)}{" fuel terminals" if not in_city else " area"}</h2>' + cards(rest)
         maps = "https://www.google.com/maps/search/?api=1&query=" + quote_plus(f"{t['name']}, {t['addr']}, {t['state']}")
         tcn = f"<dt>Terminal number (TCN)</dt><dd>{e(t['tcn'])}</dd>" if t["tcn"] else ""
         body = f"""<h1>{e(t['name'])}: {e(t['city'])}, {t['state']}</h1>
@@ -262,7 +304,7 @@ def build():
 <h2>Is {e(t['name'])} busy right now?</h2>
 <p>Drivers on fuelhaulers.live post how busy this rack is while they are in line: dead, moderate, busy, or packed, plus lanes down, product outages, and about how long the wait is. Tap <b>See live wait time</b> for the latest reports and a chart of this terminal's usual busy and quiet hours for each day of the week.</p>
 <p>Waiting at the rack counts as on-duty time. Use the free <a href="/recap">HOS Recap calculator</a> to see how many hours you have left, and read <a href="/guides/texas-vs-federal-hours-of-service/">Texas vs. federal hours of service rules</a>.</p>
-{('<h2>Other fuel terminals in ' + e(r) + '</h2><div class="cards">' + near + '</div>') if near else ''}
+{near}
 <p class="note">Terminal details come from public terminal listings. Wait times come from driver reports and can change quickly. Never post while driving.</p>"""
         write(f"racks/{t['slug']}/index.html", page(f"/racks/{t['slug']}/",
               f"{t['name']} {t['city']}, {t['state']}: Rack Wait Times and Address | FuelHaulers",
@@ -273,7 +315,7 @@ def build():
     # ---- guides
     gcards = "".join(f'<a class="card" href="/guides/{g["slug"]}/"><b>{e(g["title"])}</b><span>{e(g["description"])}</span></a>' for g in cat["guides"])
     write("guides/index.html", page("/guides/", "Hours of Service Guides for Fuel Haulers | FuelHaulers",
-          "Plain-English guides for fuel haulers: hours of service by state, Texas vs. federal rules, how the 70-hour recap works, and the 34-hour restart.",
+          "Plain-English guides for fuel haulers: hours of service by state, Texas vs. federal rules, the 70-hour recap, the 34-hour restart, and short-haul.",
           f'<h1>Guides for Fuel Haulers</h1><p class="lead">Plain-English answers on hours of service, recaps, and restarts, written for tanker drivers.</p><div class="cards">{gcards}</div><div class="cta"><a class="btn" href="/recap">Open the HOS Recap calculator</a></div>',
           [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Guides for Fuel Haulers", "url": SITE + "/guides/"}],
           [("Home", "/"), ("Guides", None)]))
@@ -361,7 +403,13 @@ def build():
     # ---- sitemap
     base = [("/", "daily", "1.0"), ("/recap", "monthly", "0.9"), ("/study", "monthly", "0.8"), ("/study/hazmat-flashcards/", "monthly", "0.7"), ("/study/tanker-flashcards/", "monthly", "0.7")] + [(f"/study/{x}/", "monthly", "0.7") for x in ("texas", "louisiana", "oklahoma", "new-mexico", "utah")] + urls + [("/privacy.html", "yearly", "0.2"), ("/terms.html", "yearly", "0.2")]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    sm += [f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>" for u, c, p in base]
+    old = old_sitemap_dates()
+    for u, c, p in base:
+        h = page_hash(u)
+        day, prev = old.get(SITE + u, (TODAY, ""))
+        if h != prev:
+            day = TODAY
+        sm.append(f"  <url><loc>{SITE}{u}</loc><lastmod>{day}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url><!--h:{h}-->")
     sm.append("</urlset>")
     write("sitemap.xml", "\n".join(sm) + "\n")
     print(f"built: {len(regions)} area pages, {len(terms)} rack pages, {len(cat['guides'])} guides, about, llms.txt, terminals.json, sitemap ({len(base)} urls)")
