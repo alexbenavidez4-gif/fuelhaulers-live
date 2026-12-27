@@ -16,8 +16,8 @@
 - 2026-12-18 Google: December core update finished (started Dec 2). Confirmed. https://status.search.google.com/summary
 - 2026-12-16 Google: January 2027 core update preannounced (content, freshness). Confirmed. https://status.search.google.com/summary
 - 2026-12-15 Bing: temporary AI grounding preference opened in Bing Webmaster Tools. Reported by Search Engine Roundtable, matches Bing's Oct 30 post. https://www.seroundtable.com/bing-webmaster-tools-temporary-ai-preferences-42774.html
-- 2026-12-09 Google: December spam update finished (started Dec 8). Confirmed. https://status.search.google.com/summary
 - 2026-12-10 Google: Search Quality Rater Guidelines updated; faked dates rated Low/Lowest, old but honest pages can still rate well. Trade press reporting on Google's document. https://searchenginejournal.com/googles-rater-guidelines-add-guidance-on-old-pages-fake-dates/601118
+- 2026-12-09 Google: December spam update finished (started Dec 8). Confirmed. https://status.search.google.com/summary
 - 2026-11-24 Google: November core update finished (started Nov 10). Confirmed. https://status.search.google.com/summary
 - 2026-11-23 Google: FAQ added on the back button hijacking spam policy. https://developers.google.com/search/updates
 - 2026-10-30 Bing: separate AI training and AI grounding controls replace NoArchive/NoCache from 2027-02-01. No site of ours uses those tags. https://blogs.bing.com/search/2026/10/your-content-your-choice-clearer-preferences-for-training-and-grounding/
