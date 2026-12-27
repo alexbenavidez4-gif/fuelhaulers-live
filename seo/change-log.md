@@ -11,3 +11,5 @@ PR #9 (branch seo-2026-12-27), waiting for Alex to merge. Count dates from the m
 | 2026-12-27 | study and recap pages | About/Privacy/Terms links | AdSense | - |
 | 2026-12-27 | privacy.html | Google ads cookie and opt-out wording | AdSense | - |
 | 2026-12-27 | tools/check_links.py | no-answer from dps.texas.gov is "could not check" | false alarm in issue #8 (links answer 200 from here) | - |
+
+2026-12-27: Alex approved; PR #9 merged and live (commit 647bfc9). Site health check passed and issue #8 closed.
