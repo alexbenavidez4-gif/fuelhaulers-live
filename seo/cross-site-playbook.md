@@ -1,5 +1,19 @@
 # Cross-site playbook (newest first; never delete)
 
+## 2026-12-27
+Still no proven cause of any ranking change: only one measurement per site at most.
+
+### Lessons from the other sites
+- Calc: published 3 guides Dec 22 to 25; no ranking data yet to judge them. Do not assume more pages means more traffic. (Unclear)
+- Calc: Nov 14 baseline was 1 click, 123 impressions, position 57.4 with many pages. (Unclear)
+- CasaEme: free Ubersuggest allows 1 project and 3 reports a day. (Strong, operational)
+
+### Shared priorities to Jan 10
+1. Every Site Agent records a baseline in seo/rank-history.md.
+2. Improve thin or near-copy pages before adding new ones.
+3. Honest dates and checked facts ahead of the January core update.
+4. One writer per site: old tasks off.
+
 ## 2026-12-23
 No change on any site can yet be proven to have moved rankings: there are not two comparable measurements.
 

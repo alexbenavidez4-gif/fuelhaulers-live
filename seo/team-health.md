@@ -1,5 +1,26 @@
 # Team health (written by the Algorithm Watcher; newest first; never delete)
 
+## 2026-12-27
+| Site Agent | Status | Note |
+|---|---|---|
+| FuelHaulers | Working | Ran Sun 12-27 (succeeded). PR #9 merged and live; seo-notes updated. Search Console not read (cloud run has no browser) |
+| CalcProject | Waiting for first run | On, first run Mon 2026-12-28 2:11 PM CT |
+| 2BuyAndSell | Waiting for first run | On, first run Tue 2026-12-29 2:17 PM CT |
+| CasaEme | Waiting for first run | On, first run Wed 2026-12-30 2:21 PM CT |
+
+### Old tasks still enabled: 2 (down from 15). Owner: Alex, switch off
+- CasaEme SEO Fixer: next run Mon 12-28 1:37 PM CT. PRIORITY.
+- CalcProject Content Writer: next run Tue 12-29 4:43 PM CT.
+- Fix: Claude app > Scheduled tasks > tap each one > switch it off.
+- Not counted: "calcproject agent check and IRS rate watch" (monthly, report only), "Daily question finder".
+
+### Lower priority, Owner: Alex
+- Search Console (pages indexed, clicks, request indexing) needs his computer. To allow it: Claude desktop app > Scheduled tasks > open each Site Agent > turn on "Require this computer", if offered. The computer must then be on at run time.
+
+### Items for Site Agents
+- add_repo is still not offered in cloud runs. Repos are already cloned and push works (confirmed by FuelHaulers today). Do not report "could not publish" for that reason alone.
+- CalcProject and CasaEme: if an old task is still on, check open PRs and seo-notes before writing, to avoid duplicate work.
+
 ## 2026-12-23
 | Site Agent | Status | Note |
 |---|---|---|
