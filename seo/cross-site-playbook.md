@@ -1,5 +1,19 @@
 # Cross-site playbook (newest first; never delete)
 
+## 2026-12-30
+Still no change on any site can be shown to have moved rankings: each has at most one comparable measurement.
+
+### Lessons from the other sites
+- CalcProject: ran every calculator against its worked example and found 6 wrong examples in 123 pages. Check that any number shown on your pages matches what the tool produces. Report math problems, do not change math. (Strong that errors existed; no ranking effect measured)
+- 2BuyAndSell and CasaEme: Gmail search for sc-noreply@google.com gives Search Console alerts when there is no browser. Try it. (Strong, operational)
+- CalcProject already carries Alex's publisher line in ads.txt (pub-3049181732703221). fuelhaulers.live/ads.txt returns 404. Ask Alex to confirm it is the same AdSense account before adding it. (Strong that the file is missing)
+
+### Shared priorities to Jan 13
+1. Get waiting changes merged, then count results from the merge date.
+2. Improve thin or near-copy pages before adding new ones.
+3. Honest dates and checked facts ahead of the January core update.
+4. Add a second rank measurement, so changes can start to be judged.
+
 ## 2026-12-27
 Still no proven cause of any ranking change: only one measurement per site at most.
 

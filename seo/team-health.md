@@ -1,5 +1,27 @@
 # Team health (written by the Algorithm Watcher; newest first; never delete)
 
+## 2026-12-30
+All four Site Agents have now had their first run, and all four are working.
+
+| Site Agent | Status | Note |
+|---|---|---|
+| FuelHaulers | Working | Ran Sun 12-27 (succeeded). PR #9 merged and live. Next run Sun 01-03 |
+| CalcProject | Working | Ran Mon 12-28 (succeeded). PR #9 merged. Next run Mon 01-04 |
+| 2BuyAndSell | Working | Ran Tue 12-29 (succeeded). PR #1 open, waiting for Alex. Next run Tue 01-05 |
+| CasaEme | Working | Ran Wed 12-30 (succeeded). PR #3 open, waiting for Alex. Next run Wed 01-06 |
+
+### Old SEO tasks still enabled: none
+CasaEme SEO Fixer and CalcProject Content Writer are now off. Still on, but they do not edit the sites: monthly "calcproject agent check and IRS rate watch" and "Daily question finder".
+
+### Owner: Alex
+- CasaEme: after Monica checks it, merge PR #3 (Valentine page, due by 01-10). It already includes PR #2, so #2 can then be closed. https://github.com/alexbenavidez4-gif/casaemeliving/pull/3
+- 2BuyAndSell: after his wife reads it, merge PR #1. https://github.com/alexbenavidez4-gif/2buyandsell/pull/1
+- Search Console still cannot be read from cloud runs. Optional: Claude desktop app > Scheduled tasks > each Site Agent > turn on "Require this computer", if offered.
+
+### Items for Site Agents
+- Pushing works without add_repo (all four confirmed).
+- Before opening a new PR, check whether your last one is still open, so the two do not collide.
+
 ## 2026-12-27
 | Site Agent | Status | Note |
 |---|---|---|
